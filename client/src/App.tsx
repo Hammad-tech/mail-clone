@@ -6,6 +6,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Dashboard from "@/pages/dashboard";
 import Campaigns from "@/pages/campaigns";
 import Subscribers from "@/pages/subscribers";
+import Forms from "@/pages/forms";
+import Sites from "@/pages/sites";
+import Automation from "@/pages/automation";
 import Admin from "@/pages/admin";
 import NotFound from "@/pages/not-found";
 
@@ -16,6 +19,9 @@ function Router() {
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/campaigns" component={Campaigns} />
       <Route path="/subscribers" component={Subscribers} />
+      <Route path="/forms" component={Forms} />
+      <Route path="/sites" component={Sites} />
+      <Route path="/automation" component={Automation} />
       <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>
