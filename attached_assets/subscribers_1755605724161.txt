@@ -1,0 +1,1312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+                        <script>
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event': 'user_data',
+                    'user_id': '1396772',
+                });
+                window.dataLayer.push({
+                    'language': 'en'
+                });
+                window.dataLayer.push({
+                    'event': 'account_info',
+                    'event_category': 'metadata',
+                    'ml_account_id': '1396772',
+                    'ml_user_id': '1409431',
+                    'account_status': 'terminated',
+                    'account_country': 'United States of America',
+                    'account_industry': 'Blogger',
+                    'account_plan_name': 'Free',
+                    'account_plan_id': 'unknown',
+                    'account_plan_interval': '',
+                    'account_plan_quota': '1000',
+                    'billing_invoice_type': 'business',
+                    'ml_user_locale': 'en',
+                    'ml_account_locale': 'en',
+                });
+            </script>
+
+                        
+    <!-- Google Tag Manager -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://mailerlite.com/tag/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-KKG2Q6R');</script>
+        <!-- End Google Tag Manager -->
+    
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+
+                window.addEventListener('CookiebotOnAccept', function (e) {
+            if (Cookiebot.consent.statistics) {
+                                posthog.init('phc_drNNBN9pagufCLGRcExwWOS1GaCyhFBvo6vD2gqbMpc',{
+                    api_host: 'https://aura.mailerlite.com',
+                    ui_host: 'https://eu.posthog.com',
+                    autocapture: false,
+                    capture_pageleave: false,
+                    capture_pageview: false,
+                    disable_session_recording: false,
+                    advanced_only_evaluate_survey_feature_flags: true,
+                });
+
+                posthog.capture('$pageview');
+
+                
+                // identify PostHog user and account
+                
+                
+
+                // may differ in prod (Cookiebot) and local, so handle both cases
+                // posthog.get_distinct_id works when page is loaded
+                if (document.readyState === 'complete') {
+                    ensurePostHogUserMatchesCurrent();
+                    setPostHogSessionId();
+                } else {
+                    window.addEventListener('load', function (e) {
+                        ensurePostHogUserMatchesCurrent();
+                        setPostHogSessionId();
+                    });
+                }
+
+                                            }
+        }, false);
+        
+        function setPostHogSessionId() {
+            setTimeout(() => {
+                const sessionId = posthog.get_session_id();
+                if (sessionId) {
+                    axios.post('https://dashboard.mailerlite.com/api/posthog/session', {
+                        session_id: sessionId,
+                    });
+                }
+            }, 3000);
+        }
+
+        function ensurePostHogUserMatchesCurrent() {
+                        if (posthog.get_distinct_id() && posthog.get_distinct_id() !== '1409431') {
+                posthog.identify?.('1409431')
+
+                                posthog.group?.('company', '1396772', {
+                    'name': 'Great Daily Blog',
+                })
+                            }
+                    }
+    </script>
+
+                                        <script>
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({
+                        'accountID': '1396772', // account id
+                    });
+                </script>
+                        
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="SeuEmgrhRsiL6XNP7HjS7vQNzAA4amwEzXZiycHm">
+
+    <!-- Frontend Permissions -->
+    <meta name="permissions" content="[]">
+
+    <!-- Account ID -->
+            <meta name="account-id" content="1396772">
+    
+    <title>Subscribers | MailerLite</title>
+
+    <link rel="shortcut icon" type="image/png" href="https://assets.mailerlite.com/images/favicon-32x32.png">
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://fonts.mailerlite.com/css2?family=Nunito:wght@400;600;700&display=swap" crossorigin="anonymous">
+
+    <script>
+            localStorage.theme = "light"    
+    if (localStorage.theme === 'auto' && window.matchMedia) {
+        var themeMedia = window.matchMedia('(prefers-color-scheme: dark)')
+
+        if (themeMedia.matches) {
+            document.documentElement.classList.add('dark')
+        }
+
+        var themeMediaListener = function (e) {
+            if (e.matches) {
+                document.documentElement.classList.add('dark')
+            } else {
+                document.documentElement.classList.remove('dark')
+            }
+        }
+
+        if (themeMedia.addEventListener) {
+            themeMedia.addEventListener('change', themeMediaListener)
+        } else if (themeMedia.addListener) {
+            themeMedia.addListener('change', themeMediaListener)
+        }
+    } else if (localStorage.theme === 'dark') {
+        document.documentElement.classList.add('dark')
+    } else {
+        document.documentElement.classList.remove('dark')
+    }
+</script>
+
+        <!-- Styles -->
+    <link rel="preload" as="style" href="https://assets.mailerlite.com/build/assets/app-SwMyPSIs.css" crossorigin="anonymous" /><link rel="stylesheet" href="https://assets.mailerlite.com/build/assets/app-SwMyPSIs.css" crossorigin="anonymous" />
+    
+            <script>
+            window.account = {
+                id: 1396772,
+                dateTimeFormat: {"format":"Y-m-d H:i:s","date_format":"Y-m-d","time_format":"H:i:s","moment_format":"YYYY-MM-DD HH:mm:ss","moment_date_format":"YYYY-MM-DD","moment_time_format":"HH:mm:ss"},
+                timezone: {"id":"426","name":"UTC","name_for_humans":"UTC (+00:00)","offset_name":"+00:00","offset":0},
+                currency: "USD",
+                locale: "en",
+                isPaid: false,
+            }
+        </script>
+        <script>
+        window.IMAGEPROXY_URL = "https://imageproxy.mailerlite.io"
+    </script>
+    </head>
+<body class="font-sans antialiased bg-white dark:bg-gray-800 overflow-hidden">
+
+    <!-- Google Tag Manager (noscript) -->
+        <noscript><iframe src="https://mailerlite.com/tag/ns.html?id=GTM-KKG2Q6R"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <!-- End Google Tag Manager (noscript) -->
+    
+    <div class="min-h-screen max-h-screen flex bg-gray-100 dark:bg-gray-800" id="app">
+
+        <div class="bg-white dark:bg-gray-900 lg:min-h-screen max-h-screen overflow-hidden lg:border-r border-t lg:border-t-none border-gray-200 dark:border-gray-700 border-opacity-75 fixed bottom-0 z-30 lg:z-0 w-full lg:w-64 xl:w-72 lg:static pt-0.5 lg:pt-0 pb-4 lg:pb-0">
+
+    <!-- Desktop menu ⬇️ -->
+    <div data-test-id="sidebar-navigation" class="h-full hidden lg:flex flex-col overflow-auto xl:p-10 lg:p-8 pt-0.5 pb-4 lg:pb-0 xl:pb-0 px-1 md:px-8">
+
+        
+                        <div class="mb-8 xl:mb-12 hidden lg:block">
+                    <brand-logo></brand-logo>
+                </div>
+
+                <ul class="space-y-2.5 xl:space-y-3 -mx-8 xl:-mx-10 pl-8 xl:pl-10">
+                    <sidebar-item title="Dashboard" icon="dashboard" href="https://dashboard.mailerlite.com/dashboard" :is-active="false" data-test-id="dashboard-link"></sidebar-item>
+                    <sidebar-item title="Campaigns" icon="email" href="https://dashboard.mailerlite.com/campaigns/status/sent" :is-active="false" data-test-id="campaigns-link"></sidebar-item>
+                    <sidebar-item title="Subscribers" icon="user" href="https://dashboard.mailerlite.com/subscribers" :is-active="true" data-test-id="subscribers-link"></sidebar-item>
+                    <sidebar-item title="Forms" icon="forms" href="https://dashboard.mailerlite.com/forms" :is-active="false" data-test-id="forms-link"></sidebar-item>
+                    <sidebar-item title="Sites" icon="browser" href="https://dashboard.mailerlite.com/sites" :is-active="false" data-test-id="sites-link"></sidebar-item>
+                    <sidebar-item title="Automation" icon="automation" href="https://dashboard.mailerlite.com/automations/status/workflows" :is-active="false" data-test-id="automations-link"></sidebar-item>
+                                            <sidebar-item
+                            title="Products"
+                            icon="shopping-bag"
+                            href="https://dashboard.mailerlite.com/products"
+                            :is-active="false"
+                            data-test-id="products-link"
+                            badge="New"
+                            badge-type="success"
+                            badge-size="md"
+                            badge-local-storage-key="products_visited"
+                        ></sidebar-item>
+                                    </ul>
+
+                <ul class="space-y-2.5 xl:space-y-3 -mx-8 xl:-mx-10 pl-8 xl:pl-10 xl:mt-12 xl:mb-12 mt-8 mb-8">
+                                            <sidebar-item title="Account settings" icon="cog" href="https://dashboard.mailerlite.com/account/profile" :is-active="false" data-test-id="settings-link"></sidebar-item>
+                    
+                    <sidebar-item title="Integrations" icon="link" href="https://dashboard.mailerlite.com/integrations" :is-active="false" data-test-id="integrations-link"></sidebar-item>
+                    <sidebar-item title="File manager" icon="image" href="https://dashboard.mailerlite.com/file-manager" :is-active="false" data-test-id="file-manager-link"></sidebar-item>
+                                            <sidebar-item title="My templates" icon="collection" href="https://dashboard.mailerlite.com/templates" :is-active="false" data-test-id="templates-link"></sidebar-item>
+                    
+                </ul>
+
+            
+            <div class="mt-auto mb-6 flex flex-col">
+                
+                <transactional-email-link
+                    v-if="true"
+                    :show-popover-prop="false"
+                    :has-mailersend-account="false"
+                    app-url="https://dashboard.mailerlite.com/sso/login/mailersend"
+                    tooltip-seen-setting="mailersend_cta_seen"
+                ></transactional-email-link>
+
+                <ul class="flex items-center justify-between">
+                                            <tooltip
+                            width="20"
+                            offset="0,0"
+                            :message="__('Partner offers')"
+                            :should-show="false"
+                        >
+                            <li class="py-3 text-xs text-black dark:text-white text-opacity-75 hover:text-opacity-100 cursor-pointer flex items-center space-x-3 mt-auto">
+                                <a class="w-[83px] truncate" href="https://dashboard.mailerlite.com/partner-perks" data-test-id="partner-offers-link">Partner offers</a>
+                            </li>
+                        </tooltip>
+                    
+                    <divider-dot></divider-dot>
+                    <tooltip
+                        width="20"
+                        offset="0,0"
+                        :message="__('Refer a friend')"
+                        :should-show="false"
+                    >
+                        <li class="py-3 text-xs text-black dark:text-white text-opacity-75 hover:text-opacity-100 cursor-pointer flex items-center space-x-3 mt-auto">
+                            <a class="w-[82px] truncate" href="https://dashboard.mailerlite.com/refer" data-test-id="referral-link">Refer a friend</a>
+                        </li>
+                    </tooltip>
+                </ul>
+            </div>
+        
+    </div>
+
+        <!-- Tablet, mobile menu ⬇️ -->
+    <ul class="lg:hidden flex lg:space-y-3 lg:-mx-10 lg:pl-10 w-full lg:w-auto justify-around">
+        <sidebar-item title="Dashboard" icon="dashboard" href="https://dashboard.mailerlite.com/dashboard" :is-active="false"></sidebar-item>
+        <sidebar-item title="Campaigns" icon="email" href="https://dashboard.mailerlite.com/campaigns/status/sent" :is-active="false"></sidebar-item>
+        <sidebar-item title="Subscribers" icon="user" href="https://dashboard.mailerlite.com/subscribers" :is-active="true"></sidebar-item>
+        <sidebar-item title="Forms" icon="forms" href="https://dashboard.mailerlite.com/forms" :is-active="false" class="hidden md:flex"></sidebar-item>
+        <sidebar-item title="Sites" icon="browser" href="https://dashboard.mailerlite.com/sites" :is-active="false" class="hidden md:flex"></sidebar-item>
+        <sidebar-item title="Automation" icon="automation" href="https://dashboard.mailerlite.com/automations/status/workflows" :is-active="false"></sidebar-item>
+                    <sidebar-item
+                title="Products"
+                icon="shopping-bag"
+                href="https://dashboard.mailerlite.com/products"
+                :is-active="false"
+                class="hidden md:flex"
+                badge="New"
+                badge-type="success"
+                badge-size="smallerPadding"
+                badge-local-storage-key="products_visited"
+            ></sidebar-item>
+                <modal size="fullscreen" :with-footer="false" :bottom-position="'bottom-[87px]'">
+            <template #action>
+                <sidebar-item title="More" icon="more-horizontal"></sidebar-item>
+            </template>
+            <template #content>
+
+                <ul class="space-y-10">
+                                            <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white md:hidden" href="https://dashboard.mailerlite.com/products">
+                            <icon name="shopping-bag"></icon>
+                            <span>Products</span>
+                        </a>
+                                        <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white md:hidden" href="https://dashboard.mailerlite.com/forms">
+                        <icon name="forms"></icon>
+                        <span>Forms</span>
+                    </a>
+                    <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white md:hidden" href="https://dashboard.mailerlite.com/sites">
+                        <icon name="browser"></icon>
+                        <span>Sites</span>
+                    </a>
+                    <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white" href="https://dashboard.mailerlite.com/integrations">
+                        <icon name="link"></icon>
+                        <span>Integrations</span>
+                    </a>
+                    <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white" href="https://dashboard.mailerlite.com/file-manager">
+                        <icon name="image"></icon>
+                        <span>File manager</span>
+                    </a>
+                                        <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white" href="https://dashboard.mailerlite.com/templates">
+                        <icon name="collection"></icon>
+                        <span>My templates</span>
+                    </a>
+                                        <divider-line></divider-line>
+                    <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white" href="https://dashboard.mailerlite.com/account/profile">
+                        <icon name="cog"></icon>
+                        <span>Account settings</span>
+                    </a>
+                    <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white" href="https://dashboard.mailerlite.com/billing">
+                        <icon name="credit-card"></icon>
+                        <span>Plan and billing</span>
+                    </a>
+                    <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white" href="https://dashboard.mailerlite.com/users">
+                        <icon name="user"></icon>
+                        <span>Users</span>
+                    </a>
+                                        <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white" href="https://dashboard.mailerlite.com/configuration/domains">
+                        <icon name="globe"></icon>
+                        <span>Domains</span>
+                    </a>
+                                                            <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white" href="https://dashboard.mailerlite.com/configuration/subscribe-settings">
+                        <icon name="cog"></icon>
+                        <span>Subscribe settings</span>
+                    </a>
+                    <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white" href="https://dashboard.mailerlite.com/configuration/unsubscribe/form">
+                        <icon name="cog"></icon>
+                        <span>Unsubscribe settings</span>
+                    </a>
+                    <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white" href="https://dashboard.mailerlite.com/configuration/preference-center/form">
+                        <icon name="forms"></icon>
+                        <span>Preference center</span>
+                    </a>
+                    <a class="flex items-center space-x-3 cursor-pointer font-medium text-black dark:text-white" href="https://dashboard.mailerlite.com/configuration/notifications/subscriber">
+                        <icon name="inbox"></icon>
+                        <span>Email notifications</span>
+                    </a>
+                                        <divider-line></divider-line>
+                                            <div class="max-w-[207px] lg:max-w-none">
+                            <transactional-email-link
+                                v-if="true"
+                                :show-popover-prop="false"
+                                :has-mailersend-account="false"
+                                :is-mobile="true"
+                                app-url="https://dashboard.mailerlite.com/sso/login/mailersend"
+                                tooltip-seen-setting="mailersend_cta_seen"
+                            ></transactional-email-link>
+                        </div>
+
+                        <ul class="flex items-center space-x-4 mt-auto pb-8">
+                        <li class="py-3 text-xs text-black dark:text-white text-opacity-75 hover:text-opacity-100 cursor-pointer flex items-center space-x-3 mt-auto">
+                            <a href="https://dashboard.mailerlite.com/partner-perks" >Partner offers</a>
+                        </li>
+                                                    <divider-dot></divider-dot>
+                            <li class="py-3 text-xs text-black dark:text-white text-opacity-75 hover:text-opacity-100 cursor-pointer flex items-center space-x-3 mt-auto">
+                                <a href="https://dashboard.mailerlite.com/refer">Refer a friend</a>
+                            </li>
+                                            </ul>
+                </ul>
+            </template>
+        </modal>
+    </ul>
+    </div>
+
+        <div class="flex-1 overflow-auto" id="main">
+            
+            <notification-bar icon="exclamation" type="warning" :rounded="false" :justified-between="false" v-cloak>
+            <template #content>
+                Your account has been suspended and will be terminated.
+            </template>
+            <template #actions>
+                <modal title="Account termination notice" size="medium">
+                    <template #action>
+                        <btn size="small" type="warning">
+                            Read full notice
+                        </btn>
+                    </template>
+                    <template #footer>
+                        <btn href="https://dashboard.mailerlite.com/subscribers">Export subscribers</btn>
+                    </template>
+                    <template #content>
+                        <p>
+                            Your account has been terminated due to violation of our <a class="underline" target="_blank" href="https://www.mailerlite.com/legal/terms-of-service">Terms of Use</a> and/or <a class="underline" target="_blank" href="https://www.mailerlite.com/legal/anti-spam-policy">Anti-Spam Policy</a>.
+                        </p>
+                        <p class="mt-2">
+                            Our terms provide a set of regulations that clients must agree to follow. According to the <a class="underline" target="_blank" href="https://www.mailerlite.com/legal/anti-spam-policy">Anti-Spam Policy</a>, our services may not be used for sending unsolicited content emails ("spam"); newsletter campaigns must not breach certain thresholds, such as high spam, unsubscribe and/or bounce rates; and newsletters must be sent to email addresses that have agreed to receive them.
+                        </p>
+                        <p class="mt-2">
+                            We have completed a review of your account and concluded that your activity meets the criteria for inappropriate use of our services. As a result, we are forced to terminate your account. In accordance with our terms, we do not provide refunds for this type of termination.
+                        </p>
+                        <p class="mt-2">
+                            As per MailerLite’s data retention practices described in MailerLite’s <a class="underline" target="_blank" href="https://www.mailerlite.com/legal/privacy-policy">Privacy Policy</a>, your account with all its data will be deleted upon reaching 2 years of termination of your MailerLite account.
+                        </p>
+                    </template>
+                </modal>
+            </template>
+        </notification-bar>
+                                                    <notification-bar icon="exclamation" type="warning" :rounded="false" data-test-id="warning-notification-banner">
+        <template #content>
+            You have exceeded your plan’s subscriber limit.
+                    </template>
+    </notification-bar>
+
+                        <subscriber-import-status
+    import-id-prop=""
+    user-id=1409431
+    source="mailchimp"
+    v-cloak
+>
+    <message v-cloak namespace="import" :justified-between="false"></message>
+</subscriber-import-status>
+                        
+            <div class="xl:container mx-auto">
+                <div class="pt-6 xl:pb-4 px-8 xl:px-11 2xl:px-16" v-cloak>
+    <div class="hidden lg:flex justify-between">
+                    <div class="flex items-center space-x-5">
+                <div class="flex-shrink-0 flex-row">
+                    <dropdown>
+                        <template #action>
+                            <div data-test-id="select-account-dropdown" class="flex items-center space-x-3 cursor-pointer">
+                                                                    <div class="rounded flex h-7 w-7 items-center justify-center">
+                                        <div class="rounded h-7 w-7 bg-contain bg-center bg-no-repeat bg-white dark:bg-gray-600" style="background-image: url('https://storage.mlcdn.com/account_image/1396772/JOmGgU6Zu6mFsgmw3x5T4QcpryX3SkAOtYiDkbEy.png')"></div>
+                                    </div>
+                                                                <div class="flex flex-col">
+                                    <span class="text-xs tracking-wide text-black dark:text-white font-medium">Great Daily Blog</span>
+                                    <span class="text-xxs tracking-wide text-black dark:text-white text-opacity-50 leading-4">
+                                            Free plan
+                                        </span>
+                                </div>
+                                <icon class="text-black dark:text-white" name="chevron-down" size="12"></icon>
+                            </div>
+                        </template>
+                        <template #content>
+                                                            <dropdown-item href="https://dashboard.mailerlite.com/accounts" title="New account" icon="plus"></dropdown-item>
+                                                    </template>
+                    </dropdown>
+                </div>
+                                    <div>
+                        <btn
+                            type="secondary"
+                            href="https://dashboard.mailerlite.com/billing/upgrade"
+                        >Upgrade</btn>
+                    </div>
+                            </div>
+        
+        <div class="flex items-center space-x-4 ml-auto">
+
+            
+            
+            
+                            <div class="flex items-center space-x-3 cursor-pointer">
+                    <dropdown placement="left" :fixed-width="false">
+                        <template #action>
+                            <div class="flex gap-1 items-center text-black dark:text-white p-2 bg-gray-200 dark:bg-gray-600 hover:bg-opacity-75 rounded focus:outline-none">
+                                <icon name="apps" size="16"></icon>
+                            </div>
+                        </template>
+
+                        <template #content>
+                            <div class="min-w-[360px] flex flex-col">
+                                <div>
+                                    <div class="flex items-center space-x-3 rounded-md px-3 py-3 mx-2 my-1">
+                                        <div class="w-10 h-10 flex-shrink-0 rounded bg-gray-100 dark:bg-gray-800 dark:bg-opacity-50 flex justify-center items-center">
+                                            <icon name="mailerlite-logo" size="21"></icon>
+                                        </div>
+
+                                        <div>
+                                            <p class="text-sm font-medium dark:text-white text-gray-900">MailerLite</p>
+                                            <p class="text-xs text-gray-500">Marketing emails</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="border-t border-gray-200 dark:border-gray-600 my-1"></div>
+
+                                <div class="mb-1">
+                                    <div class="px-4 pt-2">
+                                        <p class="text-xs text-gray-500">Other products</p>
+                                    </div>
+
+                                    <a href="https://dashboard.mailerlite.com/sso/login/mailersend" class="flex group items-center space-x-3 hover:bg-gray-50 dark:hover:bg-gray-600 dark:hover:bg-opacity-50' rounded-md px-3 py-3 mx-2" onclick="
+                                        if (typeof posthog !== 'undefined') {
+                                            posthog.capture?.('app_selected', {
+                                                'product-type': 'mailersend',
+                                            })
+                                        }"
+                                    >
+                                        <div class="w-10 h-10 flex-shrink-0 rounded bg-gray-100 dark:bg-gray-800 dark:bg-opacity-50 flex justify-center items-center">
+                                            <icon name="mailersend-logo" size="18"></icon>
+                                        </div>
+
+                                        <div class="w-full">
+                                            <p class="text-sm font-medium dark:text-white text-gray-900">MailerSend</p>
+                                            <p class="text-xs text-gray-500">Send transactional emails</p>
+                                        </div>
+
+                                        <icon name="arrow-right" class="transform -translate-x-1 group-hover:translate-x-0 transition duration-200 ease-in-out dark:text-white text-gray-900 opacity-50"></icon>
+                                    </a>
+
+                                    <a href="https://dashboard.mailerlite.com/sso/login/mailercheck" class="flex group items-center space-x-3 hover:bg-gray-50 dark:hover:bg-gray-600 dark:hover:bg-opacity-50' rounded-md px-3 py-3 mx-2" onclick="
+                                        if (typeof posthog !== 'undefined') {
+                                            posthog.capture?.('app_selected', {
+                                                'product-type': 'mailercheck',
+                                            })
+                                        }"
+                                    >
+                                        <div class="w-10 h-10 flex-shrink-0 rounded bg-gray-100 dark:bg-gray-800 dark:bg-opacity-50 flex justify-center items-center">
+                                            <icon name="mailercheck-logo" size="18"></icon>
+                                        </div>
+
+                                        <div class="w-full">
+                                            <p class="text-sm font-medium dark:text-white text-gray-900">MailerCheck</p>
+                                            <p class="text-xs text-gray-500">Verify your email list</p>
+                                        </div>
+
+                                        <icon name="arrow-right" class="transform -translate-x-1 group-hover:translate-x-0 transition duration-200 ease-in-out dark:text-white text-gray-900 opacity-50"></icon>
+                                    </a>
+
+                                                                    </div>
+                            </div>
+                        </template>
+                    </dropdown>
+                </div>
+
+                <div class="h-full w-[1px] bg-black dark:bg-white opacity-10"></div>
+            
+            
+            <div class="flex items-center space-x-3 cursor-pointer w-">
+                <dropdown placement="right" :fixed-width="false" :help-menu="true">
+                    <template #action>
+                        <div class="text-black dark:text-white p-2 bg-gray-200 dark:bg-gray-600 hover:bg-opacity-75 rounded focus:outline-none flex flex-row items-center gap-1.5">
+                            <icon size="16" name="help-circle-solid"></icon>
+                            <span class="text-xs font-semibold">Help</span>
+                        </div>
+                    </template>
+                    <template #content>
+                        <div class="min-w-64 flex flex-col space-y-1">
+                            <dropdown-item href="https://dashboard.mailerlite.com/resources" title="Help center" icon="help" size="18" class="dark:text-white" :in-help-menu="true"></dropdown-item>
+                            <dropdown-item href="http://www.mailerlite.com/help" target="_blank" title="Knowledge base" icon="book-open" size="18" class="dark:text-white" :in-help-menu="true"></dropdown-item>
+                            <dropdown-item href="https://dashboard.mailerlite.com/integrations/api" target="_blank" title="API documentation" icon="terminal" size="18" class="dark:text-white" :in-help-menu="true"></dropdown-item>
+                            <div class="border-t border-gray-200 dark:border-gray-600 my-1"></div>
+
+                                                            <div class="flex items-center">
+                                    <dropdown-item
+                                        title="Chat support"
+                                        icon="live-chat"
+                                        size="18"
+                                        :muted="true"
+                                        :disabled="true"
+                                        class="dark:text-white flex-1"
+                                        :in-help-menu="true">
+                                    </dropdown-item>
+                                                                            <a href="https://dashboard.mailerlite.com/billing" class="ml-2 flex-shrink-0">
+                                            <badge type="warning">Upgrade your plan</badge>
+                                        </a>
+                                                                    </div>
+                            
+                            <dropdown-item href="https://dashboard.mailerlite.com/contact" target="_blank" title="Email support" icon="email-question" size="18" class="dark:text-white" :in-help-menu="true"></dropdown-item>
+
+                                                            <dropdown-item href="https://community.mailerlite.com/" target="_blank" title="Ask the community" icon="discussion" size="18" class="dark:text-white" :in-help-menu="true"></dropdown-item>
+                            
+                            
+                            
+                            
+                            
+                        </div>
+                    </template>
+                </dropdown>
+            </div>
+
+
+            
+                            <user-notifications
+                    :notifications-prop="[{&quot;id&quot;:&quot;ab4dff56-6dab-402b-a9ac-808ee11153fd&quot;,&quot;created_at&quot;:&quot;2025-03-24 15:08:57&quot;,&quot;updated_at&quot;:&quot;2025-03-24 15:08:57&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;Notice&quot;,&quot;subject&quot;:&quot;Google Workplace discount&quot;,&quot;content&quot;:&quot;Your advanced plan comes with a cost-saving perk! Get 15% off a new annual Google Workspace Business Standard plan. Click &lt;a href=\&quot;https:\/\/dashboard.mailerlite.com\/forms\/182\/81274181520458873\/share\&quot; target=\&quot;__blank\&quot;&gt;&lt;b&gt;here&lt;\/b&gt;&lt;\/a&gt; to receive your unique coupon code sent to your inbox&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;Notice&quot;,&quot;subject&quot;:&quot;Google Workplace discount&quot;,&quot;content&quot;:&quot;Your advanced plan comes with a cost-saving perk! Get 15% off a new annual Google Workspace Business Standard plan. Click &lt;a href=\&quot;https:\/\/dashboard.mailerlite.com\/forms\/182\/81274181520458873\/share\&quot; target=\&quot;__blank\&quot;&gt;&lt;b&gt;here&lt;\/b&gt;&lt;\/a&gt; to receive your unique coupon code sent to your inbox&quot;}},{&quot;id&quot;:&quot;11d62c65-b5b3-401d-a28a-6d13f4537c35&quot;,&quot;created_at&quot;:&quot;2025-03-19 15:52:50&quot;,&quot;updated_at&quot;:&quot;2025-03-19 15:52:50&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;Information&quot;,&quot;subject&quot;:&quot;You have free access to premium features!&quot;,&quot;content&quot;:&quot;You have free access to premium features for 30 days. Premium features include newsletter templates, auto resend, promotion pop-ups, click maps and live chat and email with our support team. Trial started at 2025-03-19 15:52:50. (UTC)&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;Information&quot;,&quot;subject&quot;:&quot;You have free access to premium features!&quot;,&quot;content&quot;:&quot;You have free access to premium features for 30 days. Premium features include newsletter templates, auto resend, promotion pop-ups, click maps and live chat and email with our support team. Trial started at 2025-03-19 15:52:50. (UTC)&quot;}},{&quot;id&quot;:&quot;1097&quot;,&quot;created_at&quot;:&quot;2025-07-22 11:24:45&quot;,&quot;updated_at&quot;:&quot;2025-07-22 11:24:45&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;NEW&quot;,&quot;subject&quot;:&quot;Turn your favorite AI tool into your email marketing assistant!&quot;,&quot;content&quot;:&quot;MailerLite\u2019s new Model Context Protocols (MCP) let you ask your favorite AI tool to analyze campaigns, create segments, and more. [Find out more in this blog post](https:\/\/www.mailerlite.com\/blog\/mcp-mailerlite).&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;NEW&quot;,&quot;subject&quot;:&quot;Turn your favorite AI tool into your email marketing assistant!&quot;,&quot;content&quot;:&quot;MailerLite\u2019s new Model Context Protocols (MCP) let you ask your favorite AI tool to analyze campaigns, create segments, and more. [Find out more in this blog post](https:\/\/www.mailerlite.com\/blog\/mcp-mailerlite).&quot;}},{&quot;id&quot;:&quot;1058&quot;,&quot;created_at&quot;:&quot;2025-06-19 03:04:05&quot;,&quot;updated_at&quot;:&quot;2025-06-19 03:04:05&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;\ud83d\udcb0 Sell digital products natively in MailerLite!&quot;,&quot;content&quot;:&quot;You can now host, sell, and deliver digital downloads without leaving MailerLite. Just set up Stripe to accept payments and let MailerLite handle the rest. You&#039;ll be able to use our new Product block to drop your digital products into emails, landing page and websites. [See how it works](https:\/\/www.mailerlite.com\/help\/create-a-digital-product)&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;\ud83d\udcb0 Sell digital products natively in MailerLite!&quot;,&quot;content&quot;:&quot;You can now host, sell, and deliver digital downloads without leaving MailerLite. Just set up Stripe to accept payments and let MailerLite handle the rest. You&#039;ll be able to use our new Product block to drop your digital products into emails, landing page and websites. [See how it works](https:\/\/www.mailerlite.com\/help\/create-a-digital-product)&quot;}},{&quot;id&quot;:&quot;1055&quot;,&quot;created_at&quot;:&quot;2024-06-06 14:09:52&quot;,&quot;updated_at&quot;:&quot;2024-06-06 14:09:52&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;\ud83c\udf89 Squarespace users: Discover our new e-commerce integration&quot;,&quot;content&quot;:&quot;Our brand-new Squarespace Commerce integration is here! Unlock exciting new features to level up your marketing. Purchase-based automation triggers. Subscriber sync. Product boxes. Sales tracking. It\u2019s all you need to grow your store and more! [Find out how](https:\/\/www.mailerlite.com\/blog\/squarespace-email-marketing-integration).&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;\ud83c\udf89 Squarespace users: Discover our new e-commerce integration&quot;,&quot;content&quot;:&quot;Our brand-new Squarespace Commerce integration is here! Unlock exciting new features to level up your marketing. Purchase-based automation triggers. Subscriber sync. Product boxes. Sales tracking. It\u2019s all you need to grow your store and more! [Find out how](https:\/\/www.mailerlite.com\/blog\/squarespace-email-marketing-integration).&quot;}},{&quot;id&quot;:&quot;1052&quot;,&quot;created_at&quot;:&quot;2024-04-02 14:48:36&quot;,&quot;updated_at&quot;:&quot;2024-04-02 14:48:36&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;\ud83c\udf89 New Integrations: Squarespace, Figma, Adobe Express!&quot;,&quot;content&quot;:&quot;Discover the latest tools designed to make your email and website design tasks simpler and more efficient. These integrations are here to fill the gaps in your creative process, allowing you to produce beautiful designs with ease and speed. [Learn more here](https:\/\/www.mailerlite.com\/blog\/squarespace-figma-adobe-express-integrations)!&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;\ud83c\udf89 New Integrations: Squarespace, Figma, Adobe Express!&quot;,&quot;content&quot;:&quot;Discover the latest tools designed to make your email and website design tasks simpler and more efficient. These integrations are here to fill the gaps in your creative process, allowing you to produce beautiful designs with ease and speed. [Learn more here](https:\/\/www.mailerlite.com\/blog\/squarespace-figma-adobe-express-integrations)!&quot;}},{&quot;id&quot;:&quot;42&quot;,&quot;created_at&quot;:&quot;2023-08-10 13:46:57&quot;,&quot;updated_at&quot;:&quot;2023-08-10 13:46:57&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;Our Canva integration is here! \ud83c\udfa8&quot;,&quot;content&quot;:&quot;Designing eye-catching emails is now faster than ever, thanks to our new Canva integration. This much-requested feature lets you export Canva designs to your MailerLite file manager in seconds. Read our [blog post](https:\/\/www.mailerlite.com\/blog\/canva-email-marketing) for more details and learn 5 ways to use Canva in your email marketing.&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;Our Canva integration is here! \ud83c\udfa8&quot;,&quot;content&quot;:&quot;Designing eye-catching emails is now faster than ever, thanks to our new Canva integration. This much-requested feature lets you export Canva designs to your MailerLite file manager in seconds. Read our [blog post](https:\/\/www.mailerlite.com\/blog\/canva-email-marketing) for more details and learn 5 ways to use Canva in your email marketing.&quot;}}]"
+                    ref="userNotifications"
+                    v-slot="{
+                        hasUnreadNotifications, showOpenedNotification, closeNotification, isOpenedNotificationRead,
+                        markAsRead, openedNotification, markdown, showList, notifications, showEmptyState, showLoader,
+                        openNotification
+                    }"
+                    v-cloak
+                >
+                    <div class="hidden md:block">
+                        <dropdown placement="right" :fixed-width="false">
+                            <template #action>
+                                <div data-test-id="notifications-icon" class="cursor-pointer flex items-center justify-center p-2 rounded bg-gray-200 dark:bg-gray-600 hover:bg-opacity-75">
+                                    <icon class="text-black dark:text-white" name="notifications-solid" size="16"></icon>
+                                    <div v-if="hasUnreadNotifications" class="absolute top-0 right-0 h-1.5 w-1.5 rounded-full -m-0.5 bg-red-500 ring-2 ring-gray-100 dark:ring-gray-800"></div>
+                                </div>
+                            </template>
+                            <div class="w-96">
+                                <template v-if="showOpenedNotification">
+                                    <div class="sticky top-0 bg-white dark:bg-gray-600 px-3 py-2 border-b border-gray-200 dark:border-gray-600 border-opacity-75 flex justify-between">
+                                        <btn @click.prevent="closeNotification()" type="base-link" size="xs" icon="chevron-left" icon-placement="left">Go back</btn>
+                                                                                    <btn v-if="!isOpenedNotificationRead" @click.prevent="markAsRead(openedNotification); closeNotification()" size="xs">Mark as read</btn>
+                                                                            </div>
+                                    <div class="p-3 space-y-1">
+                                        <div>
+                                            <badge :type="openedNotification.notification?.badge" v-text="openedNotification.notification?.badge_text || 'Information'" class="mb-1"></badge>
+                                            <span v-text="openedNotification.notification?.subject" class="ml-2 font-semibold text-sm dark:text-white"></span>
+                                        </div>
+                                        <p class="!text-xs leading-relaxed" v-html="markdown(openedNotification.notification?.content ?? '')"></p>
+                                    </div>
+                                </template>
+                                <template v-if="showList">
+                                    <div class="sticky top-0 px-3 py-2 bg-white dark:bg-gray-600 border-b border-gray-200 dark:border-gray-600 border-opacity-75">
+                                        <span class="block text-xs text-black dark:text-white font-medium">Notifications</span>
+                                    </div>
+                                    <div data-test-id="notification-row" class="divide-y divide-gray-200 dark:divide-gray-600 divide-opacity-75">
+                                        <div v-for="notification in notifications" :key="notification.id" class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-600 dark:hover:bg-opacity-50 cursor-pointer flex flex-col items-start" @click.prevent="openNotification(notification)">
+                                            <div>
+                                                <badge :type="notification.notification?.badge" v-text="notification.notification?.badge_text || 'Information'" class="mb-1"></badge>
+                                                <span v-text="notification.notification?.subject" class="ml-2 font-semibold text-sm dark:text-white"></span>
+                                            </div>
+                                            <p class="mt-1 !text-xs leading-relaxed line-clamp-2 h-10" v-html="markdown(notification.notification?.content ?? '')"></p>
+                                        </div>
+                                    </div>
+                                </template>
+                                <div v-if="showLoader" class="px-3 py-2 border-t border-gray-200 dark:border-gray-600 border-opacity-75">
+                                    <div class="h-3 bg-gray-100 dark:bg-gray-600 rounded w-1/4 animate-pulse mb-1"></div>
+                                    <div class="h-3 bg-gray-100 dark:bg-gray-600 rounded w-1/2 animate-pulse"></div>
+                                </div>
+                                <empty-state v-if="showEmptyState" title="No new notifications" size="small" #description>
+                                    We’ll notify you when something new arrives
+                                </empty-state>
+                            </div>
+                        </dropdown>
+                    </div>
+                </user-notifications>
+            
+            
+            
+                            <dropdown placement="right">
+                    <template #action>
+                        <div data-test-id="user-dropdown" class="flex items-center space-x-3 cursor-pointer">
+
+                            <div class="flex flex-col">
+                                <span class="text-xs tracking-wide text-black dark:text-white font-medium text-right">Omar Atiq</span>
+                                <span class="text-xxs tracking-wide text-black dark:text-white text-opacity-50 text-right leading-4">primepathleads@gmail.com</span>
+                            </div>
+
+                            <div class="rounded flex h-7 w-7 items-center justify-center">
+                                <img src="https://www.gravatar.com/avatar/401b5212287183ac6c76379eceeb24f2?d=https://dashboard.mailerlite.com/images/user-default.png" class="rounded">
+                            </div>
+
+                            
+                            <icon class="text-black dark:text-white" name="chevron-down" size="12"></icon>
+                        </div>
+                    </template>
+                    <template #content>
+                        <dropdown-item title="My profile" href="https://dashboard.mailerlite.com/user/profile" icon="user"></dropdown-item>
+                                                    <dropdown-item
+                                title="Log out"
+                                icon="logout"
+                                href="#"
+                                onclick="event.preventDefault();
+                                                                            window.dataLayer = window.dataLayer || []
+                                        window.dataLayer.push({
+                                            'event': 'logout',
+                                            'event_category': 'user_authentication',
+                                            'ml_account_id': '1396772',
+                                            'ml_user_id': '1409431',
+                                        });
+
+                                        if (typeof posthog !== 'undefined') {
+                                            posthog.capture?.('logout', {
+                                                'event_category': 'user_authentication',
+                                                'ml_account_id': '1396772',
+                                                'ml_user_id': '1409431',
+                                            })
+                                            try {
+                                                // if posthog is blocked and not initialized, this might throw an error
+                                                posthog.reset(true)
+                                            } catch(e) {}
+                                        }
+                                                                        document.getElementById('logout-form').submit();"
+                            ></dropdown-item>
+                                                                    </template>
+                </dropdown>
+                    </div>
+
+
+    </div>
+
+    <div class="lg:hidden flex justify-end space-x-4">
+                    <div class="space-x-3 flex">
+                <div class="flex items-center space-x-3 cursor-pointer">
+                    <a href="https://dashboard.mailerlite.com/resources">
+                        <div class="block relative text-black dark:text-white p-2 bg-gray-200 dark:bg-gray-600 hover:bg-opacity-75 rounded focus:outline-none"><icon name="help-circle-solid" size="16" ></icon>
+                        </div>
+                    </a>
+                </div>
+                                    <user-notifications
+                        :notifications-prop="[{&quot;id&quot;:&quot;ab4dff56-6dab-402b-a9ac-808ee11153fd&quot;,&quot;created_at&quot;:&quot;2025-03-24 15:08:57&quot;,&quot;updated_at&quot;:&quot;2025-03-24 15:08:57&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;Notice&quot;,&quot;subject&quot;:&quot;Google Workplace discount&quot;,&quot;content&quot;:&quot;Your advanced plan comes with a cost-saving perk! Get 15% off a new annual Google Workspace Business Standard plan. Click &lt;a href=\&quot;https:\/\/dashboard.mailerlite.com\/forms\/182\/81274181520458873\/share\&quot; target=\&quot;__blank\&quot;&gt;&lt;b&gt;here&lt;\/b&gt;&lt;\/a&gt; to receive your unique coupon code sent to your inbox&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;Notice&quot;,&quot;subject&quot;:&quot;Google Workplace discount&quot;,&quot;content&quot;:&quot;Your advanced plan comes with a cost-saving perk! Get 15% off a new annual Google Workspace Business Standard plan. Click &lt;a href=\&quot;https:\/\/dashboard.mailerlite.com\/forms\/182\/81274181520458873\/share\&quot; target=\&quot;__blank\&quot;&gt;&lt;b&gt;here&lt;\/b&gt;&lt;\/a&gt; to receive your unique coupon code sent to your inbox&quot;}},{&quot;id&quot;:&quot;11d62c65-b5b3-401d-a28a-6d13f4537c35&quot;,&quot;created_at&quot;:&quot;2025-03-19 15:52:50&quot;,&quot;updated_at&quot;:&quot;2025-03-19 15:52:50&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;Information&quot;,&quot;subject&quot;:&quot;You have free access to premium features!&quot;,&quot;content&quot;:&quot;You have free access to premium features for 30 days. Premium features include newsletter templates, auto resend, promotion pop-ups, click maps and live chat and email with our support team. Trial started at 2025-03-19 15:52:50. (UTC)&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;Information&quot;,&quot;subject&quot;:&quot;You have free access to premium features!&quot;,&quot;content&quot;:&quot;You have free access to premium features for 30 days. Premium features include newsletter templates, auto resend, promotion pop-ups, click maps and live chat and email with our support team. Trial started at 2025-03-19 15:52:50. (UTC)&quot;}},{&quot;id&quot;:&quot;1097&quot;,&quot;created_at&quot;:&quot;2025-07-22 11:24:45&quot;,&quot;updated_at&quot;:&quot;2025-07-22 11:24:45&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;NEW&quot;,&quot;subject&quot;:&quot;Turn your favorite AI tool into your email marketing assistant!&quot;,&quot;content&quot;:&quot;MailerLite\u2019s new Model Context Protocols (MCP) let you ask your favorite AI tool to analyze campaigns, create segments, and more. [Find out more in this blog post](https:\/\/www.mailerlite.com\/blog\/mcp-mailerlite).&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;NEW&quot;,&quot;subject&quot;:&quot;Turn your favorite AI tool into your email marketing assistant!&quot;,&quot;content&quot;:&quot;MailerLite\u2019s new Model Context Protocols (MCP) let you ask your favorite AI tool to analyze campaigns, create segments, and more. [Find out more in this blog post](https:\/\/www.mailerlite.com\/blog\/mcp-mailerlite).&quot;}},{&quot;id&quot;:&quot;1058&quot;,&quot;created_at&quot;:&quot;2025-06-19 03:04:05&quot;,&quot;updated_at&quot;:&quot;2025-06-19 03:04:05&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;\ud83d\udcb0 Sell digital products natively in MailerLite!&quot;,&quot;content&quot;:&quot;You can now host, sell, and deliver digital downloads without leaving MailerLite. Just set up Stripe to accept payments and let MailerLite handle the rest. You&#039;ll be able to use our new Product block to drop your digital products into emails, landing page and websites. [See how it works](https:\/\/www.mailerlite.com\/help\/create-a-digital-product)&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;\ud83d\udcb0 Sell digital products natively in MailerLite!&quot;,&quot;content&quot;:&quot;You can now host, sell, and deliver digital downloads without leaving MailerLite. Just set up Stripe to accept payments and let MailerLite handle the rest. You&#039;ll be able to use our new Product block to drop your digital products into emails, landing page and websites. [See how it works](https:\/\/www.mailerlite.com\/help\/create-a-digital-product)&quot;}},{&quot;id&quot;:&quot;1055&quot;,&quot;created_at&quot;:&quot;2024-06-06 14:09:52&quot;,&quot;updated_at&quot;:&quot;2024-06-06 14:09:52&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;\ud83c\udf89 Squarespace users: Discover our new e-commerce integration&quot;,&quot;content&quot;:&quot;Our brand-new Squarespace Commerce integration is here! Unlock exciting new features to level up your marketing. Purchase-based automation triggers. Subscriber sync. Product boxes. Sales tracking. It\u2019s all you need to grow your store and more! [Find out how](https:\/\/www.mailerlite.com\/blog\/squarespace-email-marketing-integration).&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;\ud83c\udf89 Squarespace users: Discover our new e-commerce integration&quot;,&quot;content&quot;:&quot;Our brand-new Squarespace Commerce integration is here! Unlock exciting new features to level up your marketing. Purchase-based automation triggers. Subscriber sync. Product boxes. Sales tracking. It\u2019s all you need to grow your store and more! [Find out how](https:\/\/www.mailerlite.com\/blog\/squarespace-email-marketing-integration).&quot;}},{&quot;id&quot;:&quot;1052&quot;,&quot;created_at&quot;:&quot;2024-04-02 14:48:36&quot;,&quot;updated_at&quot;:&quot;2024-04-02 14:48:36&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;\ud83c\udf89 New Integrations: Squarespace, Figma, Adobe Express!&quot;,&quot;content&quot;:&quot;Discover the latest tools designed to make your email and website design tasks simpler and more efficient. These integrations are here to fill the gaps in your creative process, allowing you to produce beautiful designs with ease and speed. [Learn more here](https:\/\/www.mailerlite.com\/blog\/squarespace-figma-adobe-express-integrations)!&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;\ud83c\udf89 New Integrations: Squarespace, Figma, Adobe Express!&quot;,&quot;content&quot;:&quot;Discover the latest tools designed to make your email and website design tasks simpler and more efficient. These integrations are here to fill the gaps in your creative process, allowing you to produce beautiful designs with ease and speed. [Learn more here](https:\/\/www.mailerlite.com\/blog\/squarespace-figma-adobe-express-integrations)!&quot;}},{&quot;id&quot;:&quot;42&quot;,&quot;created_at&quot;:&quot;2023-08-10 13:46:57&quot;,&quot;updated_at&quot;:&quot;2023-08-10 13:46:57&quot;,&quot;read_at&quot;:null,&quot;data&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;Our Canva integration is here! \ud83c\udfa8&quot;,&quot;content&quot;:&quot;Designing eye-catching emails is now faster than ever, thanks to our new Canva integration. This much-requested feature lets you export Canva designs to your MailerLite file manager in seconds. Read our [blog post](https:\/\/www.mailerlite.com\/blog\/canva-email-marketing) for more details and learn 5 ways to use Canva in your email marketing.&quot;},&quot;notification&quot;:{&quot;badge&quot;:&quot;success&quot;,&quot;badge_text&quot;:&quot;New&quot;,&quot;subject&quot;:&quot;Our Canva integration is here! \ud83c\udfa8&quot;,&quot;content&quot;:&quot;Designing eye-catching emails is now faster than ever, thanks to our new Canva integration. This much-requested feature lets you export Canva designs to your MailerLite file manager in seconds. Read our [blog post](https:\/\/www.mailerlite.com\/blog\/canva-email-marketing) for more details and learn 5 ways to use Canva in your email marketing.&quot;}}]"
+                        ref="userNotifications"
+                        v-slot="{
+                        hasUnreadNotifications, showOpenedNotification, closeNotification, isOpenedNotificationRead,
+                        markAsRead, openedNotification, markdown, showList, notifications, showEmptyState, showLoader,
+                        openNotification
+                    }"
+                        v-cloak
+                    >
+                        <div>
+                            <dropdown placement="right" :fixed-width="false">
+                                <template #action>
+                                    <div data-test-id="notifications-icon" class="cursor-pointer flex items-center justify-center p-2 rounded bg-gray-200 dark:bg-gray-600 hover:bg-opacity-75">
+                                        <icon class="text-black dark:text-white" name="notifications-solid" size="16" ></icon>
+                                        <div v-if="hasUnreadNotifications" class="absolute top-0 right-0 h-1.5 w-1.5 rounded-full -m-0.5 bg-red-500 ring-2 ring-gray-100 dark:ring-gray-800"></div>
+                                    </div>
+                                </template>
+                                <div class="w-96">
+                                    <template v-if="showOpenedNotification">
+                                        <div class="sticky top-0 bg-white dark:bg-gray-600 px-3 py-2 border-b border-gray-200 dark:border-gray-600 border-opacity-75 flex justify-between">
+                                            <btn @click.prevent="closeNotification()" type="base-link" size="xs" icon="chevron-left" icon-placement="left">Go back</btn>
+                                                                                            <btn v-if="!isOpenedNotificationRead" @click.prevent="markAsRead(openedNotification); closeNotification()" size="xs">Mark as read</btn>
+                                                                                    </div>
+                                        <div class="p-3 space-y-1">
+                                            <div>
+                                                <badge :type="openedNotification.notification?.badge" v-text="openedNotification.notification?.badge_text || 'Information'" class="mb-1"></badge>
+                                                <span v-text="openedNotification.notification?.subject" class="ml-2 font-semibold text-sm dark:text-white"></span>
+                                            </div>
+                                            <p class="!text-xs leading-relaxed" v-html="markdown(openedNotification.notification?.content ?? '')"></p>
+                                        </div>
+                                    </template>
+                                    <template v-if="showList">
+                                        <div class="sticky top-0 px-3 py-2 bg-white dark:bg-gray-600 border-b border-gray-200 dark:border-gray-600 border-opacity-75">
+                                            <span class="block text-xs text-black dark:text-white font-medium">Notifications</span>
+                                        </div>
+                                        <div data-test-id="notification-row" class="divide-y divide-gray-200 dark:divide-gray-600 divide-opacity-75">
+                                            <div v-for="notification in notifications" :key="notification.id" class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-600 dark:hover:bg-opacity-50 cursor-pointer flex flex-col items-start" @click.prevent="openNotification(notification)">
+                                                <div>
+                                                    <badge :type="notification.notification?.badge" v-text="notification.notification?.badge_text || 'Information'" class="mb-1"></badge>
+                                                    <span v-text="notification.notification?.subject" class="ml-2 font-semibold text-sm dark:text-white"></span>
+                                                </div>
+                                                <p class="mt-1 !text-xs leading-relaxed line-clamp-2 h-10" v-html="markdown(notification.notification?.content ?? '')"></p>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    <div v-if="showLoader" class="px-3 py-2 border-t border-gray-200 dark:border-gray-600 border-opacity-75">
+                                        <div class="h-3 bg-gray-100 dark:bg-gray-600 rounded w-1/4 animate-pulse mb-1"></div>
+                                        <div class="h-3 bg-gray-100 dark:bg-gray-600 rounded w-1/2 animate-pulse"></div>
+                                    </div>
+                                    <empty-state v-if="showEmptyState" title="No new notifications" size="small" #description>
+                                        We’ll notify you when something new arrives
+                                    </empty-state>
+                                </div>
+                            </dropdown>
+                        </div>
+                    </user-notifications>
+                            </div>
+            <dropdown placement="right">
+                <template #action>
+                    <div class="flex items-center space-x-3 cursor-pointer">
+
+                        <div class="flex flex-col">
+                                                            <span class="text-xs tracking-wide text-black dark:text-white font-medium text-right">Great Daily Blog</span>
+                                                        <span class="text-xxs tracking-wide text-black dark:text-white text-opacity-50 text-right leading-4">Omar Atiq</span>
+                        </div>
+
+                        <div class="flex items-center justify-center w-7 h-7">
+                            <img src="https://www.gravatar.com/avatar/401b5212287183ac6c76379eceeb24f2?d=https://dashboard.mailerlite.com/images/user-default.png" class="w-7 h-7 rounded">
+                        </div>
+                        <icon class="text-black dark:text-white" name="chevron-down" size="12"></icon>
+
+                    </div>
+                </template>
+                <template #content>
+                    <dropdown-item title="My profile" href="https://dashboard.mailerlite.com/user/profile" icon="user"></dropdown-item>
+                                            <divider-line inset="small"></divider-line>
+                                                    <dropdown-item title="Account settings" icon="cog" href="https://dashboard.mailerlite.com/account/profile"></dropdown-item>
+                            <dropdown-item title="Users" icon="user" href="https://dashboard.mailerlite.com/users"></dropdown-item>
+                                                                            <dropdown-item href="https://dashboard.mailerlite.com/accounts" title="New account" icon="plus"></dropdown-item>
+                                                                <divider-line inset="small"></divider-line>
+                    <dropdown-item
+                        title="Log out"
+                        icon="logout"
+                        href="#"
+                        onclick="event.preventDefault();
+                            document.getElementById('logout-form').submit();"
+                    ></dropdown-item>
+                    <divider-line inset="small"></divider-line>
+                    <div class="px-4 pb-1 pt-2">
+                        <p class="text-xs text-gray-500">Other products</p>
+                    </div>
+                    <dropdown-item href="https://dashboard.mailerlite.com/accounts" title="Send transactional emails" icon="mailersend-logo">
+                    </dropdown-item><dropdown-item href="https://dashboard.mailerlite.com/accounts" title="Verify your email list" icon="mailercheck-logo"></dropdown-item>
+                </template>
+            </dropdown>
+            </div>
+
+    <form id="logout-form" action="https://dashboard.mailerlite.com/logout" method="POST" style="display: none;">
+        <input type="hidden" name="_token" value="SeuEmgrhRsiL6XNP7HjS7vQNzAA4amwEzXZiycHm" autocomplete="off">    </form>
+</div>
+
+                <main class="px-6 lg:px-8 xl:px-11 2xl:px-16 pt-8 xl:pb-10 2xl:pb-16 pb-32">
+                    
+    <header-bar title="Subscribers">
+                                                    
+    <template #notification-wide>
+            </template>
+
+    <template #tabs>
+        <tab-item
+            title="All subscribers"
+            :is-active="true"
+            href="https://dashboard.mailerlite.com/subscribers"
+            data-test-id="all-subscribers-tab">
+        </tab-item>
+        <tab-item
+            title="Segments"
+            :is-active="false"
+            href="https://dashboard.mailerlite.com/segments"
+            data-test-id="segments-tab">
+        </tab-item>
+        <tab-item
+            title="Groups"
+            :is-active="false"
+            href="https://dashboard.mailerlite.com/groups"
+            data-test-id="groups-tab">
+        </tab-item>
+        <tab-item
+            title="Fields"
+            :is-active="false"
+            href="https://dashboard.mailerlite.com/subscribers/fields"
+            data-test-id="fields-tab">
+        </tab-item>
+        <tab-item
+            title="Stats"
+            :is-active="false"
+            href="https://dashboard.mailerlite.com/subscribers/stats"
+            data-test-id="stats-tab">
+        </tab-item>
+        <tab-item
+            title="Clean up inactive"
+            :is-active="false"
+            href="https://dashboard.mailerlite.com/subscribers/inactive"
+            data-test-id="inactive-subscribers-tab">
+        </tab-item>
+        <tab-item
+            title="History"
+            :is-active="false"
+            href="https://dashboard.mailerlite.com/subscribers/history"
+            data-test-id="history-tab">
+        </tab-item>
+    </template>
+</header-bar>
+
+    <div class="space-y-10">
+        <subscribers
+            page-type="subscribers"
+            :fields="{&quot;name&quot;:&quot;Name&quot;,&quot;last_name&quot;:&quot;Last name&quot;,&quot;company&quot;:&quot;Company&quot;,&quot;country&quot;:&quot;Country&quot;,&quot;city&quot;:&quot;City&quot;,&quot;phone&quot;:&quot;Phone&quot;,&quot;state&quot;:&quot;State&quot;,&quot;z_i_p&quot;:&quot;Zip&quot;,&quot;groups&quot;:&quot;Groups&quot;}"
+            :field-types="{&quot;name&quot;:&quot;text&quot;,&quot;last_name&quot;:&quot;text&quot;,&quot;company&quot;:&quot;text&quot;,&quot;country&quot;:&quot;text&quot;,&quot;city&quot;:&quot;text&quot;,&quot;phone&quot;:&quot;text&quot;,&quot;state&quot;:&quot;text&quot;,&quot;z_i_p&quot;:&quot;text&quot;}"
+            :searchable-fields="{&quot;name&quot;:{&quot;id&quot;:1,&quot;account_id&quot;:null,&quot;created_at&quot;:&quot;2021-04-09T12:51:20.000000Z&quot;,&quot;updated_at&quot;:&quot;2021-04-09T12:51:20.000000Z&quot;,&quot;deleted_at&quot;:null,&quot;name&quot;:&quot;Name&quot;,&quot;key&quot;:&quot;name&quot;,&quot;type&quot;:&quot;text&quot;},&quot;last_name&quot;:{&quot;id&quot;:2,&quot;account_id&quot;:null,&quot;created_at&quot;:&quot;2021-04-09T12:51:20.000000Z&quot;,&quot;updated_at&quot;:&quot;2021-04-09T12:51:20.000000Z&quot;,&quot;deleted_at&quot;:null,&quot;name&quot;:&quot;Last name&quot;,&quot;key&quot;:&quot;last_name&quot;,&quot;type&quot;:&quot;text&quot;},&quot;company&quot;:{&quot;id&quot;:3,&quot;account_id&quot;:null,&quot;created_at&quot;:&quot;2021-04-09T12:51:20.000000Z&quot;,&quot;updated_at&quot;:&quot;2023-02-18T20:16:22.000000Z&quot;,&quot;deleted_at&quot;:null,&quot;name&quot;:&quot;Company&quot;,&quot;key&quot;:&quot;company&quot;,&quot;type&quot;:&quot;text&quot;}}"
+            :selectable="true"
+            v-slot="{
+                search, searchPhrase, pageType, savedSegment, isRulesEmpty, loadFirstPage, refreshingSubscribers,
+                clearFilters, showCreateSegmentModal, hasSegmentChanges, resetSegmentChanges, saveSegmentChanges,
+                savingSegment, status, total, showAddToGroupModal, hasSelectedSubscribers, showRemoveFromGroupModal,
+                showConfirmModalToUnsubscribe, moveToActive, handleDeleteSubscribers, exportCsv, selectedSubscribersCount,
+                toggleableColumns, toggledColumns, exportData, clearExportData, subscribers, loading, order, orderBy,
+                sortUpdate, allColumns, selectAllVisible, selectAll, isDeletedSubscriber, selectedSubscribers, select,
+                getSubscriberLink, prepareGroupNamesForTable, prevPage, prevDisabled, nextPage, nextDisabled, sortUpdated, from, to,
+                updateSelectedSubscribers, updateToggledColumns, updateToggleableColumns, syncOrder, syncOrderBy, errorMessage,
+                syncSearchPhrase, searchApplied, clearSearch, showManageGroupsForSubscriberModal, confirmSubscribe, confirmUnsubscribe,
+                confirmForget, confirmDelete, bulkDeleteInitiated, deletedSubscribersCount
+            }"
+            v-cloak
+            :can-see-created="false"
+        >
+            <div class="flex flex-col space-y-10">
+    <card>
+        <template #content>
+            <div class="pb-3">
+                <notification-bar v-if="savedSegment" type="success" icon="check-circle" #content>Changes were successfully applied.</notification-bar>
+                <notification-bar v-if="errorMessage" type="warning" icon="exclamation" #content>{{ errorMessage }}</notification-bar>
+                <message></message>
+            </div>
+            <advanced-filter :page-type="pageType" :can-see-created="false"></advanced-filter>
+
+        </template>
+
+        <template #pagination v-if="pageType === 'subscribers' && !isRulesEmpty || pageType === 'segments'">
+            <div class="flex justify-between items-center ml-auto">
+                <btn-row v-if="pageType === 'subscribers' && !isRulesEmpty">
+                    <btn
+                        data-test-id="clear-filter-button"
+                        type="ghost"
+                        @click.prevent="clearFilters"
+                        icon="close"
+                    >
+                        Clear
+                    </btn>
+
+                    <btn
+                        data-test-id="save-segment-button"
+                        type="secondary"
+                        @click.prevent="showCreateSegmentModal"
+                    >
+                        Save as segment
+                    </btn>
+                    <btn
+                        data-test-id="apply-filter-button"
+                        type="primary"
+                        @click.prevent="loadFirstPage"
+                        :icon="refreshingSubscribers ? 'spinner' : ''"
+                    >
+                        {{ refreshingSubscribers ? 'Refreshing...' : 'Apply filter' }}
+                    </btn>
+                </btn-row>
+                <btn-row v-if="pageType === 'segments'">
+
+                    <btn
+                        data-test-id="refresh-button"
+                        type="secondary"
+                        @click.prevent="loadFirstPage"
+                        :icon="refreshingSubscribers ? 'spinner' : 'refresh-ccw'"
+                    >
+                        {{ refreshingSubscribers ? 'Refreshing...' : 'Refresh' }}
+                    </btn>
+
+                    <btn data-test-id="reset-button" v-if="hasSegmentChanges" type="secondary" @click.prevent="resetSegmentChanges">
+                        Reset changes
+                    </btn>
+
+                                            <btn data-test-id="save-changes-button" v-if="hasSegmentChanges" type="primary" @click.prevent="saveSegmentChanges" :class="{ saving: savingSegment}" :icon="savingSegment ? 'spinner' : ''">
+                            Save changes
+                        </btn>
+                                    </btn-row>
+            </div>
+        </template>
+    </card>
+
+    <card inset="none">
+
+        <template #controls>
+            <div class="flex flex-col space-y-6">
+
+                <div class="flex flex-col md:flex-row justify-between gap-6 md:gap-0 items-start md:items-center">
+                    <div class="flex flex-col space-y-1 order-last md:order-first w-full md:w-auto">
+
+                        <span class="flex flex-col sm:flex-row items-start sm:items-center gap-2 tracking-wide text-black dark:text-white text-opacity-75 text-sm">
+                            <span>Showing</span>
+                            <status-filter :status="status"></status-filter>
+                            <span>subscribers</span>
+                        </span>
+                        <span data-test-id="subscribers-count" class="font-semibold text-black dark:text-white text-3xl">{{ total.toLocaleString() }}</span>
+
+                    </div>
+
+                    <div class="w-full md:w-auto">
+                        <form @submit.prevent="search" class="w-full md:w-72">
+                            <form-input
+                                data-test-id="search-subscribers-input"
+                                :model-value="searchPhrase"
+                                @update:model-value="syncSearchPhrase"
+                                placeholder="Search by email, name, or company"
+                            >
+                                <template #append>
+                                    <btn type="secondary" icon="search" class="rounded-l-none" button-type="submit"></btn>
+                                </template>
+                            </form-input>
+                        </form>
+                    </div>
+                </div>
+                <notification-bar type="neutral" v-if="searchApplied"
+                                  class="mt-6">
+                    <template #content>
+                        <span>Filter by:</span>
+                        <span>
+                            {{ searchApplied }}
+                        </span>
+                    </template>
+                    <template #actions>
+                        <btn @click="clearSearch" icon="close" type="secondary"
+                             size="small">Clear filter</btn>
+                    </template>
+                </notification-bar>
+
+                <message namespace="subscribers-list"></message>
+
+                <hr class="border-gray-100 dark:border-gray-600 -mx-8">
+
+                <div class="flex justify-between items-center">
+                    <btn-row>
+
+                        
+                            <dropdown>
+                                <template #action="{ disabled }">
+                                    <btn
+                                        data-test-id="actions-button"
+                                        :disabled="disabled"
+                                        type="secondary"
+                                        icon="chevron-down"
+                                        icon-placement="right"
+                                    >
+                                        Actions
+                                    </btn>
+                                </template>
+                                <template #content>
+                                                                            <dropdown-item
+                                            data-test-id="add-to-group-action"
+                                            title="Add to group"
+                                            icon="plus-circle"
+                                            @click="showAddToGroupModal"
+                                            :disabled="!hasSelectedSubscribers || bulkDeleteInitiated"
+                                        ></dropdown-item>
+                                        <dropdown-item
+                                            data-test-id="remove-from-group-action"
+                                            title="Remove from group"
+                                            icon="minus-circle"
+                                            @click="showRemoveFromGroupModal"
+                                            :disabled="!hasSelectedSubscribers || bulkDeleteInitiated"
+                                        ></dropdown-item>
+                                        <tooltip
+                                            :should-show="status !== 'active'"
+                                            message="Action only available for active subscribers"
+                                        >
+                                            <dropdown-item
+                                                data-test-id="move-to-unsubscribe-action"
+                                                title="Move to unsubscribed"
+                                                icon="slash"
+                                                @click="showConfirmModalToUnsubscribe"
+                                                :disabled="!hasSelectedSubscribers || status !== 'active' || bulkDeleteInitiated"
+                                            ></dropdown-item>
+                                        </tooltip>
+
+                                        <dropdown-item
+                                            data-test-id="move-to-unconfirmed-action"
+                                            v-if="status === 'unconfirmed'"
+                                            title="Move to active"
+                                            icon="check"
+                                            @click="moveToActive"
+                                            :disabled="!hasSelectedSubscribers || bulkDeleteInitiated"
+                                        ></dropdown-item>
+                                    
+                                                                            <dropdown-item
+                                            text-colour="text-red-600 dark:text-red-500"
+                                            data-test-id="delete-action"
+                                            title="Delete"
+                                            icon="trash"
+                                            @click="handleDeleteSubscribers"
+                                            :disabled="!hasSelectedSubscribers || bulkDeleteInitiated"
+                                        ></dropdown-item>
+                                    
+                                                                            <divider-line inset="small"></divider-line>
+                                        <dropdown-item
+                                            data-test-id="export-csv-action"
+                                            title="Export CSV"
+                                            icon="download"
+                                            @click="exportCsv(false)"
+                                        ></dropdown-item>
+                                        <dropdown-item
+                                            data-test-id="export-excel-action"
+                                            title="Export CSV for Excel"
+                                            icon="download"
+                                            @click="exportCsv(true)"
+                                        ></dropdown-item>
+                                    
+                                </template>
+                            </dropdown>
+
+                        
+                        <div v-if="selectedSubscribersCount" class="flex items-center space-x-3">
+                            <span class="tracking-wide text-black dark:text-white text-opacity-75 text-sm">You have selected subscribers <span class="font-semibold text-black dark:text-white text-sm">{{ selectedSubscribersCount }}</span></span>
+                        </div>
+
+                    </btn-row>
+
+                    <div>
+                        <toggle-columns
+                            :columns="toggleableColumns"
+                            @update:columns="updateToggleableColumns"
+                            :toggled="toggledColumns"
+                            @update:toggled="updateToggledColumns"
+                            orderable
+                            storage-key="subscribers-list"
+                        ></toggle-columns>
+                    </div>
+                </div>
+
+                
+                <export-status v-if="exportData.status" :export-data="exportData"
+                               :clear-export-data="clearExportData"
+                               :show-disabled="exportData?.type && exportData?.type !== 'subscribers_to_be_deleted'"
+                >
+                    <template
+                        v-if="exportData?.type === 'subscribers_to_be_deleted'"
+                        #messages="{ exportData }"
+                    >
+                        <div v-if="exportData.status === 'starting'">
+                            <b>Deleting {{ deletedSubscribersCount }} subscribers.</b> Please wait while we prepare your CSV file. It will be available for download shortly.
+                        </div>
+                        <div v-if="exportData.status === 'exporting' || exportData.status === 'started'">
+                            <div class="flex justify-between">
+                                <span>
+                                    <b>Deleting {{ deletedSubscribersCount }} subscribers.</b> Please wait while we prepare your CSV file. It will be available for download shortly.
+                                </span>
+                                <span class="flex">
+                                    <icon class="mr-1" name="spinner"></icon>
+                                    {{ exportData.lines }} / {{ exportData.total }} Done
+                                </span>
+                            </div>
+                        </div>
+                        <div v-if="exportData.status === 'done'">
+                            Your CSV file is ready to download and {{ deletedSubscribersCount }} have been permanently deleted.
+                        </div>
+                    </template>
+                </export-status>
+            </div>
+        </template>
+
+        <template #content>
+            <custom-table name="subscribers"
+                :columns="allColumns"
+                :items="subscribers"
+                :is-busy="loading"
+                :row-class="item => ({'opacity-50': isDeletedSubscriber(item.id)})"
+                :default-order="order"
+                @update:default-order="syncOrder"
+                :default-order-by="orderBy"
+                @update:default-order-by="syncOrderBy"
+                @on-sort="sortUpdated"
+                first-column-fixed
+                data-test-id="subscribers-table"
+            >
+                <template #no-data>
+                    <div class="py-5 text-center">
+                        <span data-test-id="empty-subs-message">No subscribers found.</span>
+                    </div>
+                </template>
+
+                <template #column:select>
+                    <dropdown
+                        placement="left"
+                    >
+                        <template #action>
+                            <btn
+                                data-test-id="select-dropdown"
+                                type="secondary"
+                                icon="chevron-down"
+                                icon-placement="right"
+                                size="small"
+                            >
+                            </btn>
+                        </template>
+                        <template #content>
+                            <dropdown-item
+                                data-test-id="select-visible"
+                                title="Select visible"
+                                @click="selectAllVisible"
+                            ></dropdown-item>
+                            <dropdown-item
+                                data-test-id="select-all"
+                                title="Select all"
+                                @click="selectAll"
+                            ></dropdown-item>
+                        </template>
+                    </dropdown>
+                </template>
+
+                <template #cell:select="{column, item}">
+                    <checkbox
+                        data-test-id="select-subscriber-checkbox"
+                        :id="`cc-{$item.id}`"
+                        :native-value="item.id"
+                        :disabled="isDeletedSubscriber(item.id)"
+                        :model-value="selectedSubscribers"
+                        @update:model-value="updateSelectedSubscribers"
+                        @click.native="select(item.id)"
+                    ></checkbox>
+                </template>
+                <template #cell:actions="{column, item}">
+                    <dropdown class="w-full min-w-full h-full">
+                        <template #action>
+                            <btn
+                                class="w-full min-w-full h-full"
+                                :class="item.hovered ? 'opacity-100 focus-within:opacity-100' : 'opacity-0'"
+                                icon="more-vertical"
+                                size="small"
+                                type="base-link"
+                            ></btn>
+                        </template>
+                        <template #content>
+                            <dropdown-item
+                                data-test-id="add-to-group-action"
+                                title="Manage groups"
+                                icon="group-circle"
+                                @click="showManageGroupsForSubscriberModal(item)"
+                            ></dropdown-item>
+                            <dropdown-item
+                                v-if="item.status !== 'active'"
+                                data-test-id="remove-from-group-action"
+                                title="Subscribe"
+                                icon="user-add"
+                                @click="confirmSubscribe(item)"
+                            ></dropdown-item>
+                            <dropdown-item
+                                v-if="item.status === 'active'"
+                                data-test-id="remove-from-group-action"
+                                title="Unsubscribe"
+                                icon="minus-circle"
+                                @click="confirmUnsubscribe(item)"
+                            ></dropdown-item>
+                                                            <dropdown-item
+                                    data-test-id="delete-action"
+                                    title="Forget"
+                                    icon="x-circle"
+                                    @click="confirmForget(item)"
+                                ></dropdown-item>
+                                <dropdown-item
+                                    text-colour="text-red-600 dark:text-red-500"
+                                    data-test-id="delete-action"
+                                    title="Delete"
+                                    icon="trash"
+                                    @click="confirmDelete(item)"
+                                ></dropdown-item>
+                                                    </template>
+                    </dropdown>
+                </template>
+
+                <template #cell:subscriber="{column, item}">
+                    <span v-if="isDeletedSubscriber(item.id)">{{ item.email }}</span>
+                    <a v-else :href="getSubscriberLink(item.id)">{{ item.email }}</a>
+                </template>
+                <template #cell:groups="{column, item}">
+                    <span>{{ prepareGroupNamesForTable(item) }}</span>
+                    <a v-if="prepareGroupNamesForTable(item).length > 30"
+                        :href="getSubscriberLink(item.id)">see more</a>
+                </template>
+            </custom-table>
+        </template>
+
+        <template #pagination>
+            <div class="flex items-center justify-between">
+                <div class="flex flex-1 flex-col sm:flex-row space-y-4 sm:space-y-0 sm:items-center justify-center sm:justify-between">
+                    <div class="text-center md:text-left">
+                        <p v-if="total">
+                            Showing <span class="font-medium">{{ from }}</span> to <span class="font-medium">{{ to }}</span> of <span class="font-medium">{{ total.toLocaleString() }}</span> results
+                        </p>
+                        <p v-else>
+                            Showing 0 to 0 of 0 results
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex-1 flex justify-between">
+                            <div class="grid items-center grid-cols-2 gap-3 w-full">
+                                <btn
+                                    type="secondary"
+                                    v-on:click.prevent="prevPage"
+                                    :disabled="prevDisabled"
+                                    :class="{'cursor-not-allowed': prevDisabled}"
+                                >
+                                    Previous
+                                </btn>
+
+                                <btn
+                                    type="secondary"
+                                    v-on:click.prevent="nextPage"
+                                    :disabled="nextDisabled"
+                                    :class="{'cursor-not-allowed': nextDisabled}"
+                                >
+                                    Next
+                                </btn>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </card>
+    <group-modification-modal></group-modification-modal>
+    <manage-groups-for-subscriber-modal></manage-groups-for-subscriber-modal>
+</div>
+            <subscribers-delete-confirmation-modal></subscribers-delete-confirmation-modal>
+        </subscribers>
+    </div>
+                </main>
+            </div>
+        </div>
+
+        <popover-notification></popover-notification>
+        <transactional-email-modal
+            app-url="https://dashboard.mailerlite.com/sso/login/mailersend"
+        ></transactional-email-modal>
+                                                
+        <!-- Show 2FA modal if enforced on account or user -->
+        
+                <confirmation-modal></confirmation-modal>
+        <form-modal></form-modal>
+        <image-preview-modal></image-preview-modal>
+        <import-from-tenor-modal></import-from-tenor-modal>
+        <import-from-iconfinder-modal></import-from-iconfinder-modal>
+        <verify-website-ownership-modal></verify-website-ownership-modal>
+        <portal-target name="dropdown" :multiple="true"></portal-target>
+        <modal title="Server error" name="server-error" :with-footer="false" size="small">
+    <template #details>
+        An error occurred while communicating with the server. Please try again.
+    </template>
+</modal>
+        
+        
+            </div>
+
+    
+    <!-- Scripts -->
+        <link rel="preload" as="style" href="https://assets.mailerlite.com/build/assets/app-CRZzEQcX.css" crossorigin="anonymous" /><link rel="modulepreload" href="https://assets.mailerlite.com/build/assets/app-D4lmUtvA.js" /><link rel="stylesheet" href="https://assets.mailerlite.com/build/assets/app-CRZzEQcX.css" crossorigin="anonymous" /><script type="module" src="https://assets.mailerlite.com/build/assets/app-D4lmUtvA.js"></script>
+        </body>
+</html>
