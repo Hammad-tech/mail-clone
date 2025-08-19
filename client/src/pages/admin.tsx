@@ -216,6 +216,46 @@ export default function Admin() {
     },
   });
 
+  const createCampaignMutation = useMutation({
+    mutationFn: async (data: any) => {
+      return await apiRequest("POST", "/api/campaigns", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/campaigns"] });
+      toast({
+        title: "Campaign created",
+        description: "Campaign has been created successfully.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to create campaign.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const deleteCampaignMutation = useMutation({
+    mutationFn: async (id: string) => {
+      return await apiRequest("DELETE", `/api/campaigns/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/campaigns"] });
+      toast({
+        title: "Campaign deleted",
+        description: "Campaign has been deleted successfully.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to delete campaign.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const updatePerformanceMutation = useMutation({
     mutationFn: async (data: CampaignPerformanceForm) => {
       return await apiRequest("PUT", "/api/dashboard/campaign-performance", {
@@ -253,26 +293,6 @@ export default function Admin() {
     },
   });
 
-  const deleteCampaignMutation = useMutation({
-    mutationFn: async (id: string) => {
-      return await apiRequest("DELETE", `/api/campaigns/${id}`);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/campaigns"] });
-      toast({
-        title: "Campaign deleted",
-        description: "Campaign has been successfully deleted.",
-      });
-    },
-    onError: () => {
-      toast({
-        title: "Error",
-        description: "Failed to delete campaign.",
-        variant: "destructive",
-      });
-    },
-  });
-
   const deleteSubscriberMutation = useMutation({
     mutationFn: async (id: string) => {
       return await apiRequest("DELETE", `/api/subscribers/${id}`);
@@ -302,7 +322,15 @@ export default function Admin() {
   };
 
   const onPerformanceSubmit = (data: CampaignPerformanceForm) => {
-    updatePerformanceMutation.mutate(data);
+    const formattedData = {
+      ...data,
+      sentRate: data.sentRate.toString(),
+      openRate: data.openRate.toString(),
+      clickRate: data.clickRate.toString(),
+      unsubscribeRate: data.unsubscribeRate.toString(),
+      spamRate: data.spamRate.toString(),
+    };
+    updatePerformanceMutation.mutate(formattedData);
   };
 
   if (metricsLoading) {
@@ -756,56 +784,149 @@ export default function Admin() {
 
             {/* Campaigns Management Tab */}
             <TabsContent value="campaigns">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Campaign Management</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {campaigns.length === 0 ? (
-                    <p className="text-gray-500 text-center py-8">No campaigns available</p>
-                  ) : (
-                    <div className="space-y-4">
-                      {campaigns.map((campaign) => (
-                        <div key={campaign.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                          <div className="flex items-center space-x-4">
-                            <img 
-                              src={campaign.imageUrl || "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=40"} 
-                              alt={campaign.title} 
-                              className="w-15 h-10 object-cover rounded" 
-                            />
-                            <div>
-                              <h4 className="font-medium">{campaign.title}</h4>
-                              <p className="text-sm text-gray-600">{campaign.subject}</p>
-                              <div className="flex items-center space-x-2 mt-1">
-                                <Badge className={campaign.status === 'sent' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}>
-                                  {campaign.status}
-                                </Badge>
-                                <span className="text-xs text-gray-500">
-                                  {campaign.recipientCount || 0} recipients
-                                </span>
+              <div className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Create New Campaign</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <form onSubmit={(e) => {
+                      e.preventDefault();
+                      const formData = new FormData(e.target as HTMLFormElement);
+                      const newCampaign = {
+                        title: formData.get('title') as string,
+                        subject: formData.get('subject') as string,
+                        content: formData.get('content') as string,
+                        type: formData.get('type') as string,
+                        status: formData.get('status') as string,
+                        imageUrl: formData.get('imageUrl') as string || null,
+                        recipientCount: parseInt(formData.get('recipientCount') as string) || 0,
+                        deliveredCount: parseInt(formData.get('deliveredCount') as string) || 0,
+                        openedCount: parseInt(formData.get('openedCount') as string) || 0,
+                        clickedCount: parseInt(formData.get('clickedCount') as string) || 0,
+                        unsubscribedCount: parseInt(formData.get('unsubscribedCount') as string) || 0,
+                        spamCount: parseInt(formData.get('spamCount') as string) || 0,
+                        sentAt: formData.get('sentAt') as string || null,
+                      };
+                      createCampaignMutation.mutate(newCampaign);
+                    }} className="space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="title">Campaign Title</Label>
+                          <Input id="title" name="title" required />
+                        </div>
+                        <div>
+                          <Label htmlFor="subject">Email Subject</Label>
+                          <Input id="subject" name="subject" required />
+                        </div>
+                        <div>
+                          <Label htmlFor="type">Type</Label>
+                          <select name="type" className="w-full p-2 border rounded" required>
+                            <option value="regular">Regular</option>
+                            <option value="promotional">Promotional</option>
+                            <option value="automated">Automated</option>
+                          </select>
+                        </div>
+                        <div>
+                          <Label htmlFor="status">Status</Label>
+                          <select name="status" className="w-full p-2 border rounded" required>
+                            <option value="draft">Draft</option>
+                            <option value="scheduled">Scheduled</option>
+                            <option value="sent">Sent</option>
+                          </select>
+                        </div>
+                        <div className="md:col-span-2">
+                          <Label htmlFor="content">Email Content</Label>
+                          <textarea name="content" className="w-full p-2 border rounded h-24" required />
+                        </div>
+                        <div>
+                          <Label htmlFor="imageUrl">Image URL (optional)</Label>
+                          <Input id="imageUrl" name="imageUrl" type="url" />
+                        </div>
+                        <div>
+                          <Label htmlFor="recipientCount">Recipient Count</Label>
+                          <Input id="recipientCount" name="recipientCount" type="number" defaultValue="0" />
+                        </div>
+                        <div>
+                          <Label htmlFor="deliveredCount">Delivered Count</Label>
+                          <Input id="deliveredCount" name="deliveredCount" type="number" defaultValue="0" />
+                        </div>
+                        <div>
+                          <Label htmlFor="openedCount">Opened Count</Label>
+                          <Input id="openedCount" name="openedCount" type="number" defaultValue="0" />
+                        </div>
+                        <div>
+                          <Label htmlFor="clickedCount">Clicked Count</Label>
+                          <Input id="clickedCount" name="clickedCount" type="number" defaultValue="0" />
+                        </div>
+                        <div>
+                          <Label htmlFor="sentAt">Sent At (if sent)</Label>
+                          <Input id="sentAt" name="sentAt" type="datetime-local" />
+                        </div>
+                      </div>
+                      <Button 
+                        type="submit" 
+                        className="bg-brand text-white hover:bg-brand-dark"
+                        disabled={createCampaignMutation.isPending}
+                      >
+                        <Plus className="w-4 h-4 mr-2" />
+                        {createCampaignMutation.isPending ? "Creating..." : "Create Campaign"}
+                      </Button>
+                    </form>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Existing Campaigns</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    {campaigns.length === 0 ? (
+                      <p className="text-gray-500 text-center py-8">No campaigns available</p>
+                    ) : (
+                      <div className="space-y-4">
+                        {campaigns.map((campaign) => (
+                          <div key={campaign.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div className="flex items-center space-x-4">
+                              <img 
+                                src={campaign.imageUrl || "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=40"} 
+                                alt={campaign.title} 
+                                className="w-15 h-10 object-cover rounded" 
+                              />
+                              <div>
+                                <h4 className="font-medium">{campaign.title}</h4>
+                                <p className="text-sm text-gray-600">{campaign.subject}</p>
+                                <div className="flex items-center space-x-2 mt-1">
+                                  <Badge className={campaign.status === 'sent' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}>
+                                    {campaign.status}
+                                  </Badge>
+                                  <span className="text-xs text-gray-500">
+                                    {campaign.recipientCount || 0} recipients
+                                  </span>
+                                </div>
                               </div>
                             </div>
+                            <div className="flex items-center space-x-2">
+                              <Button variant="outline" size="sm">
+                                <Edit className="w-4 h-4" />
+                              </Button>
+                              <Button 
+                                variant="outline" 
+                                size="sm"
+                                onClick={() => deleteCampaignMutation.mutate(campaign.id)}
+                                disabled={deleteCampaignMutation.isPending}
+                                className="text-red-600 hover:text-red-700"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </div>
                           </div>
-                          <div className="flex items-center space-x-2">
-                            <Button variant="outline" size="sm">
-                              <Edit className="w-4 h-4" />
-                            </Button>
-                            <Button 
-                              variant="outline" 
-                              size="sm"
-                              onClick={() => deleteCampaignMutation.mutate(campaign.id)}
-                              disabled={deleteCampaignMutation.isPending}
-                              className="text-red-600 hover:text-red-700"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </Button>
-                          </div>
-                        </div>
                       ))}
                     </div>
                   )}
                 </CardContent>
               </Card>
+              </div>
             </TabsContent>
 
             {/* Subscribers Management Tab */}
