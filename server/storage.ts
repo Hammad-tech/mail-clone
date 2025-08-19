@@ -108,7 +108,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteSubscriber(id: string): Promise<boolean> {
     const result = await db.delete(subscribers).where(eq(subscribers.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   async getSubscriberCount(): Promise<number> {
@@ -148,7 +148,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteCampaign(id: string): Promise<boolean> {
     const result = await db.delete(campaigns).where(eq(campaigns.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   async getLatestCampaign(): Promise<Campaign | undefined> {

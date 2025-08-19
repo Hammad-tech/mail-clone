@@ -145,7 +145,7 @@ export default function Campaigns() {
                         <div className="flex items-center space-x-4 text-sm text-gray-500">
                           <div className="flex items-center space-x-1">
                             <Calendar className="w-4 h-4" />
-                            <span>{formatDate(campaign.sentAt)}</span>
+                            <span>{formatDate(campaign.sentAt ? campaign.sentAt.toString() : null)}</span>
                           </div>
                           <span>•</span>
                           <span className="capitalize">{campaign.type}</span>
@@ -162,8 +162,8 @@ export default function Campaigns() {
                           </div>
                           <div>
                             <div className="font-semibold text-gray-900">
-                              {campaign.recipientCount && campaign.recipientCount > 0 
-                                ? ((campaign.openedCount / campaign.recipientCount) * 100).toFixed(1)
+                              {(campaign.recipientCount ?? 0) > 0 
+                                ? (((campaign.openedCount ?? 0) / (campaign.recipientCount ?? 1)) * 100).toFixed(1)
                                 : "0.0"
                               }%
                             </div>
@@ -171,8 +171,8 @@ export default function Campaigns() {
                           </div>
                           <div>
                             <div className="font-semibold text-gray-900">
-                              {campaign.recipientCount && campaign.recipientCount > 0 
-                                ? ((campaign.clickedCount / campaign.recipientCount) * 100).toFixed(1)
+                              {(campaign.recipientCount ?? 0) > 0 
+                                ? (((campaign.clickedCount ?? 0) / (campaign.recipientCount ?? 1)) * 100).toFixed(1)
                                 : "0.0"
                               }%
                             </div>

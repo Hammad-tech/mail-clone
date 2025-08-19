@@ -92,14 +92,14 @@ export default function Dashboard() {
                       <div className="flex items-center space-x-4">
                         <div className="text-center">
                           <div className="font-semibold text-gray-900">
-                            {latestCampaign.deliveredCount}/{latestCampaign.recipientCount}
+                            {latestCampaign.deliveredCount ?? 0}/{latestCampaign.recipientCount ?? 0}
                           </div>
                           <div className="text-xs text-gray-500">Delivered</div>
                         </div>
                         <div className="text-center">
                           <div className="font-semibold text-gray-900">
-                            {latestCampaign.recipientCount > 0 
-                              ? ((latestCampaign.openedCount / latestCampaign.recipientCount) * 100).toFixed(1)
+                            {(latestCampaign.recipientCount ?? 0) > 0 
+                              ? (((latestCampaign.openedCount ?? 0) / (latestCampaign.recipientCount ?? 1)) * 100).toFixed(1)
                               : "0.0"
                             }%
                           </div>
@@ -107,8 +107,8 @@ export default function Dashboard() {
                         </div>
                         <div className="text-center">
                           <div className="font-semibold text-gray-900">
-                            {latestCampaign.recipientCount > 0 
-                              ? ((latestCampaign.clickedCount / latestCampaign.recipientCount) * 100).toFixed(1)
+                            {(latestCampaign.recipientCount ?? 0) > 0 
+                              ? (((latestCampaign.clickedCount ?? 0) / (latestCampaign.recipientCount ?? 1)) * 100).toFixed(1)
                               : "0.0"
                             }%
                           </div>

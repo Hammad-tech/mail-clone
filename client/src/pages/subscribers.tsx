@@ -208,7 +208,7 @@ export default function Subscribers() {
                             </Badge>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            {formatDate(subscriber.subscribedAt)}
+                            {formatDate(subscriber.subscribedAt ? subscriber.subscribedAt.toString() : null)}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                             <div className="flex items-center space-x-2">
