@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -145,25 +145,27 @@ export default function Admin() {
   });
 
   // Update form when data loads
-  if (metrics && !metricsLoading) {
-    metricsForm.reset({
-      totalSubscribers: metrics.totalSubscribers || 0,
-      newSubscribersToday: metrics.newSubscribersToday || 0,
-      newSubscribersThisMonth: metrics.newSubscribersThisMonth || 0,
-      unsubscribedThisMonth: metrics.unsubscribedThisMonth || 0,
-      activeAutomations: metrics.activeAutomations || 0,
-      subscribersInQueue: metrics.subscribersInQueue || 0,
-      completedAutomations: metrics.completedAutomations || 0,
-      automationEmailsSent: metrics.automationEmailsSent || 0,
-      automationUnsubscribed: metrics.automationUnsubscribed || 0,
-      activeForms: metrics.activeForms || 0,
-      formSignups: metrics.formSignups || 0,
-      formConversionRate: metrics.formConversionRate?.toString() || "0.00",
-      publishedSites: metrics.publishedSites || 0,
-      siteSignups: metrics.siteSignups || 0,
-      siteConversionRate: metrics.siteConversionRate?.toString() || "0.00",
-    });
-  }
+  useEffect(() => {
+    if (metrics && !metricsLoading) {
+      metricsForm.reset({
+        totalSubscribers: metrics.totalSubscribers || 0,
+        newSubscribersToday: metrics.newSubscribersToday || 0,
+        newSubscribersThisMonth: metrics.newSubscribersThisMonth || 0,
+        unsubscribedThisMonth: metrics.unsubscribedThisMonth || 0,
+        activeAutomations: metrics.activeAutomations || 0,
+        subscribersInQueue: metrics.subscribersInQueue || 0,
+        completedAutomations: metrics.completedAutomations || 0,
+        automationEmailsSent: metrics.automationEmailsSent || 0,
+        automationUnsubscribed: metrics.automationUnsubscribed || 0,
+        activeForms: metrics.activeForms || 0,
+        formSignups: metrics.formSignups || 0,
+        formConversionRate: metrics.formConversionRate?.toString() || "0.00",
+        publishedSites: metrics.publishedSites || 0,
+        siteSignups: metrics.siteSignups || 0,
+        siteConversionRate: metrics.siteConversionRate?.toString() || "0.00",
+      });
+    }
+  }, [metrics, metricsLoading, metricsForm]);
 
   // Mutations
   const updateMetricsMutation = useMutation({
