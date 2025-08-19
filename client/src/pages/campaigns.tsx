@@ -104,16 +104,9 @@ export default function Campaigns() {
               <h2 className="text-2xl font-bold text-gray-900">Email Campaigns</h2>
               <p className="text-gray-600 mt-1">Create and manage your email marketing campaigns</p>
             </div>
-            <Button 
-              className="bg-brand text-white hover:bg-brand-dark"
-              onClick={() => toast({
-                title: "Create Campaign",
-                description: "Use the admin panel to create new campaigns",
-              })}
-            >
-              <Plus className="w-4 h-4 mr-2" />
-              Create Campaign
-            </Button>
+            <p className="text-sm text-gray-500">
+              Use the admin panel to create campaigns
+            </p>
           </div>
 
           {/* Campaigns List */}
@@ -124,16 +117,9 @@ export default function Campaigns() {
                   <Mail className="w-12 h-12 text-gray-400 mx-auto mb-4" />
                   <h3 className="text-lg font-semibold text-gray-900 mb-2">No campaigns yet</h3>
                   <p className="text-gray-600 mb-4">Create your first email campaign to start engaging with your subscribers.</p>
-                  <Button 
-                    className="bg-brand text-white hover:bg-brand-dark"
-                    onClick={() => toast({
-                      title: "Create Campaign",
-                      description: "Use the admin panel to create new campaigns",
-                    })}
-                  >
-                    <Plus className="w-4 h-4 mr-2" />
-                    Create Your First Campaign
-                  </Button>
+                  <p className="text-sm text-gray-500">
+                    Go to the admin panel to create your first campaign
+                  </p>
                 </CardContent>
               </Card>
             ) : (

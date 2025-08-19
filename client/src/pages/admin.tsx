@@ -793,22 +793,26 @@ export default function Admin() {
                     <form onSubmit={(e) => {
                       e.preventDefault();
                       const formData = new FormData(e.target as HTMLFormElement);
+                      const sentAtValue = formData.get('sentAt') as string;
+                      
                       const newCampaign = {
                         title: formData.get('title') as string,
                         subject: formData.get('subject') as string,
                         content: formData.get('content') as string,
                         type: formData.get('type') as string,
                         status: formData.get('status') as string,
-                        imageUrl: formData.get('imageUrl') as string || null,
+                        imageUrl: (formData.get('imageUrl') as string) || null,
                         recipientCount: parseInt(formData.get('recipientCount') as string) || 0,
                         deliveredCount: parseInt(formData.get('deliveredCount') as string) || 0,
                         openedCount: parseInt(formData.get('openedCount') as string) || 0,
                         clickedCount: parseInt(formData.get('clickedCount') as string) || 0,
                         unsubscribedCount: parseInt(formData.get('unsubscribedCount') as string) || 0,
                         spamCount: parseInt(formData.get('spamCount') as string) || 0,
-                        sentAt: formData.get('sentAt') as string || null,
+                        sentAt: sentAtValue ? new Date(sentAtValue).toISOString() : null,
                       };
                       createCampaignMutation.mutate(newCampaign);
+                      // Reset form
+                      (e.target as HTMLFormElement).reset();
                     }} className="space-y-4">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
