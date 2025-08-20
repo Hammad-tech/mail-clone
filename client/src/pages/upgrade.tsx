@@ -148,23 +148,37 @@ export default function Upgrade() {
         </div>
 
           {/* Pricing cards */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-12 max-w-5xl mx-auto">
             {/* Enterprise */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-black dark:text-white mb-4">Enterprise</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">Let's chat</p>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">
+            <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 p-4 relative h-fit">
+              <h3 className="text-lg font-semibold text-black dark:text-white mb-2">Enterprise</h3>
+              <div className="mb-4">
+                <span className="text-2xl font-bold text-black dark:text-white">Let's chat</span>
+              </div>
+              
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
                 For large organizations with more than 100,000 subscribers.
               </p>
-              <Button variant="outline" className="w-full mb-6 border-gray-300 dark:border-gray-600 text-black dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
+              
+              <Button variant="outline" className="w-full mb-4 border-gray-300 dark:border-gray-600 text-black dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
                 Contact us
               </Button>
+
+              {/* Features */}
+              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
+                <div>Onboarding consultation and training</div>
+                <div><strong>Unlimited</strong> user seats</div>
+                <div><strong>24/7</strong> Live chat & email support</div>
+                <div><strong>All in Advanced, plus</strong></div>
+                <div>Dedicated success manager</div>
+                <div>Dedicated IP</div>
+              </div>
             </div>
 
-            {/* Advanced */}
-            <div className="bg-green-50 dark:bg-green-900/20 rounded-lg border-2 border-green-200 dark:border-green-700 p-6 relative">
-              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-3 py-1 rounded-full text-xs">
-                Best value
+            {/* Advanced - Elevated with Best Value */}
+            <div className="bg-green-50 dark:bg-green-900/20 rounded-lg border-2 border-green-200 dark:border-green-700 p-4 relative -mt-2 mb-2 shadow-lg transform scale-105">
+              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-3 py-1 rounded text-xs font-medium">
+                🎯 Best value
               </div>
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-lg font-semibold text-black dark:text-white">Advanced</h3>
@@ -188,25 +202,23 @@ export default function Upgrade() {
                 (for up to {subscriberCount >= 20000 ? subscriberCount.toLocaleString() : '20,000'} subscribers)
               </p>
             
-            <Button className="w-full bg-green-600 hover:bg-green-700 mb-6">
-              Upgrade plan
-            </Button>
+              <Button className="w-full bg-green-600 hover:bg-green-700 mb-4">
+                Upgrade plan
+              </Button>
 
               {/* Features */}
-              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-2">
-                <div><strong>Unlimited</strong> monthly emails</div>
+              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
+                <div><strong>12,000,000</strong> monthly emails</div>
                 <div><strong>Unlimited</strong> user seats</div>
                 <div><strong>24/7</strong> Live chat & email support</div>
-                <div><strong>All in Advanced, plus</strong></div>
+                <div><strong>All in Growing Business, plus</strong></div>
                 <div>Smart sending</div>
                 <div>Facebook integration</div>
-                <div>Custom HTML editor</div>
-                <div>Promotion pop-ups</div>
               </div>
             </div>
 
             {/* Growing Business */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 p-4 h-fit">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-lg font-semibold text-black dark:text-white">Growing Business</h3>
                 <span className="bg-green-500 text-white px-2 py-1 rounded text-xs">Save 30%</span>
@@ -229,49 +241,45 @@ export default function Upgrade() {
                 (for up to {Math.min(subscriberCount, 50000).toLocaleString()} subscribers)
               </p>
             
-              <Button variant="outline" className="w-full mb-6 border-gray-300 dark:border-gray-600 text-black dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
+              <Button variant="outline" className="w-full mb-4 border-gray-300 dark:border-gray-600 text-black dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
                 Upgrade plan
               </Button>
 
               {/* Features */}
-              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-2">
+              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
                 <div><strong>Unlimited</strong> monthly emails</div>
                 <div><strong>3</strong> user seats</div>
                 <div><strong>24/7</strong> Email support</div>
                 <div><strong>All in Free, plus</strong></div>
                 <div>Sell digital products</div>
                 <div>Unlimited templates</div>
-                <div>Dynamic emails</div>
-                <div>Campaign auto-resend</div>
               </div>
             </div>
 
             {/* Free */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 p-4 h-fit">
               <h3 className="text-lg font-semibold text-black dark:text-white mb-2">Free</h3>
               <div className="mb-4">
                 <span className="text-4xl font-bold text-black dark:text-white">$0</span>
                 <span className="text-lg text-gray-600 dark:text-gray-400">/month</span>
               </div>
               
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
-                Maximum 1,000 subscribers
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                Maximum <strong>1,000</strong> subscribers
               </p>
               
-              <Button disabled className="w-full mb-6 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-0">
+              <Button disabled className="w-full mb-4 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-0">
                 ✓ Current plan
               </Button>
 
               {/* Features */}
-              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-2">
+              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
                 <div><strong>12,000</strong> monthly emails</div>
                 <div><strong>1</strong> user seat</div>
                 <div><strong>Community</strong> support</div>
                 <div><strong>Core features</strong></div>
                 <div>Drag & drop editor</div>
                 <div>Email automation builder</div>
-                <div>Websites</div>
-                <div>10 landing pages</div>
               </div>
             </div>
           </div>
