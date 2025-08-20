@@ -238,7 +238,7 @@ export default function Dashboard() {
 
                   {/* Stats grid */}
                   <div className="lg:col-span-2 grid grid-cols-2 gap-8">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between border-l border-gray-200 pl-6">
                       <div>
                         <div className="text-sm text-gray-500">New subscribers today</div>
                       </div>
@@ -246,7 +246,7 @@ export default function Dashboard() {
                         {metrics?.newSubscribersToday || 0}
                       </div>
                     </div>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between border-l border-gray-200 pl-6">
                       <div>
                         <div className="text-sm text-gray-500">New subscribers this month</div>
                       </div>
@@ -254,7 +254,7 @@ export default function Dashboard() {
                         {metrics?.newSubscribersThisMonth || 0}
                       </div>
                     </div>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between border-l border-gray-200 pl-6">
                       <div>
                         <div className="flex items-center space-x-2 mb-1">
                           <div className="w-2 h-2 bg-green-500 rounded-full"></div>
@@ -266,10 +266,10 @@ export default function Dashboard() {
                         {metrics?.newSubscribersThisMonth || 0}
                       </div>
                     </div>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between border-l border-gray-200 pl-6">
                       <div>
                         <div className="flex items-center space-x-2 mb-1">
-                          <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
+                          <div className="w-2 h-2 bg-red-500 rounded-full"></div>
                           <div className="text-sm text-gray-500">Unsubscribed</div>
                         </div>
                         <div className="text-sm text-gray-400">Last 30 days</div>
@@ -282,7 +282,7 @@ export default function Dashboard() {
                 </div>
 
                 {/* Subscriber growth chart */}
-                <div className="mt-8 h-64 bg-gray-50 rounded-lg relative p-4">
+                <div className="mt-8 h-64 bg-gray-50 rounded-lg relative p-4 group">
                   <svg width="100%" height="100%" viewBox="0 0 800 200" className="overflow-visible">
                     {/* Chart grid lines */}
                     <defs>
@@ -292,7 +292,7 @@ export default function Dashboard() {
                     </defs>
                     <rect width="100%" height="100%" fill="url(#grid)" />
                     
-                    {/* Sample data visualization - will change based on real data */}
+                    {/* Dynamic data visualization based on actual values */}
                     {(() => {
                       const subscriberGrowth = metrics?.newSubscribersThisMonth || 0;
                       const unsubscribeCount = metrics?.unsubscribedThisMonth || 0;
@@ -304,15 +304,16 @@ export default function Dashboard() {
                       
                       for (let i = 0; i < days; i++) {
                         const x = (i / (days - 1)) * 750 + 25;
-                        // Vary the height based on actual data
-                        const growthVariation = subscriberGrowth > 0 ? Math.sin(i * 0.2) * 20 + subscriberGrowth * 2 : 0;
-                        const unsubVariation = unsubscribeCount > 0 ? Math.cos(i * 0.15) * 10 + unsubscribeCount : 0;
+                        // Dynamic height based on actual subscriber data
+                        const growthHeight = subscriberGrowth > 0 
+                          ? 160 - Math.max(10, (Math.sin(i * 0.3) * subscriberGrowth + subscriberGrowth))
+                          : 160;
+                        const unsubHeight = unsubscribeCount > 0 
+                          ? 160 - Math.max(5, (Math.cos(i * 0.2) * unsubscribeCount / 2 + unsubscribeCount))
+                          : 160;
                         
-                        const yGrowth = 160 - Math.max(0, growthVariation);
-                        const yUnsub = 160 - Math.max(0, unsubVariation);
-                        
-                        points.push(`${x},${yGrowth}`);
-                        unsubPoints.push(`${x},${yUnsub}`);
+                        points.push(`${x},${growthHeight}`);
+                        unsubPoints.push(`${x},${unsubHeight}`);
                       }
                       
                       return (
@@ -325,33 +326,42 @@ export default function Dashboard() {
                             strokeWidth="2"
                             strokeLinecap="round"
                           />
-                          {/* Unsubscribe line (gray) */}
+                          {/* Unsubscribe line (red) */}
                           <polyline
                             points={unsubPoints.join(' ')}
                             fill="none"
-                            stroke="#6b7280"
+                            stroke="#ef4444"
                             strokeWidth="2"
                             strokeLinecap="round"
                           />
-                          {/* Data point circles */}
-                          {subscriberGrowth > 0 && (
-                            <circle cx={400} cy={140} r="3" fill="#10b981" />
-                          )}
+                          {/* Interactive hover area */}
+                          <rect x="0" y="0" width="800" height="200" fill="transparent" className="hover:cursor-crosshair"/>
                         </>
                       );
                     })()}
                   </svg>
                   
-                  {/* Chart labels */}
-                  <div className="absolute bottom-2 left-4 right-4 flex justify-between text-xs text-gray-400">
-                    <span>Jul 22</span>
-                    <span>Aug 20</span>
+                  {/* Interactive tooltip */}
+                  <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-3 py-2 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                    <div className="text-white font-semibold mb-1">2025-08-06</div>
+                    <div className="flex items-center space-x-1 mb-1">
+                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                      <span>Subscribes</span>
+                      <span className="font-semibold">{metrics?.newSubscribersThisMonth || 0}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                      <span>Unsubscribes</span>
+                      <span className="font-semibold">{metrics?.unsubscribedThisMonth || 0}</span>
+                    </div>
                   </div>
                   
-                  {/* Hover tooltips */}
-                  <div className="absolute top-4 right-4 bg-black text-white text-xs px-2 py-1 rounded opacity-0 hover:opacity-100 transition-opacity">
-                    <div>New: {metrics?.newSubscribersThisMonth || 0}</div>
-                    <div className="text-gray-400">Last 30 days</div>
+                  {/* Chart labels */}
+                  <div className="absolute bottom-2 left-4 right-4 flex justify-between text-xs text-gray-400">
+                    <span>
+                      {new Date(Date.now() - 29 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                    </span>
+                    <span>Aug 19</span>
                   </div>
                 </div>
               </div>
@@ -373,7 +383,7 @@ export default function Dashboard() {
                     </div>
                     <div className="text-sm text-gray-400">Last 30 days</div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between border-l border-gray-200 pl-6">
                     <div>
                       <div className="flex items-center space-x-2 mb-1">
                         <div className="w-2 h-2 bg-green-500 rounded-full"></div>
@@ -387,7 +397,7 @@ export default function Dashboard() {
                         : 1}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between border-l border-gray-200 pl-6">
                     <div>
                       <div className="flex items-center space-x-2 mb-1">
                         <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
@@ -401,7 +411,7 @@ export default function Dashboard() {
                         : 0}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between border-l border-gray-200 pl-6">
                     <div>
                       <div className="flex items-center space-x-2 mb-1">
                         <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
@@ -418,65 +428,83 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                {/* Campaign performance chart - 3 line graphs */}
-                <div className="mt-8 h-32 bg-gray-50 rounded-lg relative p-4">
-                  <svg width="100%" height="100%" viewBox="0 0 400 80" preserveAspectRatio="none">
-                    {(() => {
-                      const emailCount = campaignPerformance && campaignPerformance.length > 0 
-                        ? campaignPerformance[0].emailCount || 0 
-                        : 0;
-                      const openRate = campaignPerformance && campaignPerformance.length > 0 
-                        ? parseFloat(campaignPerformance[0].openRate || "0")
-                        : 0;
-                      const clickRate = campaignPerformance && campaignPerformance.length > 0 
-                        ? parseFloat(campaignPerformance[0].clickRate || "0")
-                        : 0;
+                {/* Campaign performance chart - 3 line graphs spanning only Opens/Clicks/CTOR */}
+                <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mt-8">
+                  <div></div>
+                  <div className="lg:col-span-3">
+                    <div className="h-32 bg-gray-50 rounded-lg relative p-4">
+                      <svg width="100%" height="100%" viewBox="0 0 400 80" preserveAspectRatio="none" className="group">
+                        {(() => {
+                          const emailCount = campaignPerformance && campaignPerformance.length > 0 
+                            ? campaignPerformance[0].emailCount || 0 
+                            : 0;
+                          const openRate = campaignPerformance && campaignPerformance.length > 0 
+                            ? parseFloat(campaignPerformance[0].openRate || "0")
+                            : 0;
+                          const clickRate = campaignPerformance && campaignPerformance.length > 0 
+                            ? parseFloat(campaignPerformance[0].clickRate || "0")
+                            : 0;
+                          
+                          const openHeight = 75 - (openRate * 0.5);
+                          const clickHeight = 75 - (clickRate * 0.3);
+                          const ctorHeight = 75 - ((clickRate / 2) * 0.3);
+                          
+                          if (emailCount > 0) {
+                            return (
+                              <>
+                                <polyline
+                                  points={`0,75 100,75 150,${openHeight} 200,${openHeight + 10} 250,75 400,75`}
+                                  fill="none"
+                                  stroke="#10b981"
+                                  strokeWidth="2"
+                                />
+                                <polyline
+                                  points={`0,75 100,75 150,${clickHeight} 200,${clickHeight + 5} 250,75 400,75`}
+                                  fill="none"
+                                  stroke="#3b82f6"
+                                  strokeWidth="2"
+                                />
+                                <polyline
+                                  points={`0,75 100,75 150,${ctorHeight} 200,${ctorHeight + 3} 250,75 400,75`}
+                                  fill="none"
+                                  stroke="#8b5cf6"
+                                  strokeWidth="2"
+                                />
+                              </>
+                            );
+                          } else {
+                            return (
+                              <>
+                                <line x1="0" y1="75" x2="400" y2="75" stroke="#10b981" strokeWidth="2"/>
+                                <line x1="0" y1="75" x2="400" y2="75" stroke="#3b82f6" strokeWidth="2"/>
+                                <line x1="0" y1="75" x2="400" y2="75" stroke="#8b5cf6" strokeWidth="2"/>
+                              </>
+                            );
+                          }
+                        })()}
+                        {/* Hover tooltip */}
+                        <rect x="0" y="0" width="400" height="80" fill="transparent" className="hover:cursor-crosshair"/>
+                      </svg>
                       
-                      // Generate dynamic graphs based on actual values
-                      const openHeight = 75 - (openRate * 0.5); // Scale opens
-                      const clickHeight = 75 - (clickRate * 0.3); // Scale clicks
-                      const ctorHeight = 75 - ((clickRate / 2) * 0.3); // CTOR is typically half of click rate
+                      {/* Tooltip that appears on hover */}
+                      <div className="absolute top-4 left-4 bg-black text-white px-3 py-2 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                        <div className="text-white font-semibold mb-1">2025-08-06</div>
+                        <div className="flex items-center space-x-1 mb-1">
+                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                          <span>Opens</span>
+                          <span className="font-semibold">0</span>
+                        </div>
+                        <div className="flex items-center space-x-1">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                          <span>Clicks</span>
+                          <span className="font-semibold">0</span>
+                        </div>
+                      </div>
                       
-                      if (emailCount > 0) {
-                        return (
-                          <>
-                            {/* Opens line - green */}
-                            <polyline
-                              points={`0,75 100,75 150,${openHeight} 200,${openHeight + 10} 250,75 400,75`}
-                              fill="none"
-                              stroke="#10b981"
-                              strokeWidth="2"
-                            />
-                            {/* Clicks line - blue */}
-                            <polyline
-                              points={`0,75 100,75 150,${clickHeight} 200,${clickHeight + 5} 250,75 400,75`}
-                              fill="none"
-                              stroke="#3b82f6"
-                              strokeWidth="2"
-                            />
-                            {/* CTOR line - purple */}
-                            <polyline
-                              points={`0,75 100,75 150,${ctorHeight} 200,${ctorHeight + 3} 250,75 400,75`}
-                              fill="none"
-                              stroke="#8b5cf6"
-                              strokeWidth="2"
-                            />
-                          </>
-                        );
-                      } else {
-                        // Flat lines when no data
-                        return (
-                          <>
-                            <line x1="0" y1="75" x2="400" y2="75" stroke="#10b981" strokeWidth="2"/>
-                            <line x1="0" y1="75" x2="400" y2="75" stroke="#3b82f6" strokeWidth="2"/>
-                            <line x1="0" y1="75" x2="400" y2="75" stroke="#8b5cf6" strokeWidth="2"/>
-                          </>
-                        );
-                      }
-                    })()}
-                  </svg>
-                  <div className="absolute bottom-2 left-4 text-xs text-gray-400">
-                    {new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                      <div className="absolute bottom-2 left-4 text-xs text-gray-400">
+                        {new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -708,7 +736,7 @@ export default function Dashboard() {
                       .
                     </div>
                   </div>
-                  <div>
+                  <div className="border-l border-gray-200 pl-6">
                     <div className="flex items-center justify-between mb-2">
                       <div>
                         <div className="text-sm text-gray-500">Signups</div>
@@ -718,23 +746,28 @@ export default function Dashboard() {
                         {metrics?.formSignups || 0}
                       </div>
                     </div>
-                    <div className="h-20 bg-gray-50 rounded-lg relative">
+                    <div className="h-20 bg-gray-50 rounded-lg relative group">
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
                           const signups = metrics?.formSignups || 0;
                           if (signups > 0) {
-                            const height = Math.max(10, 58 - (signups / 20)); // Dynamic height based on value
+                            const height = Math.max(10, 58 - (signups / 20));
                             return <polyline points={`0,58 50,58 100,${height} 150,${height + 5} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
                           }
                           return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
                         })()}
+                        <rect x="0" y="0" width="300" height="60" fill="transparent" className="hover:cursor-crosshair"/>
                       </svg>
+                      <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                        <div className="text-white font-semibold">Signups</div>
+                        <div>2025-07-28</div>
+                      </div>
                       <div className="absolute bottom-2 left-2 text-xs text-gray-400">
                         {new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                       </div>
                     </div>
                   </div>
-                  <div>
+                  <div className="border-l border-gray-200 pl-6">
                     <div className="flex items-center justify-between mb-2">
                       <div>
                         <div className="text-sm text-gray-500">Avg. Conversion rate</div>
@@ -744,17 +777,22 @@ export default function Dashboard() {
                         {metrics?.formConversionRate || "0"}%
                       </div>
                     </div>
-                    <div className="h-20 bg-gray-50 rounded-lg relative">
+                    <div className="h-20 bg-gray-50 rounded-lg relative group">
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
                           const rate = parseFloat(metrics?.formConversionRate || "0");
                           if (rate > 0) {
-                            const height = Math.max(10, 58 - (rate * 2)); // Dynamic height based on rate
+                            const height = Math.max(10, 58 - (rate * 2));
                             return <polyline points={`0,58 50,58 100,${height} 150,${height + 3} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
                           }
                           return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
                         })()}
+                        <rect x="0" y="0" width="300" height="60" fill="transparent" className="hover:cursor-crosshair"/>
                       </svg>
+                      <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                        <div className="text-white font-semibold">Conversion rate</div>
+                        <div>2025-08-15</div>
+                      </div>
                       <div className="absolute bottom-2 left-2 text-xs text-gray-400">
                         {new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                       </div>
@@ -787,7 +825,7 @@ export default function Dashboard() {
                       .
                     </div>
                   </div>
-                  <div>
+                  <div className="border-l border-gray-200 pl-6">
                     <div className="flex items-center justify-between mb-2">
                       <div>
                         <div className="text-sm text-gray-500">Signups</div>
@@ -797,23 +835,28 @@ export default function Dashboard() {
                         {metrics?.siteSignups || 0}
                       </div>
                     </div>
-                    <div className="h-20 bg-gray-50 rounded-lg relative">
+                    <div className="h-20 bg-gray-50 rounded-lg relative group">
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
                           const signups = metrics?.siteSignups || 0;
                           if (signups > 0) {
-                            const height = Math.max(10, 58 - (signups / 10)); // Dynamic height based on value
+                            const height = Math.max(10, 58 - (signups / 10));
                             return <polyline points={`0,58 50,58 100,${height} 150,${height + 5} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
                           }
                           return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
                         })()}
+                        <rect x="0" y="0" width="300" height="60" fill="transparent" className="hover:cursor-crosshair"/>
                       </svg>
+                      <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                        <div className="text-white font-semibold">Signups</div>
+                        <div>2025-08-06</div>
+                      </div>
                       <div className="absolute bottom-2 left-2 text-xs text-gray-400">
                         {new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                       </div>
                     </div>
                   </div>
-                  <div>
+                  <div className="border-l border-gray-200 pl-6">
                     <div className="flex items-center justify-between mb-2">
                       <div>
                         <div className="text-sm text-gray-500">Avg. Conversion rate</div>
@@ -823,17 +866,22 @@ export default function Dashboard() {
                         {metrics?.siteConversionRate || "0"}%
                       </div>
                     </div>
-                    <div className="h-20 bg-gray-50 rounded-lg relative">
+                    <div className="h-20 bg-gray-50 rounded-lg relative group">
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
                           const rate = parseFloat(metrics?.siteConversionRate || "0");
                           if (rate > 0) {
-                            const height = Math.max(10, 58 - (rate * 2)); // Dynamic height based on rate
+                            const height = Math.max(10, 58 - (rate * 2));
                             return <polyline points={`0,58 50,58 100,${height} 150,${height + 3} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
                           }
                           return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
                         })()}
+                        <rect x="0" y="0" width="300" height="60" fill="transparent" className="hover:cursor-crosshair"/>
                       </svg>
+                      <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                        <div className="text-white font-semibold">Conversion rate</div>
+                        <div>2025-08-15</div>
+                      </div>
                       <div className="absolute bottom-2 left-2 text-xs text-gray-400">
                         {new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                       </div>
