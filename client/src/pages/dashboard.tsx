@@ -273,32 +273,77 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                {/* Chart placeholder */}
-                <div className="mt-8 h-64 bg-gray-50 rounded-lg flex items-center justify-center text-gray-400 relative">
-                  <div className="absolute bottom-4 left-4 right-4 flex justify-between text-xs text-gray-400">
+                {/* Subscriber growth chart */}
+                <div className="mt-8 h-64 bg-gray-50 rounded-lg relative p-4">
+                  <svg width="100%" height="100%" viewBox="0 0 800 200" className="overflow-visible">
+                    {/* Chart grid lines */}
+                    <defs>
+                      <pattern id="grid" width="50" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 50 0 L 0 0 0 40" fill="none" stroke="#e5e7eb" strokeWidth="0.5"/>
+                      </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+                    
+                    {/* Sample data visualization - will change based on real data */}
+                    {(() => {
+                      const subscriberGrowth = metrics?.newSubscribersThisMonth || 0;
+                      const unsubscribeCount = metrics?.unsubscribedThisMonth || 0;
+                      
+                      // Generate points for last 30 days
+                      const days = 30;
+                      const points = [];
+                      const unsubPoints = [];
+                      
+                      for (let i = 0; i < days; i++) {
+                        const x = (i / (days - 1)) * 750 + 25;
+                        // Vary the height based on actual data
+                        const growthVariation = subscriberGrowth > 0 ? Math.sin(i * 0.2) * 20 + subscriberGrowth * 2 : 0;
+                        const unsubVariation = unsubscribeCount > 0 ? Math.cos(i * 0.15) * 10 + unsubscribeCount : 0;
+                        
+                        const yGrowth = 160 - Math.max(0, growthVariation);
+                        const yUnsub = 160 - Math.max(0, unsubVariation);
+                        
+                        points.push(`${x},${yGrowth}`);
+                        unsubPoints.push(`${x},${yUnsub}`);
+                      }
+                      
+                      return (
+                        <>
+                          {/* Subscriber growth line (green) */}
+                          <polyline
+                            points={points.join(' ')}
+                            fill="none"
+                            stroke="#10b981"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                          />
+                          {/* Unsubscribe line (gray) */}
+                          <polyline
+                            points={unsubPoints.join(' ')}
+                            fill="none"
+                            stroke="#6b7280"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                          />
+                          {/* Data point circles */}
+                          {subscriberGrowth > 0 && (
+                            <circle cx={400} cy={140} r="3" fill="#10b981" />
+                          )}
+                        </>
+                      );
+                    })()}
+                  </svg>
+                  
+                  {/* Chart labels */}
+                  <div className="absolute bottom-2 left-4 right-4 flex justify-between text-xs text-gray-400">
                     <span>Jul 22</span>
-                    <span>Jul 24</span>
-                    <span>Jul 26</span>
-                    <span>Jul 28</span>
-                    <span>Jul 30</span>
-                    <span>Aug 01</span>
-                    <span>Aug 03</span>
-                    <span>Aug 05</span>
-                    <span>Aug 07</span>
-                    <span>Aug 09</span>
-                    <span>Aug 11</span>
-                    <span>Aug 13</span>
-                    <span>Aug 15</span>
-                    <span>Aug 17</span>
-                    <span>Aug 19</span>
+                    <span>Aug 20</span>
                   </div>
-                  <div className="absolute top-4 right-4 bg-black text-white text-xs px-2 py-1 rounded">
-                    <div>Unsubscribes: 0</div>
-                    <div className="text-gray-400">2025-08-06</div>
-                  </div>
-                  <div className="absolute top-12 right-4 bg-black text-white text-xs px-2 py-1 rounded">
-                    <div>Subscribes: 0</div>
-                    <div className="text-gray-400">2025-08-06</div>
+                  
+                  {/* Hover tooltips */}
+                  <div className="absolute top-4 right-4 bg-black text-white text-xs px-2 py-1 rounded opacity-0 hover:opacity-100 transition-opacity">
+                    <div>New: {metrics?.newSubscribersThisMonth || 0}</div>
+                    <div className="text-gray-400">Last 30 days</div>
                   </div>
                 </div>
               </div>
@@ -358,10 +403,34 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                {/* Simple chart placeholder */}
-                <div className="mt-8 h-32 bg-gray-50 rounded-lg relative">
-                  <div className="absolute bottom-4 left-4 text-xs text-gray-400">Jul 20</div>
-                  <div className="absolute top-1/2 right-8 w-8 h-8 bg-green-200 rounded-full transform -translate-y-1/2"></div>
+                {/* Campaign performance chart */}
+                <div className="mt-8 h-32 bg-gray-50 rounded-lg relative p-4">
+                  <svg width="100%" height="100%" viewBox="0 0 400 80">
+                    {(() => {
+                      const emailCount = campaignPerformance && campaignPerformance.length > 0 
+                        ? campaignPerformance[0].emailCount || 0 
+                        : 0;
+                      const openRate = campaignPerformance && campaignPerformance.length > 0 
+                        ? parseFloat(campaignPerformance[0].openRate || "0") 
+                        : 0;
+                      
+                      // Generate bars based on actual data
+                      const barHeight = emailCount > 0 ? Math.min(60, (emailCount / 1000) * 10) : 2;
+                      const openHeight = openRate > 0 ? Math.min(50, openRate * 2) : 2;
+                      
+                      return (
+                        <>
+                          {/* Email sent bar */}
+                          <rect x="50" y={70 - barHeight} width="30" height={barHeight} fill="#3b82f6" rx="2"/>
+                          {/* Opens bar */}
+                          <rect x="100" y={70 - openHeight} width="30" height={openHeight} fill="#10b981" rx="2"/>
+                          {/* Clicks bar */}
+                          <rect x="150" y="65" width="30" height="5" fill="#8b5cf6" rx="2"/>
+                        </>
+                      );
+                    })()}
+                  </svg>
+                  <div className="absolute bottom-2 left-4 text-xs text-gray-400">Jul 20 - Aug 20</div>
                 </div>
 
                 {/* Campaign performance table */}
@@ -521,31 +590,47 @@ export default function Dashboard() {
                   {/* Stats grid */}
                   <div className="lg:col-span-2 grid grid-cols-2 gap-8">
                     <div>
-                      <div className="text-sm text-gray-500 mb-1">Subscribers in the queue</div>
-                      <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
-                      <div className="text-2xl font-bold text-gray-900">
-                        {metrics?.subscribersInQueue || 0}
+                      <div className="flex items-center justify-between mb-2">
+                        <div>
+                          <div className="text-sm text-gray-500">Subscribers in the queue</div>
+                          <div className="text-sm text-gray-400">Last 30 days</div>
+                        </div>
+                        <div className="text-2xl font-bold text-gray-900">
+                          {metrics?.subscribersInQueue || 0}
+                        </div>
                       </div>
                     </div>
                     <div>
-                      <div className="text-sm text-gray-500 mb-1">Completed subscribers</div>
-                      <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
-                      <div className="text-2xl font-bold text-gray-900">
-                        {metrics?.completedAutomations || 0}
+                      <div className="flex items-center justify-between mb-2">
+                        <div>
+                          <div className="text-sm text-gray-500">Completed subscribers</div>
+                          <div className="text-sm text-gray-400">Last 30 days</div>
+                        </div>
+                        <div className="text-2xl font-bold text-gray-900">
+                          {metrics?.completedAutomations || 0}
+                        </div>
                       </div>
                     </div>
                     <div>
-                      <div className="text-sm text-gray-500 mb-1">Emails sent</div>
-                      <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
-                      <div className="text-2xl font-bold text-gray-900">
-                        {metrics?.automationEmailsSent || 0}
+                      <div className="flex items-center justify-between mb-2">
+                        <div>
+                          <div className="text-sm text-gray-500">Emails sent</div>
+                          <div className="text-sm text-gray-400">Last 30 days</div>
+                        </div>
+                        <div className="text-2xl font-bold text-gray-900">
+                          {metrics?.automationEmailsSent || 0}
+                        </div>
                       </div>
                     </div>
                     <div>
-                      <div className="text-sm text-gray-500 mb-1">Unsubscribed</div>
-                      <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
-                      <div className="text-2xl font-bold text-gray-900">
-                        {metrics?.automationUnsubscribed || 0}
+                      <div className="flex items-center justify-between mb-2">
+                        <div>
+                          <div className="text-sm text-gray-500">Unsubscribed</div>
+                          <div className="text-sm text-gray-400">Last 30 days</div>
+                        </div>
+                        <div className="text-2xl font-bold text-gray-900">
+                          {metrics?.automationUnsubscribed || 0}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -602,15 +687,33 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                {/* Chart placeholder */}
+                {/* Forms performance charts */}
                 <div className="mt-8 grid grid-cols-2 gap-8">
-                  <div className="h-24 bg-gray-50 rounded-lg relative">
+                  <div className="h-24 bg-gray-50 rounded-lg relative p-2">
+                    <div className="text-xs text-gray-600 mb-2">Signups</div>
+                    <svg width="100%" height="60" viewBox="0 0 200 40">
+                      {(() => {
+                        const signups = metrics?.formSignups || 0;
+                        const barWidth = signups > 0 ? Math.min(180, (signups / 100) * 180) : 2;
+                        return (
+                          <rect x="10" y="30" width={barWidth} height="6" fill="#10b981" rx="3"/>
+                        );
+                      })()}
+                    </svg>
                     <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
-                    <div className="h-1 bg-green-500 absolute bottom-4 left-4 right-4 rounded"></div>
                   </div>
-                  <div className="h-24 bg-gray-50 rounded-lg relative">
+                  <div className="h-24 bg-gray-50 rounded-lg relative p-2">
+                    <div className="text-xs text-gray-600 mb-2">Conversion rate</div>
+                    <svg width="100%" height="60" viewBox="0 0 200 40">
+                      {(() => {
+                        const conversionRate = parseFloat(metrics?.formConversionRate || "0");
+                        const barWidth = conversionRate > 0 ? Math.min(180, conversionRate * 10) : 2;
+                        return (
+                          <rect x="10" y="30" width={barWidth} height="6" fill="#10b981" rx="3"/>
+                        );
+                      })()}
+                    </svg>
                     <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
-                    <div className="h-1 bg-green-500 absolute bottom-4 left-4 right-4 rounded"></div>
                   </div>
                 </div>
               </div>
@@ -665,15 +768,33 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                {/* Chart placeholder */}
+                {/* Sites performance charts */}
                 <div className="mt-8 grid grid-cols-2 gap-8">
-                  <div className="h-24 bg-gray-50 rounded-lg relative">
+                  <div className="h-24 bg-gray-50 rounded-lg relative p-2">
+                    <div className="text-xs text-gray-600 mb-2">Signups</div>
+                    <svg width="100%" height="60" viewBox="0 0 200 40">
+                      {(() => {
+                        const signups = metrics?.siteSignups || 0;
+                        const barWidth = signups > 0 ? Math.min(180, (signups / 100) * 180) : 2;
+                        return (
+                          <rect x="10" y="30" width={barWidth} height="6" fill="#10b981" rx="3"/>
+                        );
+                      })()}
+                    </svg>
                     <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
-                    <div className="h-1 bg-green-500 absolute bottom-4 left-4 right-4 rounded"></div>
                   </div>
-                  <div className="h-24 bg-gray-50 rounded-lg relative">
+                  <div className="h-24 bg-gray-50 rounded-lg relative p-2">
+                    <div className="text-xs text-gray-600 mb-2">Conversion rate</div>
+                    <svg width="100%" height="60" viewBox="0 0 200 40">
+                      {(() => {
+                        const conversionRate = parseFloat(metrics?.siteConversionRate || "0");
+                        const barWidth = conversionRate > 0 ? Math.min(180, conversionRate * 10) : 2;
+                        return (
+                          <rect x="10" y="30" width={barWidth} height="6" fill="#10b981" rx="3"/>
+                        );
+                      })()}
+                    </svg>
                     <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
-                    <div className="h-1 bg-green-500 absolute bottom-4 left-4 right-4 rounded"></div>
                   </div>
                 </div>
               </div>
