@@ -114,8 +114,8 @@ export default function Upgrade() {
                   </span>
                 </div>
               
-              {/* Slider */}
-              <div className="relative">
+              {/* Slider - Thin like MailerLite */}
+              <div className="relative mb-4">
                 <input
                   type="range"
                   min="1000"
@@ -123,9 +123,9 @@ export default function Upgrade() {
                   step="1000"
                   value={subscriberCount}
                   onChange={handleSliderChange}
-                  className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
+                  className="w-full slider"
                   style={{
-                    background: `linear-gradient(to right, #10b981 0%, #10b981 ${((subscriberCount - 1000) / (1000000 - 1000)) * 100}%, #e5e7eb ${((subscriberCount - 1000) / (1000000 - 1000)) * 100}%, #e5e7eb 100%)`
+                    background: `linear-gradient(to right, #22c55e 0%, #22c55e ${((subscriberCount - 1000) / (1000000 - 1000)) * 100}%, #e5e7eb ${((subscriberCount - 1000) / (1000000 - 1000)) * 100}%, #e5e7eb 100%)`
                   }}
                 />
               </div>
@@ -147,10 +147,10 @@ export default function Upgrade() {
           </div>
         </div>
 
-          {/* Pricing cards */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-12 max-w-5xl mx-auto">
+          {/* Pricing cards - Border to border like MailerLite */}
+          <div className="flex flex-col md:flex-row mb-12 max-w-4xl mx-auto bg-white dark:bg-gray-900 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
             {/* Enterprise */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 p-4 relative h-fit">
+            <div className="flex-1 p-4 relative border-r border-gray-200 dark:border-gray-700">
               <h3 className="text-lg font-semibold text-black dark:text-white mb-2">Enterprise</h3>
               <div className="mb-4">
                 <span className="text-2xl font-bold text-black dark:text-white">Let's chat</span>
@@ -176,7 +176,7 @@ export default function Upgrade() {
             </div>
 
             {/* Advanced - Elevated with Best Value */}
-            <div className="bg-green-50 dark:bg-green-900/20 rounded-lg border-2 border-green-200 dark:border-green-700 p-4 relative -mt-2 mb-2 shadow-lg transform scale-105">
+            <div className="flex-1 bg-green-50 dark:bg-green-900/20 p-4 relative border-r border-gray-200 dark:border-gray-700 -mx-px border-l-2 border-r-2 border-green-200 dark:border-green-700 shadow-lg z-10">
               <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-3 py-1 rounded text-xs font-medium">
                 🎯 Best value
               </div>
@@ -218,7 +218,7 @@ export default function Upgrade() {
             </div>
 
             {/* Growing Business */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 p-4 h-fit">
+            <div className="flex-1 p-4 border-r border-gray-200 dark:border-gray-700">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-lg font-semibold text-black dark:text-white">Growing Business</h3>
                 <span className="bg-green-500 text-white px-2 py-1 rounded text-xs">Save 30%</span>
@@ -257,7 +257,7 @@ export default function Upgrade() {
             </div>
 
             {/* Free */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 p-4 h-fit">
+            <div className="flex-1 p-4">
               <h3 className="text-lg font-semibold text-black dark:text-white mb-2">Free</h3>
               <div className="mb-4">
                 <span className="text-4xl font-bold text-black dark:text-white">$0</span>
