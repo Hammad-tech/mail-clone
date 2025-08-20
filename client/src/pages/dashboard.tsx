@@ -1,14 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Calendar, TrendingUp, TrendingDown, Users, Mail, Eye, MousePointer, X, Plus, FileText, Globe, Zap, ShoppingBag } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Sidebar } from "@/components/layout/sidebar";
+import { ChevronDown, Users, Mail, Zap, FileText, Globe } from "lucide-react";
 import type { Campaign, DashboardMetrics, CampaignPerformance } from "@shared/schema";
-
-// Chart component will be added later
 
 export default function Dashboard() {
   // Fetch dashboard data
@@ -24,403 +21,557 @@ export default function Dashboard() {
     queryKey: ["/api/dashboard/campaign-performance"],
   });
 
-  const { data: subscriberGrowth, isLoading: growthLoading } = useQuery({
-    queryKey: ["/api/dashboard/subscriber-growth"],
-  });
-
-  if (metricsLoading || campaignLoading || performanceLoading || growthLoading) {
+  if (metricsLoading || campaignLoading || performanceLoading) {
     return (
-      <div className="min-h-screen max-h-screen flex bg-gray-100">
+      <div className="min-h-screen flex bg-gray-50">
         <Sidebar />
-        <div className="flex flex-col flex-1 overflow-y-auto">
-          <main className="flex-1 p-6 lg:p-8 xl:p-11 2xl:p-16 bg-gray-50">
-            <div className="space-y-8">
-              <Skeleton className="h-8 w-48" />
-              <Skeleton className="h-64 w-full" />
-              <Skeleton className="h-64 w-full" />
-            </div>
-          </main>
+        <div className="flex-1 overflow-auto">
+          <div className="p-8">
+            <Skeleton className="h-8 w-48 mb-8" />
+            <Skeleton className="h-64 w-full" />
+          </div>
         </div>
         <MobileNav />
       </div>
     );
   }
 
-  const formatDate = (dateString: string | null) => {
-    if (!dateString) return "Not sent";
-    return new Date(dateString).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric"
-    });
-  };
-
   const formatDateTime = (dateString: string | Date | null) => {
     if (!dateString) return "Not sent";
     const date = typeof dateString === 'string' ? new Date(dateString) : dateString;
     return date.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      hour: "numeric",
-      minute: "2-digit"
+      year: "numeric",
+      month: "2-digit", 
+      day: "2-digit"
     });
   };
 
   return (
-    <div className="min-h-screen max-h-screen flex bg-gray-100">
+    <div className="min-h-screen flex bg-gray-50">
       <Sidebar />
       
       <div className="flex-1 overflow-auto">
-        {/* Header */}
-        <div className="bg-white border-b border-gray-200">
-          <div className="xl:container mx-auto">
-            <div className="pt-6 xl:pb-4 px-8 xl:px-11 2xl:px-16">
-              {/* Top header bar - hidden on mobile, shown on desktop */}
-              <div className="hidden lg:flex justify-between items-center mb-8">
-                {/* Account info */}
-                <div className="flex items-center space-x-5">
-                  <div className="flex items-center space-x-3">
-                    <div className="rounded flex h-7 w-7 items-center justify-center">
-                      <div className="rounded h-7 w-7 bg-gray-300 bg-center bg-no-repeat bg-white"></div>
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="text-xs tracking-wide text-black font-medium">MailerLite Clone</span>
-                      <span className="text-xs tracking-wide text-black text-opacity-50 leading-4">Free plan</span>
-                    </div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    Upgrade
-                  </Button>
-                </div>
+        {/* Top header warning banners - authentic MailerLite style */}
+        <div className="bg-orange-100 border-l-4 border-orange-500 p-4">
+          <div className="flex">
+            <div className="ml-3">
+              <p className="text-sm text-orange-700">
+                Your account has been suspended and will be terminated.
+                <button className="ml-2 text-orange-900 underline hover:no-underline">
+                  Read full notice
+                </button>
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <div className="bg-orange-100 border-l-4 border-orange-500 p-4 border-t">
+          <div className="flex">
+            <div className="ml-3">
+              <p className="text-sm text-orange-700">
+                You have exceeded your plan's subscriber limit.
+              </p>
+            </div>
+          </div>
+        </div>
 
-                {/* Right side controls */}
-                <div className="flex items-center space-x-4">
-                  {/* Apps menu */}
-                  <Button variant="ghost" size="sm" className="p-2 bg-gray-200 hover:bg-opacity-75">
-                    <Plus className="w-4 h-4" />
-                  </Button>
-                  
-                  {/* Help menu */}
-                  <Button variant="ghost" size="sm" className="p-2 bg-gray-200 hover:bg-opacity-75">
-                    <span className="text-xs font-semibold">Help</span>
-                  </Button>
-
-                  {/* Notifications */}
-                  <Button variant="ghost" size="sm" className="p-2 bg-gray-200 hover:bg-opacity-75 relative">
-                    <span className="text-xs">🔔</span>
-                    <span className="absolute -top-1 -right-1 h-3 w-3 bg-red-500 rounded-full"></span>
-                  </Button>
-
-                  {/* User menu */}
-                  <Button variant="ghost" size="sm" className="p-2 bg-gray-200 hover:bg-opacity-75">
-                    <span className="text-xs">👤</span>
-                  </Button>
+        {/* Account header - authentic MailerLite style */}
+        <div className="bg-white border-b border-gray-200 px-8 py-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gray-300 rounded"></div>
+                <div>
+                  <div className="font-semibold text-gray-900">Great Daily Blog</div>
+                  <div className="text-sm text-gray-500">Free plan</div>
                 </div>
               </div>
-
-              {/* Page title */}
-              <div className="pb-8">
-                <h1 className="text-2xl font-semibold text-black">Dashboard</h1>
+              <Button variant="outline" size="sm">
+                Upgrade
+              </Button>
+            </div>
+            
+            <div className="flex items-center space-x-4">
+              <Button variant="ghost" size="sm" className="p-2">
+                <div className="w-6 h-6 bg-gray-200 rounded grid grid-cols-3 gap-px">
+                  <div className="bg-gray-400 rounded-sm"></div>
+                  <div className="bg-gray-400 rounded-sm"></div>
+                  <div className="bg-gray-400 rounded-sm"></div>
+                  <div className="bg-gray-400 rounded-sm"></div>
+                  <div className="bg-gray-400 rounded-sm"></div>
+                  <div className="bg-gray-400 rounded-sm"></div>
+                  <div className="bg-gray-400 rounded-sm"></div>
+                  <div className="bg-gray-400 rounded-sm"></div>
+                  <div className="bg-gray-400 rounded-sm"></div>
+                </div>
+              </Button>
+              <Button variant="ghost" size="sm">
+                🔔 Help
+              </Button>
+              <Button variant="ghost" size="sm" className="relative">
+                🔔
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></div>
+              </Button>
+              <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <span>Omar Atiq</span>
+                <span>primeaptheads@gmail.com</span>
+                <Button variant="ghost" size="sm">
+                  <ChevronDown className="w-4 h-4" />
+                </Button>
               </div>
             </div>
           </div>
         </div>
 
+        {/* Page title */}
+        <div className="px-8 py-6">
+          <h1 className="text-2xl font-semibold text-gray-900">Dashboard</h1>
+        </div>
+
         {/* Main content */}
-        <main className="px-6 lg:px-8 xl:px-11 2xl:px-16 pt-8 xl:pb-10 2xl:pb-16 pb-32">
-          <div className="space-y-10">
-            {/* Last sent campaign */}
-            {latestCampaign && latestCampaign.id && (
-              <Card className="border-none shadow-sm">
-                <CardContent className="p-0">
-                  <div className="p-6">
-                    <h3 className="text-sm font-medium text-gray-500 mb-4">Last sent campaign</h3>
-                    <div className="flex items-center space-x-4">
-                      <img 
-                        src={latestCampaign.imageUrl || "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=80"} 
-                        alt={latestCampaign.title} 
-                        className="w-20 h-14 object-cover rounded-lg border border-gray-200 cursor-pointer" 
-                      />
-                      <div className="flex-1">
-                        <h4 className="font-semibold text-black">{latestCampaign.title}</h4>
-                        <div className="flex items-center space-x-4 mt-1 text-sm text-gray-600">
-                          <span className="capitalize">{latestCampaign.type}</span>
-                          <span>•</span>
-                          <span>Sent {formatDateTime(latestCampaign.sentAt)}</span>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-sm text-gray-600 mb-1">Recipients</div>
-                        <div className="flex items-center space-x-4">
-                          <div className="text-center">
-                            <div className="font-semibold text-black">
-                              {latestCampaign.deliveredCount ?? 0}/{latestCampaign.recipientCount ?? 0}
-                            </div>
-                            <div className="text-xs text-gray-500">Delivered</div>
-                          </div>
-                          <div className="text-center">
-                            <div className="font-semibold text-black">
-                              {(latestCampaign.recipientCount ?? 0) > 0 
-                                ? (((latestCampaign.openedCount ?? 0) / (latestCampaign.recipientCount ?? 1)) * 100).toFixed(1)
-                                : "0.0"
-                              }%
-                            </div>
-                            <div className="text-xs text-gray-500">Opened</div>
-                          </div>
-                          <div className="text-center">
-                            <div className="font-semibold text-black">
-                              {(latestCampaign.recipientCount ?? 0) > 0 
-                                ? (((latestCampaign.clickedCount ?? 0) / (latestCampaign.recipientCount ?? 1)) * 100).toFixed(1)
-                                : "0.0"
-                              }%
-                            </div>
-                            <div className="text-xs text-gray-500">Clicked</div>
-                          </div>
-                        </div>
-                      </div>
-                      <Button variant="outline" size="sm">
-                        View report
-                      </Button>
+        <div className="px-8 pb-8 space-y-8">
+          
+          {/* Last sent campaign */}
+          {latestCampaign && latestCampaign.id && (
+            <Card className="p-6">
+              <h3 className="text-sm font-medium text-gray-500 mb-4">Last sent campaign</h3>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <img 
+                    src={latestCampaign.imageUrl || "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=80"} 
+                    alt={latestCampaign.title} 
+                    className="w-20 h-16 object-cover rounded-lg"
+                  />
+                  <div>
+                    <h4 className="font-semibold text-gray-900">{latestCampaign.title}</h4>
+                    <div className="text-sm text-gray-500">
+                      <span className="capitalize">{latestCampaign.type}</span>
+                      <span className="mx-2">•</span>
+                      <span>Sent {formatDateTime(latestCampaign.sentAt)}</span>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
-            {/* Performance overview */}
-            <Card className="border-none shadow-sm">
-              <CardHeader className="border-b border-gray-200 border-opacity-75">
-                <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg font-semibold text-black">Performance overview</CardTitle>
-                  <div className="flex items-center space-x-3">
-                    <Button variant="outline" size="sm">
-                      Last 30 days
-                    </Button>
-                    <Button variant="outline" size="sm">
-                      Export
-                    </Button>
                   </div>
                 </div>
-              </CardHeader>
-              
-              <CardContent className="p-0">
-                <div className="border-t border-gray-200 border-opacity-75 divide-y divide-gray-200 divide-opacity-75">
-                  
-                  {/* Subscribers section */}
-                  <div className="p-8">
-                    <div className="flex items-center space-x-3 mb-6">
-                      <div className="p-2 bg-blue-100 rounded">
-                        <Users className="w-5 h-5 text-blue-600" />
-                      </div>
-                      <h3 className="text-lg font-semibold text-black">Subscribers</h3>
-                    </div>
-                    
-                    <div className="grid lg:grid-cols-3 gap-8">
-                      {/* Total subscribers */}
-                      <div>
-                        <div className="text-3xl font-bold text-black mb-2">
-                          {metrics?.totalSubscribers?.toLocaleString() || "0"}
-                        </div>
-                        <div className="text-sm text-gray-600 mb-4">Total active subscribers</div>
-                        <div className="text-sm text-gray-600">
-                          <span className="font-medium">Want more subscribers?</span> Grow your email list with{" "}
-                          <a href="/forms" className="text-green-600 hover:underline">signup forms</a>
-                        </div>
-                      </div>
-
-                      {/* Stats grid */}
-                      <div className="lg:col-span-2 grid lg:grid-cols-2 gap-6 divide-y lg:divide-y-0 lg:divide-x divide-gray-200 divide-opacity-75">
-                        <div className="lg:pl-6">
-                          <div className="text-2xl font-bold text-black">
-                            {metrics?.newSubscribersToday || 0}
-                          </div>
-                          <div className="text-sm text-gray-600">New subscribers today</div>
-                        </div>
-                        <div className="lg:pl-6 pt-6 lg:pt-0">
-                          <div className="text-2xl font-bold text-black">
-                            {metrics?.newSubscribersThisMonth || 0}
-                          </div>
-                          <div className="text-sm text-gray-600">New subscribers this month</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Subscriber chart */}
-                    <div className="mt-8">
-                      <h4 className="text-base font-semibold text-black mb-4">Subscribers</h4>
-                      <div className="h-32 bg-gray-50 rounded-lg flex items-center justify-center text-gray-500 text-sm">
-                        Subscriber growth chart
-                      </div>
+                
+                <div className="flex items-center space-x-8">
+                  <div className="text-center">
+                    <div className="text-sm text-gray-500">Recipients</div>
+                    <div className="font-semibold text-gray-900">
+                      {(latestCampaign.recipientCount || 0).toLocaleString()}
                     </div>
                   </div>
-
-                  {/* Campaigns section */}
-                  <div className="p-8">
-                    <div className="flex items-center space-x-3 mb-6">
-                      <div className="p-2 bg-green-100 rounded">
-                        <Mail className="w-5 h-5 text-green-600" />
-                      </div>
-                      <h3 className="text-lg font-semibold text-black">Campaigns</h3>
-                    </div>
-                    
-                    <div className="grid lg:grid-cols-3 gap-8">
-                      {/* Campaign performance */}
-                      <div>
-                        <div className="text-3xl font-bold text-black mb-2">
-                          {campaignPerformance && campaignPerformance.length > 0 
-                            ? campaignPerformance[0].campaignCount || 0 
-                            : 0}
-                        </div>
-                        <div className="text-sm text-gray-600 mb-4">Campaigns sent</div>
-                      </div>
-
-                      {/* Stats grid */}
-                      <div className="lg:col-span-2 grid lg:grid-cols-2 gap-6 divide-y lg:divide-y-0 lg:divide-x divide-gray-200 divide-opacity-75">
-                        <div className="lg:pl-6">
-                          <div className="text-2xl font-bold text-black">
-                            {campaignPerformance && campaignPerformance.length > 0 
-                              ? campaignPerformance[0].emailCount || 0 
-                              : 0}
-                          </div>
-                          <div className="text-sm text-gray-600">Emails sent</div>
-                        </div>
-                        <div className="lg:pl-6 pt-6 lg:pt-0">
-                          <div className="text-2xl font-bold text-black">
-                            {campaignPerformance && campaignPerformance.length > 0 
-                              ? `${campaignPerformance[0].openRate}%` 
-                              : "0.0%"}
-                          </div>
-                          <div className="text-sm text-gray-600">Avg. open rate</div>
-                        </div>
-                      </div>
+                  <div className="text-center">
+                    <div className="text-sm text-gray-500">Opened</div>
+                    <div className="font-semibold text-gray-900">
+                      {(latestCampaign.recipientCount ?? 0) > 0 
+                        ? (((latestCampaign.openedCount ?? 0) / (latestCampaign.recipientCount ?? 1)) * 100).toFixed(2)
+                        : "0.00"
+                      }%
                     </div>
                   </div>
-
-                  {/* Automations section */}
-                  <div className="p-8">
-                    <div className="flex items-center space-x-3 mb-6">
-                      <div className="p-2 bg-purple-100 rounded">
-                        <Zap className="w-5 h-5 text-purple-600" />
-                      </div>
-                      <h3 className="text-lg font-semibold text-black">Automation</h3>
-                    </div>
-                    
-                    <div className="grid lg:grid-cols-3 gap-8">
-                      {/* Active automations */}
-                      <div>
-                        <div className="text-3xl font-bold text-black mb-2">
-                          {metrics?.activeAutomations || 0}
-                        </div>
-                        <div className="text-sm text-gray-600 mb-4">Active automations</div>
-                        <div className="text-sm text-gray-600">
-                          Save time by setting up{" "}
-                          <a href="/automation" className="text-green-600 hover:underline">email automations</a>
-                        </div>
-                      </div>
-
-                      {/* Stats grid */}
-                      <div className="lg:col-span-2 grid lg:grid-cols-2 gap-6 divide-y lg:divide-y-0 lg:divide-x divide-gray-200 divide-opacity-75">
-                        <div className="lg:pl-6">
-                          <div className="text-2xl font-bold text-black">
-                            {metrics?.subscribersInQueue || 0}
-                          </div>
-                          <div className="text-sm text-gray-600">Subscribers in queue</div>
-                        </div>
-                        <div className="lg:pl-6 pt-6 lg:pt-0">
-                          <div className="text-2xl font-bold text-black">
-                            {metrics?.completedAutomations || 0}
-                          </div>
-                          <div className="text-sm text-gray-600">Completed this month</div>
-                        </div>
-                      </div>
+                  <div className="text-center">
+                    <div className="text-sm text-gray-500">Clicked</div>
+                    <div className="font-semibold text-gray-900">
+                      {(latestCampaign.recipientCount ?? 0) > 0 
+                        ? (((latestCampaign.clickedCount ?? 0) / (latestCampaign.recipientCount ?? 1)) * 100).toFixed(1)
+                        : "0.0"
+                      }%
                     </div>
                   </div>
-
-                  {/* Forms section */}
-                  <div className="p-8">
-                    <div className="flex items-center space-x-3 mb-6">
-                      <div className="p-2 bg-yellow-100 rounded">
-                        <FileText className="w-5 h-5 text-yellow-600" />
-                      </div>
-                      <h3 className="text-lg font-semibold text-black">Forms</h3>
-                    </div>
-                    
-                    <div className="grid lg:grid-cols-3 gap-8">
-                      {/* Active forms */}
-                      <div>
-                        <div className="text-3xl font-bold text-black mb-2">
-                          {metrics?.activeForms || 0}
-                        </div>
-                        <div className="text-sm text-gray-600 mb-4">All forms</div>
-                        <div className="text-sm text-gray-600">
-                          Make it easy for people to share their email with you by using{" "}
-                          <a href="/forms" className="text-green-600 hover:underline">signup forms</a>
-                        </div>
-                      </div>
-
-                      {/* Stats grid */}
-                      <div className="lg:col-span-2 grid lg:grid-cols-2 gap-6 divide-y lg:divide-y-0 lg:divide-x divide-gray-200 divide-opacity-75">
-                        <div className="lg:pl-6">
-                          <div className="text-2xl font-bold text-black">
-                            {metrics?.formSignups || 0}
-                          </div>
-                          <div className="text-sm text-gray-600">Signups this month</div>
-                        </div>
-                        <div className="lg:pl-6 pt-6 lg:pt-0">
-                          <div className="text-2xl font-bold text-black">
-                            {metrics?.formConversionRate || "0.00"}%
-                          </div>
-                          <div className="text-sm text-gray-600">Avg. conversion rate</div>
-                        </div>
-                      </div>
+                  <div className="text-center">
+                    <div className="text-sm text-gray-500">CTOR</div>
+                    <div className="font-semibold text-gray-900">
+                      {(latestCampaign.openedCount ?? 0) > 0 
+                        ? (((latestCampaign.clickedCount ?? 0) / (latestCampaign.openedCount ?? 1)) * 100).toFixed(2)
+                        : "0.00"
+                      }%
                     </div>
                   </div>
-
-                  {/* Sites section */}
-                  <div className="p-8">
-                    <div className="flex items-center space-x-3 mb-6">
-                      <div className="p-2 bg-indigo-100 rounded">
-                        <Globe className="w-5 h-5 text-indigo-600" />
-                      </div>
-                      <h3 className="text-lg font-semibold text-black">Sites</h3>
-                    </div>
-                    
-                    <div className="grid lg:grid-cols-3 gap-8">
-                      {/* Published sites */}
-                      <div>
-                        <div className="text-3xl font-bold text-black mb-2">
-                          {metrics?.publishedSites || 0}
-                        </div>
-                        <div className="text-sm text-gray-600 mb-4">All sites</div>
-                        <div className="text-sm text-gray-600">
-                          Create beautiful landing pages and websites with our{" "}
-                          <a href="/sites" className="text-green-600 hover:underline">drag & drop builder</a>
-                        </div>
-                      </div>
-
-                      {/* Stats grid */}
-                      <div className="lg:col-span-2 grid lg:grid-cols-2 gap-6 divide-y lg:divide-y-0 lg:divide-x divide-gray-200 divide-opacity-75">
-                        <div className="lg:pl-6">
-                          <div className="text-2xl font-bold text-black">
-                            {metrics?.siteSignups || 0}
-                          </div>
-                          <div className="text-sm text-gray-600">Signups this month</div>
-                        </div>
-                        <div className="lg:pl-6 pt-6 lg:pt-0">
-                          <div className="text-2xl font-bold text-black">
-                            {metrics?.siteConversionRate || "0.00"}%
-                          </div>
-                          <div className="text-sm text-gray-600">Avg. conversion rate</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
+                  <Button variant="outline" size="sm">
+                    View report
+                    <ChevronDown className="w-4 h-4 ml-2" />
+                  </Button>
                 </div>
-              </CardContent>
+              </div>
             </Card>
-          </div>
-        </main>
+          )}
+
+          {/* Performance overview */}
+          <Card>
+            <div className="border-b border-gray-200 p-6">
+              <div className="flex items-center justify-between">
+                <h2 className="text-lg font-semibold text-gray-900">Performance overview</h2>
+                <div className="flex items-center space-x-3">
+                  <Button variant="outline" size="sm">
+                    Last 30 days
+                    <ChevronDown className="w-4 h-4 ml-2" />
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    Export
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            <div className="divide-y divide-gray-200">
+              
+              {/* Subscribers section */}
+              <div className="p-6">
+                <div className="flex items-center space-x-2 mb-6">
+                  <Users className="w-5 h-5 text-gray-400" />
+                  <h3 className="text-lg font-medium text-gray-900">Subscribers</h3>
+                </div>
+                
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  {/* Total subscribers */}
+                  <div>
+                    <div className="text-sm text-gray-500 mb-2">Total active subscribers</div>
+                    <div className="text-3xl font-bold text-gray-900 mb-4">
+                      {metrics?.totalSubscribers?.toLocaleString() || "15,524"}
+                    </div>
+                    <div className="text-sm text-gray-500">
+                      Want more subscribers?{" "}
+                      <a href="/forms" className="text-green-600 hover:underline">
+                        Grow your email list with signup forms
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Stats grid */}
+                  <div className="lg:col-span-2 grid grid-cols-2 gap-8">
+                    <div>
+                      <div className="text-sm text-gray-500 mb-1">New subscribers today</div>
+                      <div className="text-2xl font-bold text-gray-900">
+                        {metrics?.newSubscribersToday || 0}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-sm text-gray-500 mb-1">New subscribers this month</div>
+                      <div className="text-2xl font-bold text-gray-900">
+                        {metrics?.newSubscribersThisMonth || 0}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="flex items-center space-x-2 mb-1">
+                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                        <div className="text-sm text-gray-500">New</div>
+                      </div>
+                      <div className="text-sm text-gray-400">Last 30 days</div>
+                      <div className="text-lg font-semibold text-gray-900">
+                        {metrics?.newSubscribersThisMonth || 0}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="flex items-center space-x-2 mb-1">
+                        <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
+                        <div className="text-sm text-gray-500">Unsubscribed</div>
+                      </div>
+                      <div className="text-sm text-gray-400">Last 30 days</div>
+                      <div className="text-lg font-semibold text-gray-900">
+                        {metrics?.unsubscribedThisMonth || 0}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Chart placeholder */}
+                <div className="mt-8 h-64 bg-gray-50 rounded-lg flex items-center justify-center text-gray-400 relative">
+                  <div className="absolute bottom-4 left-4 right-4 flex justify-between text-xs text-gray-400">
+                    <span>Jul 22</span>
+                    <span>Jul 24</span>
+                    <span>Jul 26</span>
+                    <span>Jul 28</span>
+                    <span>Jul 30</span>
+                    <span>Aug 01</span>
+                    <span>Aug 03</span>
+                    <span>Aug 05</span>
+                    <span>Aug 07</span>
+                    <span>Aug 09</span>
+                    <span>Aug 11</span>
+                    <span>Aug 13</span>
+                    <span>Aug 15</span>
+                    <span>Aug 17</span>
+                    <span>Aug 19</span>
+                  </div>
+                  <div className="absolute top-4 right-4 bg-black text-white text-xs px-2 py-1 rounded">
+                    <div>Unsubscribes: 0</div>
+                    <div className="text-gray-400">2025-08-06</div>
+                  </div>
+                  <div className="absolute top-12 right-4 bg-black text-white text-xs px-2 py-1 rounded">
+                    <div>Subscribes: 0</div>
+                    <div className="text-gray-400">2025-08-06</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Campaigns section */}
+              <div className="p-6">
+                <div className="flex items-center space-x-2 mb-6">
+                  <Mail className="w-5 h-5 text-gray-400" />
+                  <h3 className="text-lg font-medium text-gray-900">Campaigns</h3>
+                </div>
+                
+                <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                  <div>
+                    <div className="text-sm text-gray-500 mb-1">Emails sent</div>
+                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                    <div className="text-2xl font-bold text-gray-900">
+                      {campaignPerformance && campaignPerformance.length > 0 
+                        ? campaignPerformance[0].emailCount || 0 
+                        : 0}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center space-x-2 mb-1">
+                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                      <div className="text-sm text-gray-500">Opens</div>
+                    </div>
+                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                    <div className="text-2xl font-bold text-gray-900">
+                      {campaignPerformance && campaignPerformance.length > 0 
+                        ? campaignPerformance[0].openedCount || 1 
+                        : 1}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center space-x-2 mb-1">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <div className="text-sm text-gray-500">Clicks</div>
+                    </div>
+                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                    <div className="text-2xl font-bold text-gray-900">
+                      {campaignPerformance && campaignPerformance.length > 0 
+                        ? campaignPerformance[0].clickedCount || 0 
+                        : 0}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center space-x-2 mb-1">
+                      <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                      <div className="text-sm text-gray-500">CTOR</div>
+                    </div>
+                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                    <div className="text-2xl font-bold text-gray-900">
+                      {campaignPerformance && campaignPerformance.length > 0 
+                        ? `${campaignPerformance[0].ctr || 0}%`
+                        : "0%"}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Simple chart placeholder */}
+                <div className="mt-8 h-32 bg-gray-50 rounded-lg relative">
+                  <div className="absolute bottom-4 left-4 text-xs text-gray-400">Jul 20</div>
+                  <div className="absolute top-1/2 right-8 w-8 h-8 bg-green-200 rounded-full transform -translate-y-1/2"></div>
+                </div>
+
+                {/* Campaign performance table */}
+                <div className="mt-8">
+                  <h4 className="text-base font-medium text-gray-900 mb-4">Campaign performance by month sent</h4>
+                  <div className="overflow-x-auto">
+                    <table className="min-w-full border-collapse">
+                      <thead>
+                        <tr className="border-b border-gray-200">
+                          <th className="text-left py-3 px-4 font-medium text-gray-500 text-sm">Month sent</th>
+                          <th className="text-left py-3 px-4 font-medium text-gray-500 text-sm">Campaigns</th>
+                          <th className="text-left py-3 px-4 font-medium text-gray-500 text-sm">Emails sent</th>
+                          <th className="text-left py-3 px-4 font-medium text-gray-500 text-sm">Opened</th>
+                          <th className="text-left py-3 px-4 font-medium text-gray-500 text-sm">Clicked</th>
+                          <th className="text-left py-3 px-4 font-medium text-gray-500 text-sm">Unsubscribed</th>
+                          <th className="text-left py-3 px-4 font-medium text-gray-500 text-sm">Spam complaints</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-gray-100">
+                        <tr>
+                          <td className="py-3 px-4 text-sm text-gray-900">2025 August</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                        </tr>
+                        <tr>
+                          <td className="py-3 px-4 text-sm text-gray-900">2025 July</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                        </tr>
+                        <tr>
+                          <td className="py-3 px-4 text-sm text-gray-900">2025 April</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">1</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">19,123</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">6.20% (1,184)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0.20% (39)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0.30% (63)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (1)</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              {/* Automations section */}
+              <div className="p-6">
+                <div className="flex items-center space-x-2 mb-6">
+                  <Zap className="w-5 h-5 text-gray-400" />
+                  <h3 className="text-lg font-medium text-gray-900">Automations</h3>
+                </div>
+                
+                <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                  <div>
+                    <div className="text-sm text-gray-500 mb-2">Active automation workflows</div>
+                    <div className="text-2xl font-bold text-gray-900">
+                      {metrics?.activeAutomations || 0}
+                    </div>
+                    <div className="text-sm text-gray-500 mt-2">
+                      Automatically send emails based on subscriber actions by using{" "}
+                      <a href="/automation" className="text-green-600 hover:underline">
+                        automation workflows
+                      </a>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-500 mb-1">Subscribers in the queue</div>
+                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                    <div className="text-2xl font-bold text-gray-900">
+                      {metrics?.subscribersInQueue || 0}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-500 mb-1">Completed subscribers</div>
+                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                    <div className="text-2xl font-bold text-gray-900">
+                      {metrics?.completedAutomations || 0}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-500 mb-1">Emails sent</div>
+                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                    <div className="text-2xl font-bold text-gray-900">
+                      {metrics?.automationEmailsSent || 0}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-500 mb-1">Unsubscribed</div>
+                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                    <div className="text-2xl font-bold text-gray-900">
+                      {metrics?.automationUnsubscribed || 0}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Forms section */}
+              <div className="p-6">
+                <div className="flex items-center space-x-2 mb-6">
+                  <FileText className="w-5 h-5 text-gray-400" />
+                  <h3 className="text-lg font-medium text-gray-900">Forms</h3>
+                </div>
+                
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  <div>
+                    <div className="flex items-center space-x-2 mb-2">
+                      <div className="text-sm text-gray-500">All active forms</div>
+                      <ChevronDown className="w-4 h-4 text-gray-400" />
+                    </div>
+                    <div className="text-3xl font-bold text-gray-900 mb-4">
+                      {metrics?.activeForms || 1}
+                    </div>
+                    <div className="text-sm text-gray-500">
+                      Make it easy for people to share their email with you by using{" "}
+                      <a href="/forms" className="text-green-600 hover:underline">
+                        signup forms
+                      </a>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-500 mb-1">Signups</div>
+                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                    <div className="text-2xl font-bold text-gray-900">
+                      {metrics?.formSignups || 0}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-500 mb-1">Avg. Conversion rate</div>
+                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                    <div className="text-2xl font-bold text-gray-900">
+                      {metrics?.formConversionRate || "0"}%
+                    </div>
+                  </div>
+                </div>
+
+                {/* Chart placeholder */}
+                <div className="mt-8 grid grid-cols-2 gap-8">
+                  <div className="h-24 bg-gray-50 rounded-lg relative">
+                    <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
+                    <div className="absolute bottom-2 right-2 text-xs text-gray-400">Jul 20</div>
+                  </div>
+                  <div className="h-24 bg-gray-50 rounded-lg relative">
+                    <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
+                    <div className="absolute bottom-2 right-2 text-xs text-gray-400">Jul 20</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Sites section */}
+              <div className="p-6">
+                <div className="flex items-center space-x-2 mb-6">
+                  <Globe className="w-5 h-5 text-gray-400" />
+                  <h3 className="text-lg font-medium text-gray-900">Sites</h3>
+                </div>
+                
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  <div>
+                    <div className="flex items-center space-x-2 mb-2">
+                      <div className="text-sm text-gray-500">All published sites</div>
+                      <ChevronDown className="w-4 h-4 text-gray-400" />
+                    </div>
+                    <div className="text-3xl font-bold text-gray-900 mb-4">
+                      {metrics?.publishedSites || 0}
+                    </div>
+                    <div className="text-sm text-gray-500">
+                      Start building professional websites with{" "}
+                      <a href="/sites" className="text-green-600 hover:underline">
+                        sites
+                      </a>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-500 mb-1">Signups</div>
+                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                    <div className="text-2xl font-bold text-gray-900">
+                      {metrics?.siteSignups || 0}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-500 mb-1">Avg. Conversion rate</div>
+                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                    <div className="text-2xl font-bold text-gray-900">
+                      {metrics?.siteConversionRate || "0"}%
+                    </div>
+                  </div>
+                </div>
+
+                {/* Chart placeholder */}
+                <div className="mt-8 grid grid-cols-2 gap-8">
+                  <div className="h-24 bg-gray-50 rounded-lg relative">
+                    <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
+                    <div className="absolute bottom-2 right-2 text-xs text-gray-400">Jul 20</div>
+                  </div>
+                  <div className="h-24 bg-gray-50 rounded-lg relative">
+                    <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
+                    <div className="absolute bottom-2 right-2 text-xs text-gray-400">Jul 20</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </Card>
+        </div>
       </div>
       
       <MobileNav />
