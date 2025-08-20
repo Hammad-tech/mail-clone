@@ -328,7 +328,7 @@ export default function Dashboard() {
                     <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
                     <div className="text-2xl font-bold text-gray-900">
                       {campaignPerformance && campaignPerformance.length > 0 
-                        ? campaignPerformance[0].openedCount || 1 
+                        ? Math.floor(parseInt(campaignPerformance[0].openRate || "0") * parseInt(campaignPerformance[0].emailCount?.toString() || "0") / 100) || 1 
                         : 1}
                     </div>
                   </div>
@@ -340,7 +340,7 @@ export default function Dashboard() {
                     <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
                     <div className="text-2xl font-bold text-gray-900">
                       {campaignPerformance && campaignPerformance.length > 0 
-                        ? campaignPerformance[0].clickedCount || 0 
+                        ? Math.floor(parseInt(campaignPerformance[0].clickRate || "0") * parseInt(campaignPerformance[0].emailCount?.toString() || "0") / 100) || 0 
                         : 0}
                     </div>
                   </div>
@@ -352,7 +352,7 @@ export default function Dashboard() {
                     <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
                     <div className="text-2xl font-bold text-gray-900">
                       {campaignPerformance && campaignPerformance.length > 0 
-                        ? `${campaignPerformance[0].ctr || 0}%`
+                        ? `${campaignPerformance[0].clickRate || "0"}%`
                         : "0%"}
                     </div>
                   </div>
@@ -400,6 +400,24 @@ export default function Dashboard() {
                           <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
                         </tr>
                         <tr>
+                          <td className="py-3 px-4 text-sm text-gray-900">2025 June</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                        </tr>
+                        <tr>
+                          <td className="py-3 px-4 text-sm text-gray-900">2025 May</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                        </tr>
+                        <tr>
                           <td className="py-3 px-4 text-sm text-gray-900">2025 April</td>
                           <td className="py-3 px-4 text-sm text-gray-600">1</td>
                           <td className="py-3 px-4 text-sm text-gray-600">19,123</td>
@@ -407,6 +425,69 @@ export default function Dashboard() {
                           <td className="py-3 px-4 text-sm text-gray-600">0.20% (39)</td>
                           <td className="py-3 px-4 text-sm text-gray-600">0.30% (63)</td>
                           <td className="py-3 px-4 text-sm text-gray-600">0% (1)</td>
+                        </tr>
+                        <tr>
+                          <td className="py-3 px-4 text-sm text-gray-900">2025 March</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                        </tr>
+                        <tr>
+                          <td className="py-3 px-4 text-sm text-gray-900">2025 February</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                        </tr>
+                        <tr>
+                          <td className="py-3 px-4 text-sm text-gray-900">2025 January</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                        </tr>
+                        <tr>
+                          <td className="py-3 px-4 text-sm text-gray-900">2024 December</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                        </tr>
+                        <tr>
+                          <td className="py-3 px-4 text-sm text-gray-900">2024 November</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                        </tr>
+                        <tr>
+                          <td className="py-3 px-4 text-sm text-gray-900">2024 October</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                        </tr>
+                        <tr>
+                          <td className="py-3 px-4 text-sm text-gray-900">2024 September</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
+                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
                         </tr>
                       </tbody>
                     </table>
@@ -421,45 +502,51 @@ export default function Dashboard() {
                   <h3 className="text-lg font-medium text-gray-900">Automations</h3>
                 </div>
                 
-                <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  {/* Active automation workflows */}
                   <div>
                     <div className="text-sm text-gray-500 mb-2">Active automation workflows</div>
-                    <div className="text-2xl font-bold text-gray-900">
+                    <div className="text-3xl font-bold text-gray-900 mb-4">
                       {metrics?.activeAutomations || 0}
                     </div>
-                    <div className="text-sm text-gray-500 mt-2">
+                    <div className="text-sm text-gray-500">
                       Automatically send emails based on subscriber actions by using{" "}
                       <a href="/automation" className="text-green-600 hover:underline">
                         automation workflows
                       </a>
+                      .
                     </div>
                   </div>
-                  <div>
-                    <div className="text-sm text-gray-500 mb-1">Subscribers in the queue</div>
-                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
-                    <div className="text-2xl font-bold text-gray-900">
-                      {metrics?.subscribersInQueue || 0}
+
+                  {/* Stats grid */}
+                  <div className="lg:col-span-2 grid grid-cols-2 gap-8">
+                    <div>
+                      <div className="text-sm text-gray-500 mb-1">Subscribers in the queue</div>
+                      <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                      <div className="text-2xl font-bold text-gray-900">
+                        {metrics?.subscribersInQueue || 0}
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-500 mb-1">Completed subscribers</div>
-                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
-                    <div className="text-2xl font-bold text-gray-900">
-                      {metrics?.completedAutomations || 0}
+                    <div>
+                      <div className="text-sm text-gray-500 mb-1">Completed subscribers</div>
+                      <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                      <div className="text-2xl font-bold text-gray-900">
+                        {metrics?.completedAutomations || 0}
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-500 mb-1">Emails sent</div>
-                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
-                    <div className="text-2xl font-bold text-gray-900">
-                      {metrics?.automationEmailsSent || 0}
+                    <div>
+                      <div className="text-sm text-gray-500 mb-1">Emails sent</div>
+                      <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                      <div className="text-2xl font-bold text-gray-900">
+                        {metrics?.automationEmailsSent || 0}
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-500 mb-1">Unsubscribed</div>
-                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
-                    <div className="text-2xl font-bold text-gray-900">
-                      {metrics?.automationUnsubscribed || 0}
+                    <div>
+                      <div className="text-sm text-gray-500 mb-1">Unsubscribed</div>
+                      <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
+                      <div className="text-2xl font-bold text-gray-900">
+                        {metrics?.automationUnsubscribed || 0}
+                      </div>
                     </div>
                   </div>
                 </div>
