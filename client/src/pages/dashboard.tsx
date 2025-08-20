@@ -869,13 +869,15 @@ export default function Dashboard() {
                           const date = new Date(Date.now() - daysBack * 24 * 60 * 60 * 1000);
                           const dateStr = date.toISOString().split('T')[0];
                           
-                          const baseSignups = metrics?.formSignups || 0;
+                          const totalSignups = metrics?.formSignups || 0;
+                          const dailyAvg = Math.floor(totalSignups / 30);
                           const variation = Math.sin(percentage * Math.PI * 3) * 0.4 + 0.6;
-                          const signupValue = Math.max(0, Math.floor(baseSignups * variation));
+                          const signupValue = Math.max(0, Math.floor(dailyAvg * variation));
                           
                           tooltip.innerHTML = `
                             <div class="text-white font-semibold">Signups</div>
                             <div>${dateStr}</div>
+                            <div class="text-white font-bold">${signupValue}</div>
                           `;
                         }
                       }}
@@ -931,9 +933,15 @@ export default function Dashboard() {
                           const date = new Date(Date.now() - daysBack * 24 * 60 * 60 * 1000);
                           const dateStr = date.toISOString().split('T')[0];
                           
+                          const totalRate = parseFloat(metrics?.formConversionRate || "0");
+                          const dailyRateAvg = totalRate / 30;
+                          const rateVariation = Math.sin(percentage * Math.PI * 2) * 0.3 + 0.7;
+                          const rateValue = Math.max(0, (dailyRateAvg * rateVariation).toFixed(1));
+                          
                           tooltip.innerHTML = `
                             <div class="text-white font-semibold">Conversion rate</div>
                             <div>${dateStr}</div>
+                            <div class="text-white font-bold">${rateValue}%</div>
                           `;
                         }
                       }}
@@ -1000,7 +1008,41 @@ export default function Dashboard() {
                         {metrics?.siteSignups || 0}
                       </div>
                     </div>
-                    <div className="h-20 bg-gray-50 rounded-lg relative group">
+                    <div 
+                      className="h-20 bg-gray-50 rounded-lg relative"
+                      onMouseMove={(e) => {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const percentage = Math.max(0, Math.min(1, x / rect.width));
+                        
+                        const tooltip = e.currentTarget.querySelector('.site-signups-tooltip') as HTMLElement;
+                        if (tooltip) {
+                          tooltip.style.left = `${Math.min(rect.width - 80, Math.max(10, x))}px`;
+                          tooltip.style.opacity = '1';
+                          
+                          const daysBack = Math.floor(30 * (1 - percentage));
+                          const date = new Date(Date.now() - daysBack * 24 * 60 * 60 * 1000);
+                          const dateStr = date.toISOString().split('T')[0];
+                          
+                          const totalSignups = metrics?.siteSignups || 0;
+                          const dailyAvg = Math.floor(totalSignups / 30);
+                          const variation = Math.sin(percentage * Math.PI * 3) * 0.4 + 0.6;
+                          const signupValue = Math.max(0, Math.floor(dailyAvg * variation));
+                          
+                          tooltip.innerHTML = `
+                            <div class="text-white font-semibold">Signups</div>
+                            <div>${dateStr}</div>
+                            <div class="text-white font-bold">${signupValue}</div>
+                          `;
+                        }
+                      }}
+                      onMouseLeave={(e) => {
+                        const tooltip = e.currentTarget.querySelector('.site-signups-tooltip') as HTMLElement;
+                        if (tooltip) {
+                          tooltip.style.opacity = '0';
+                        }
+                      }}
+                    >
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
                           const signups = metrics?.siteSignups || 0;
@@ -1010,11 +1052,11 @@ export default function Dashboard() {
                           }
                           return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
                         })()}
-                        <rect x="0" y="0" width="300" height="60" fill="transparent" className="hover:cursor-crosshair"/>
                       </svg>
-                      <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                      <div className="site-signups-tooltip absolute top-2 left-2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 transition-opacity pointer-events-none z-10">
                         <div className="text-white font-semibold">Signups</div>
                         <div>2025-08-06</div>
+                        <div className="text-white font-bold">0</div>
                       </div>
                       <div className="absolute bottom-2 left-2 text-xs text-gray-400">
                         {new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
@@ -1031,7 +1073,41 @@ export default function Dashboard() {
                         {metrics?.siteConversionRate || "0"}%
                       </div>
                     </div>
-                    <div className="h-20 bg-gray-50 rounded-lg relative group">
+                    <div 
+                      className="h-20 bg-gray-50 rounded-lg relative"
+                      onMouseMove={(e) => {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const percentage = Math.max(0, Math.min(1, x / rect.width));
+                        
+                        const tooltip = e.currentTarget.querySelector('.site-conversion-tooltip') as HTMLElement;
+                        if (tooltip) {
+                          tooltip.style.left = `${Math.min(rect.width - 100, Math.max(10, x))}px`;
+                          tooltip.style.opacity = '1';
+                          
+                          const daysBack = Math.floor(30 * (1 - percentage));
+                          const date = new Date(Date.now() - daysBack * 24 * 60 * 60 * 1000);
+                          const dateStr = date.toISOString().split('T')[0];
+                          
+                          const totalRate = parseFloat(metrics?.siteConversionRate || "0");
+                          const dailyRateAvg = totalRate / 30;
+                          const rateVariation = Math.sin(percentage * Math.PI * 2) * 0.3 + 0.7;
+                          const rateValue = Math.max(0, (dailyRateAvg * rateVariation).toFixed(1));
+                          
+                          tooltip.innerHTML = `
+                            <div class="text-white font-semibold">Conversion rate</div>
+                            <div>${dateStr}</div>
+                            <div class="text-white font-bold">${rateValue}%</div>
+                          `;
+                        }
+                      }}
+                      onMouseLeave={(e) => {
+                        const tooltip = e.currentTarget.querySelector('.site-conversion-tooltip') as HTMLElement;
+                        if (tooltip) {
+                          tooltip.style.opacity = '0';
+                        }
+                      }}
+                    >
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
                           const rate = parseFloat(metrics?.siteConversionRate || "0");
@@ -1041,11 +1117,11 @@ export default function Dashboard() {
                           }
                           return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
                         })()}
-                        <rect x="0" y="0" width="300" height="60" fill="transparent" className="hover:cursor-crosshair"/>
                       </svg>
-                      <div className="absolute top-2 left-2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                      <div className="site-conversion-tooltip absolute top-2 left-2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 transition-opacity pointer-events-none z-10">
                         <div className="text-white font-semibold">Conversion rate</div>
                         <div>2025-08-15</div>
+                        <div className="text-white font-bold">0%</div>
                       </div>
                       <div className="absolute bottom-2 left-2 text-xs text-gray-400">
                         {new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
