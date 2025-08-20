@@ -861,7 +861,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-500">Signups</div>
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
-                      <div className="text-4xl font-semibold text-black dark:text-white">
+                      <div className="text-xl font-semibold text-black dark:text-white">
                         {metrics?.formSignups || 0}
                       </div>
                     </div>
@@ -1016,7 +1016,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-500">Signups</div>
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
-                      <div className="text-4xl font-semibold text-black dark:text-white">
+                      <div className="text-xl font-semibold text-black dark:text-white">
                         {metrics?.siteSignups || 0}
                       </div>
                     </div>
