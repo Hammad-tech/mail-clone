@@ -561,9 +561,11 @@ export default function Dashboard() {
                 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                   <div>
-                    <div className="flex items-center space-x-2 mb-2">
-                      <div className="text-sm text-gray-500">All active forms</div>
-                      <ChevronDown className="w-4 h-4 text-gray-400" />
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center space-x-2">
+                        <div className="text-sm text-gray-500">All active forms</div>
+                        <ChevronDown className="w-4 h-4 text-gray-400" />
+                      </div>
                     </div>
                     <div className="text-3xl font-bold text-gray-900 mb-4">
                       {metrics?.activeForms || 1}
@@ -573,20 +575,29 @@ export default function Dashboard() {
                       <a href="/forms" className="text-green-600 hover:underline">
                         signup forms
                       </a>
+                      .
                     </div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500 mb-1">Signups</div>
-                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
-                    <div className="text-2xl font-bold text-gray-900">
-                      {metrics?.formSignups || 0}
+                    <div className="flex items-center justify-between mb-2">
+                      <div>
+                        <div className="text-sm text-gray-500">Signups</div>
+                        <div className="text-sm text-gray-400">Last 30 days</div>
+                      </div>
+                      <div className="text-2xl font-bold text-gray-900">
+                        {metrics?.formSignups || 0}
+                      </div>
                     </div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500 mb-1">Avg. Conversion rate</div>
-                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
-                    <div className="text-2xl font-bold text-gray-900">
-                      {metrics?.formConversionRate || "0"}%
+                    <div className="flex items-center justify-between mb-2">
+                      <div>
+                        <div className="text-sm text-gray-500">Avg. Conversion rate</div>
+                        <div className="text-sm text-gray-400">Last 30 days</div>
+                      </div>
+                      <div className="text-2xl font-bold text-gray-900">
+                        {metrics?.formConversionRate || "0"}%
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -595,11 +606,11 @@ export default function Dashboard() {
                 <div className="mt-8 grid grid-cols-2 gap-8">
                   <div className="h-24 bg-gray-50 rounded-lg relative">
                     <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
-                    <div className="absolute bottom-2 right-2 text-xs text-gray-400">Jul 20</div>
+                    <div className="h-1 bg-green-500 absolute bottom-4 left-4 right-4 rounded"></div>
                   </div>
                   <div className="h-24 bg-gray-50 rounded-lg relative">
                     <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
-                    <div className="absolute bottom-2 right-2 text-xs text-gray-400">Jul 20</div>
+                    <div className="h-1 bg-green-500 absolute bottom-4 left-4 right-4 rounded"></div>
                   </div>
                 </div>
               </div>
@@ -613,9 +624,11 @@ export default function Dashboard() {
                 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                   <div>
-                    <div className="flex items-center space-x-2 mb-2">
-                      <div className="text-sm text-gray-500">All published sites</div>
-                      <ChevronDown className="w-4 h-4 text-gray-400" />
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center space-x-2">
+                        <div className="text-sm text-gray-500">All published sites</div>
+                        <ChevronDown className="w-4 h-4 text-gray-400" />
+                      </div>
                     </div>
                     <div className="text-3xl font-bold text-gray-900 mb-4">
                       {metrics?.publishedSites || 0}
@@ -625,20 +638,29 @@ export default function Dashboard() {
                       <a href="/sites" className="text-green-600 hover:underline">
                         sites
                       </a>
+                      .
                     </div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500 mb-1">Signups</div>
-                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
-                    <div className="text-2xl font-bold text-gray-900">
-                      {metrics?.siteSignups || 0}
+                    <div className="flex items-center justify-between mb-2">
+                      <div>
+                        <div className="text-sm text-gray-500">Signups</div>
+                        <div className="text-sm text-gray-400">Last 30 days</div>
+                      </div>
+                      <div className="text-2xl font-bold text-gray-900">
+                        {metrics?.siteSignups || 0}
+                      </div>
                     </div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500 mb-1">Avg. Conversion rate</div>
-                    <div className="text-sm text-gray-400 mb-2">Last 30 days</div>
-                    <div className="text-2xl font-bold text-gray-900">
-                      {metrics?.siteConversionRate || "0"}%
+                    <div className="flex items-center justify-between mb-2">
+                      <div>
+                        <div className="text-sm text-gray-500">Avg. Conversion rate</div>
+                        <div className="text-sm text-gray-400">Last 30 days</div>
+                      </div>
+                      <div className="text-2xl font-bold text-gray-900">
+                        {metrics?.siteConversionRate || "0"}%
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -647,11 +669,11 @@ export default function Dashboard() {
                 <div className="mt-8 grid grid-cols-2 gap-8">
                   <div className="h-24 bg-gray-50 rounded-lg relative">
                     <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
-                    <div className="absolute bottom-2 right-2 text-xs text-gray-400">Jul 20</div>
+                    <div className="h-1 bg-green-500 absolute bottom-4 left-4 right-4 rounded"></div>
                   </div>
                   <div className="h-24 bg-gray-50 rounded-lg relative">
                     <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
-                    <div className="absolute bottom-2 right-2 text-xs text-gray-400">Jul 20</div>
+                    <div className="h-1 bg-green-500 absolute bottom-4 left-4 right-4 rounded"></div>
                   </div>
                 </div>
               </div>
