@@ -56,18 +56,7 @@ export default function Dashboard() {
       
       <div className="flex-1 ml-64 overflow-auto">
         {/* Top header warning banners - authentic MailerLite style */}
-        <div className="bg-orange-100 border-l-4 border-orange-500 p-4">
-          <div className="flex">
-            <div className="ml-3">
-              <p className="text-sm text-orange-700">
-                Your account has been suspended and will be terminated.
-                <button className="ml-2 text-orange-900 underline hover:no-underline">
-                  Read full notice
-                </button>
-              </p>
-            </div>
-          </div>
-        </div>
+        
         
         <div className="bg-orange-100 border-l-4 border-orange-500 p-4 border-t">
           <div className="flex">
