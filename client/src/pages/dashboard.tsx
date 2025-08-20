@@ -363,10 +363,10 @@ export default function Dashboard() {
                   <h3 className="text-lg font-medium text-gray-900">Campaigns</h3>
                 </div>
                 
-                <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-6">
                   <div>
                     <div className="text-sm text-gray-500 mb-1">Emails sent</div>
-                    <div className="text-3xl font-bold text-gray-900">
+                    <div className="text-4xl font-bold text-gray-900">
                       {campaignPerformance && campaignPerformance.length > 0 
                         ? campaignPerformance[0].emailCount || 0 
                         : 0}
@@ -381,7 +381,7 @@ export default function Dashboard() {
                       </div>
                       <div className="text-sm text-gray-400">Last 30 days</div>
                     </div>
-                    <div className="text-3xl font-bold text-gray-900">
+                    <div className="text-2xl font-bold text-gray-900">
                       {campaignPerformance && campaignPerformance.length > 0 
                         ? Math.floor(parseInt(campaignPerformance[0].openRate || "0") * parseInt(campaignPerformance[0].emailCount?.toString() || "0") / 100) || 1 
                         : 1}
@@ -395,7 +395,7 @@ export default function Dashboard() {
                       </div>
                       <div className="text-sm text-gray-400">Last 30 days</div>
                     </div>
-                    <div className="text-3xl font-bold text-gray-900">
+                    <div className="text-2xl font-bold text-gray-900">
                       {campaignPerformance && campaignPerformance.length > 0 
                         ? Math.floor(parseInt(campaignPerformance[0].clickRate || "0") * parseInt(campaignPerformance[0].emailCount?.toString() || "0") / 100) || 0 
                         : 0}
@@ -410,7 +410,7 @@ export default function Dashboard() {
                       </div>
                       <div className="text-sm text-gray-400">Last 30 days</div>
                     </div>
-                    <div className="text-3xl font-bold text-gray-900">
+                    <div className="text-2xl font-bold text-gray-900">
                       {campaignPerformance && campaignPerformance.length > 0 
                         ? `${campaignPerformance[0].clickRate || "0"}%`
                         : "0%"}
@@ -418,29 +418,49 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                {/* Campaign performance chart - line graph */}
-                <div className="mt-8 h-32 bg-gray-50 rounded-lg relative p-4">
+                {/* Campaign performance chart - 3 line graphs */}
+                <div className="h-32 bg-gray-50 rounded-lg relative p-4">
                   <svg width="100%" height="100%" viewBox="0 0 400 80" preserveAspectRatio="none">
                     {(() => {
                       const emailCount = campaignPerformance && campaignPerformance.length > 0 
                         ? campaignPerformance[0].emailCount || 0 
                         : 0;
                       
-                      // Create a simple line chart
                       if (emailCount > 0) {
-                        // Generate a spike for emails sent
+                        // Generate spike patterns for all 3 metrics
                         return (
-                          <polyline
-                            points="0,75 100,75 150,20 200,75 400,75"
-                            fill="none"
-                            stroke="#10b981"
-                            strokeWidth="2"
-                          />
+                          <>
+                            {/* Opens line - green */}
+                            <polyline
+                              points="0,75 100,75 150,20 200,75 400,75"
+                              fill="none"
+                              stroke="#10b981"
+                              strokeWidth="2"
+                            />
+                            {/* Clicks line - blue (slightly lower) */}
+                            <polyline
+                              points="0,75 100,75 150,40 200,75 400,75"
+                              fill="none"
+                              stroke="#3b82f6"
+                              strokeWidth="2"
+                            />
+                            {/* CTOR line - purple (lowest) */}
+                            <polyline
+                              points="0,75 100,75 150,60 200,75 400,75"
+                              fill="none"
+                              stroke="#8b5cf6"
+                              strokeWidth="2"
+                            />
+                          </>
                         );
                       } else {
-                        // Flat line when no data
+                        // Flat lines when no data
                         return (
-                          <line x1="0" y1="75" x2="400" y2="75" stroke="#10b981" strokeWidth="2"/>
+                          <>
+                            <line x1="0" y1="75" x2="400" y2="75" stroke="#10b981" strokeWidth="2"/>
+                            <line x1="0" y1="75" x2="400" y2="75" stroke="#3b82f6" strokeWidth="2"/>
+                            <line x1="0" y1="75" x2="400" y2="75" stroke="#8b5cf6" strokeWidth="2"/>
+                          </>
                         );
                       }
                     })()}
@@ -661,11 +681,9 @@ export default function Dashboard() {
                 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center space-x-2">
-                        <div className="text-sm text-gray-500">All active forms</div>
-                        <ChevronDown className="w-4 h-4 text-gray-400" />
-                      </div>
+                    <div className="flex items-center space-x-2 mb-2">
+                      <div className="text-sm text-gray-500">All active forms</div>
+                      <ChevronDown className="w-4 h-4 text-gray-400" />
                     </div>
                     <div className="text-3xl font-bold text-gray-900 mb-4">
                       {metrics?.activeForms || 1}
@@ -679,40 +697,10 @@ export default function Dashboard() {
                     </div>
                   </div>
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <div>
-                        <div className="text-sm text-gray-500">Signups</div>
-                        <div className="text-sm text-gray-400">Last 30 days</div>
-                      </div>
-                      <div className="text-2xl font-bold text-gray-900">
-                        {metrics?.formSignups || 0}
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <div>
-                        <div className="text-sm text-gray-500">Avg. Conversion rate</div>
-                        <div className="text-sm text-gray-400">Last 30 days</div>
-                      </div>
-                      <div className="text-2xl font-bold text-gray-900">
-                        {metrics?.formConversionRate || "0"}%
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Forms performance charts */}
-                <div className="mt-8 grid grid-cols-2 gap-8">
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <div>
-                        <div className="text-sm text-gray-500">Signups</div>
-                        <div className="text-sm text-gray-400">Last 30 days</div>
-                      </div>
-                      <div className="text-3xl font-bold text-gray-900">
-                        {metrics?.formSignups || 0}
-                      </div>
+                    <div className="text-sm text-gray-500">Signups</div>
+                    <div className="text-sm text-gray-400">Last 30 days</div>
+                    <div className="text-3xl font-bold text-gray-900 mb-4">
+                      {metrics?.formSignups || 0}
                     </div>
                     <div className="h-20 bg-gray-50 rounded-lg relative">
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
@@ -722,14 +710,10 @@ export default function Dashboard() {
                     </div>
                   </div>
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <div>
-                        <div className="text-sm text-gray-500">Avg. Conversion rate</div>
-                        <div className="text-sm text-gray-400">Last 30 days</div>
-                      </div>
-                      <div className="text-3xl font-bold text-gray-900">
-                        {metrics?.formConversionRate || "0"}%
-                      </div>
+                    <div className="text-sm text-gray-500">Avg. Conversion rate</div>
+                    <div className="text-sm text-gray-400">Last 30 days</div>
+                    <div className="text-3xl font-bold text-gray-900 mb-4">
+                      {metrics?.formConversionRate || "0"}%
                     </div>
                     <div className="h-20 bg-gray-50 rounded-lg relative">
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
@@ -750,11 +734,9 @@ export default function Dashboard() {
                 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center space-x-2">
-                        <div className="text-sm text-gray-500">All published sites</div>
-                        <ChevronDown className="w-4 h-4 text-gray-400" />
-                      </div>
+                    <div className="flex items-center space-x-2 mb-2">
+                      <div className="text-sm text-gray-500">All published sites</div>
+                      <ChevronDown className="w-4 h-4 text-gray-400" />
                     </div>
                     <div className="text-3xl font-bold text-gray-900 mb-4">
                       {metrics?.publishedSites || 0}
@@ -768,40 +750,10 @@ export default function Dashboard() {
                     </div>
                   </div>
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <div>
-                        <div className="text-sm text-gray-500">Signups</div>
-                        <div className="text-sm text-gray-400">Last 30 days</div>
-                      </div>
-                      <div className="text-2xl font-bold text-gray-900">
-                        {metrics?.siteSignups || 0}
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <div>
-                        <div className="text-sm text-gray-500">Avg. Conversion rate</div>
-                        <div className="text-sm text-gray-400">Last 30 days</div>
-                      </div>
-                      <div className="text-2xl font-bold text-gray-900">
-                        {metrics?.siteConversionRate || "0"}%
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Sites performance charts */}
-                <div className="mt-8 grid grid-cols-2 gap-8">
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <div>
-                        <div className="text-sm text-gray-500">Signups</div>
-                        <div className="text-sm text-gray-400">Last 30 days</div>
-                      </div>
-                      <div className="text-3xl font-bold text-gray-900">
-                        {metrics?.siteSignups || 0}
-                      </div>
+                    <div className="text-sm text-gray-500">Signups</div>
+                    <div className="text-sm text-gray-400">Last 30 days</div>
+                    <div className="text-3xl font-bold text-gray-900 mb-4">
+                      {metrics?.siteSignups || 0}
                     </div>
                     <div className="h-20 bg-gray-50 rounded-lg relative">
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
@@ -811,14 +763,10 @@ export default function Dashboard() {
                     </div>
                   </div>
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <div>
-                        <div className="text-sm text-gray-500">Avg. Conversion rate</div>
-                        <div className="text-sm text-gray-400">Last 30 days</div>
-                      </div>
-                      <div className="text-3xl font-bold text-gray-900">
-                        {metrics?.siteConversionRate || "0"}%
-                      </div>
+                    <div className="text-sm text-gray-500">Avg. Conversion rate</div>
+                    <div className="text-sm text-gray-400">Last 30 days</div>
+                    <div className="text-3xl font-bold text-gray-900 mb-4">
+                      {metrics?.siteConversionRate || "0"}%
                     </div>
                     <div className="h-20 bg-gray-50 rounded-lg relative">
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
