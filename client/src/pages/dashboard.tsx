@@ -357,13 +357,13 @@ export default function Dashboard() {
               </div>
 
               {/* Campaigns section */}
-              <div className="p-6">
+              <div className="p-6 border-t border-gray-200">
                 <div className="flex items-center space-x-2 mb-6">
                   <Mail className="w-5 h-5 text-gray-400" />
                   <h3 className="text-lg font-medium text-gray-900">Campaigns</h3>
                 </div>
                 
-                <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-6">
+                <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                   <div>
                     <div className="text-sm text-gray-500 mb-1">Emails sent</div>
                     <div className="text-4xl font-bold text-gray-900">
@@ -419,34 +419,44 @@ export default function Dashboard() {
                 </div>
 
                 {/* Campaign performance chart - 3 line graphs */}
-                <div className="h-32 bg-gray-50 rounded-lg relative p-4">
+                <div className="mt-8 h-32 bg-gray-50 rounded-lg relative p-4">
                   <svg width="100%" height="100%" viewBox="0 0 400 80" preserveAspectRatio="none">
                     {(() => {
                       const emailCount = campaignPerformance && campaignPerformance.length > 0 
                         ? campaignPerformance[0].emailCount || 0 
                         : 0;
+                      const openRate = campaignPerformance && campaignPerformance.length > 0 
+                        ? parseFloat(campaignPerformance[0].openRate || "0")
+                        : 0;
+                      const clickRate = campaignPerformance && campaignPerformance.length > 0 
+                        ? parseFloat(campaignPerformance[0].clickRate || "0")
+                        : 0;
+                      
+                      // Generate dynamic graphs based on actual values
+                      const openHeight = 75 - (openRate * 0.5); // Scale opens
+                      const clickHeight = 75 - (clickRate * 0.3); // Scale clicks
+                      const ctorHeight = 75 - ((clickRate / 2) * 0.3); // CTOR is typically half of click rate
                       
                       if (emailCount > 0) {
-                        // Generate spike patterns for all 3 metrics
                         return (
                           <>
                             {/* Opens line - green */}
                             <polyline
-                              points="0,75 100,75 150,20 200,75 400,75"
+                              points={`0,75 100,75 150,${openHeight} 200,${openHeight + 10} 250,75 400,75`}
                               fill="none"
                               stroke="#10b981"
                               strokeWidth="2"
                             />
-                            {/* Clicks line - blue (slightly lower) */}
+                            {/* Clicks line - blue */}
                             <polyline
-                              points="0,75 100,75 150,40 200,75 400,75"
+                              points={`0,75 100,75 150,${clickHeight} 200,${clickHeight + 5} 250,75 400,75`}
                               fill="none"
                               stroke="#3b82f6"
                               strokeWidth="2"
                             />
-                            {/* CTOR line - purple (lowest) */}
+                            {/* CTOR line - purple */}
                             <polyline
-                              points="0,75 100,75 150,60 200,75 400,75"
+                              points={`0,75 100,75 150,${ctorHeight} 200,${ctorHeight + 3} 250,75 400,75`}
                               fill="none"
                               stroke="#8b5cf6"
                               strokeWidth="2"
@@ -465,7 +475,9 @@ export default function Dashboard() {
                       }
                     })()}
                   </svg>
-                  <div className="absolute bottom-2 left-4 text-xs text-gray-400">Jul 20</div>
+                  <div className="absolute bottom-2 left-4 text-xs text-gray-400">
+                    {new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                  </div>
                 </div>
 
                 {/* Campaign performance table */}
@@ -600,7 +612,7 @@ export default function Dashboard() {
               </div>
 
               {/* Automations section */}
-              <div className="p-6">
+              <div className="p-6 border-t border-gray-200">
                 <div className="flex items-center space-x-2 mb-6">
                   <Zap className="w-5 h-5 text-gray-400" />
                   <h3 className="text-lg font-medium text-gray-900">Automations</h3>
@@ -673,7 +685,7 @@ export default function Dashboard() {
               </div>
 
               {/* Forms section */}
-              <div className="p-6">
+              <div className="p-6 border-t border-gray-200">
                 <div className="flex items-center space-x-2 mb-6">
                   <FileText className="w-5 h-5 text-gray-400" />
                   <h3 className="text-lg font-medium text-gray-900">Forms</h3>
@@ -697,36 +709,62 @@ export default function Dashboard() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500">Signups</div>
-                    <div className="text-sm text-gray-400">Last 30 days</div>
-                    <div className="text-3xl font-bold text-gray-900 mb-4">
-                      {metrics?.formSignups || 0}
+                    <div className="flex items-center justify-between mb-2">
+                      <div>
+                        <div className="text-sm text-gray-500">Signups</div>
+                        <div className="text-sm text-gray-400">Last 30 days</div>
+                      </div>
+                      <div className="text-3xl font-bold text-gray-900">
+                        {metrics?.formSignups || 0}
+                      </div>
                     </div>
                     <div className="h-20 bg-gray-50 rounded-lg relative">
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
-                        <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>
+                        {(() => {
+                          const signups = metrics?.formSignups || 0;
+                          if (signups > 0) {
+                            const height = Math.max(10, 58 - (signups / 20)); // Dynamic height based on value
+                            return <polyline points={`0,58 50,58 100,${height} 150,${height + 5} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
+                          }
+                          return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
+                        })()}
                       </svg>
-                      <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
+                      <div className="absolute bottom-2 left-2 text-xs text-gray-400">
+                        {new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                      </div>
                     </div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500">Avg. Conversion rate</div>
-                    <div className="text-sm text-gray-400">Last 30 days</div>
-                    <div className="text-3xl font-bold text-gray-900 mb-4">
-                      {metrics?.formConversionRate || "0"}%
+                    <div className="flex items-center justify-between mb-2">
+                      <div>
+                        <div className="text-sm text-gray-500">Avg. Conversion rate</div>
+                        <div className="text-sm text-gray-400">Last 30 days</div>
+                      </div>
+                      <div className="text-3xl font-bold text-gray-900">
+                        {metrics?.formConversionRate || "0"}%
+                      </div>
                     </div>
                     <div className="h-20 bg-gray-50 rounded-lg relative">
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
-                        <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>
+                        {(() => {
+                          const rate = parseFloat(metrics?.formConversionRate || "0");
+                          if (rate > 0) {
+                            const height = Math.max(10, 58 - (rate * 2)); // Dynamic height based on rate
+                            return <polyline points={`0,58 50,58 100,${height} 150,${height + 3} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
+                          }
+                          return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
+                        })()}
                       </svg>
-                      <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
+                      <div className="absolute bottom-2 left-2 text-xs text-gray-400">
+                        {new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Sites section */}
-              <div className="p-6">
+              <div className="p-6 border-t border-gray-200">
                 <div className="flex items-center space-x-2 mb-6">
                   <Globe className="w-5 h-5 text-gray-400" />
                   <h3 className="text-lg font-medium text-gray-900">Sites</h3>
@@ -750,29 +788,55 @@ export default function Dashboard() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500">Signups</div>
-                    <div className="text-sm text-gray-400">Last 30 days</div>
-                    <div className="text-3xl font-bold text-gray-900 mb-4">
-                      {metrics?.siteSignups || 0}
+                    <div className="flex items-center justify-between mb-2">
+                      <div>
+                        <div className="text-sm text-gray-500">Signups</div>
+                        <div className="text-sm text-gray-400">Last 30 days</div>
+                      </div>
+                      <div className="text-3xl font-bold text-gray-900">
+                        {metrics?.siteSignups || 0}
+                      </div>
                     </div>
                     <div className="h-20 bg-gray-50 rounded-lg relative">
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
-                        <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>
+                        {(() => {
+                          const signups = metrics?.siteSignups || 0;
+                          if (signups > 0) {
+                            const height = Math.max(10, 58 - (signups / 10)); // Dynamic height based on value
+                            return <polyline points={`0,58 50,58 100,${height} 150,${height + 5} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
+                          }
+                          return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
+                        })()}
                       </svg>
-                      <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
+                      <div className="absolute bottom-2 left-2 text-xs text-gray-400">
+                        {new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                      </div>
                     </div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500">Avg. Conversion rate</div>
-                    <div className="text-sm text-gray-400">Last 30 days</div>
-                    <div className="text-3xl font-bold text-gray-900 mb-4">
-                      {metrics?.siteConversionRate || "0"}%
+                    <div className="flex items-center justify-between mb-2">
+                      <div>
+                        <div className="text-sm text-gray-500">Avg. Conversion rate</div>
+                        <div className="text-sm text-gray-400">Last 30 days</div>
+                      </div>
+                      <div className="text-3xl font-bold text-gray-900">
+                        {metrics?.siteConversionRate || "0"}%
+                      </div>
                     </div>
                     <div className="h-20 bg-gray-50 rounded-lg relative">
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
-                        <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>
+                        {(() => {
+                          const rate = parseFloat(metrics?.siteConversionRate || "0");
+                          if (rate > 0) {
+                            const height = Math.max(10, 58 - (rate * 2)); // Dynamic height based on rate
+                            return <polyline points={`0,58 50,58 100,${height} 150,${height + 3} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
+                          }
+                          return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
+                        })()}
                       </svg>
-                      <div className="absolute bottom-2 left-2 text-xs text-gray-400">Jul 20</div>
+                      <div className="absolute bottom-2 left-2 text-xs text-gray-400">
+                        {new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                      </div>
                     </div>
                   </div>
                 </div>
