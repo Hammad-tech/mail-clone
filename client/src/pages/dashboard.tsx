@@ -229,7 +229,7 @@ export default function Dashboard() {
                   {/* Total subscribers */}
                   <div>
                     <div className="text-sm text-gray-500 mb-2">Total active subscribers</div>
-                    <div className="text-3xl font-bold text-gray-900 mb-4">
+                    <div className="text-4xl font-semibold text-black dark:text-white mb-4">
                       {metrics?.totalSubscribers?.toLocaleString() || "15,524"}
                     </div>
                     <div className="text-sm text-gray-500">
@@ -246,7 +246,7 @@ export default function Dashboard() {
                       <div>
                         <div className="text-sm text-gray-500">New subscribers today</div>
                       </div>
-                      <div className="text-3xl font-bold text-gray-900">
+                      <div className="text-xl font-semibold text-black dark:text-white">
                         {metrics?.newSubscribersToday || 0}
                       </div>
                     </div>
@@ -254,7 +254,7 @@ export default function Dashboard() {
                       <div>
                         <div className="text-sm text-gray-500">New subscribers this month</div>
                       </div>
-                      <div className="text-3xl font-bold text-gray-900">
+                      <div className="text-xl font-semibold text-black dark:text-white">
                         {metrics?.newSubscribersThisMonth || 0}
                       </div>
                     </div>
@@ -266,7 +266,7 @@ export default function Dashboard() {
                         </div>
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
-                      <div className="text-3xl font-bold text-gray-900">
+                      <div className="text-xl font-semibold text-black dark:text-white">
                         {metrics?.newSubscribersThisMonth || 0}
                       </div>
                     </div>
@@ -278,7 +278,7 @@ export default function Dashboard() {
                         </div>
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
-                      <div className="text-3xl font-bold text-gray-900">
+                      <div className="text-xl font-semibold text-black dark:text-white">
                         {metrics?.unsubscribedThisMonth || 0}
                       </div>
                     </div>
@@ -434,7 +434,7 @@ export default function Dashboard() {
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                   <div>
                     <div className="text-sm text-gray-500 mb-1">Emails sent</div>
-                    <div className="text-4xl font-bold text-gray-900">
+                    <div className="text-4xl font-semibold text-black dark:text-white">
                       {campaignPerformance && campaignPerformance.length > 0 
                         ? campaignPerformance[0].emailCount || 0 
                         : 0}
@@ -449,7 +449,7 @@ export default function Dashboard() {
                       </div>
                       <div className="text-sm text-gray-400">Last 30 days</div>
                     </div>
-                    <div className="text-2xl font-bold text-gray-900">
+                    <div className="text-xl font-semibold text-black dark:text-white">
                       {campaignPerformance && campaignPerformance.length > 0 
                         ? Math.floor(parseInt(campaignPerformance[0].openRate || "0") * parseInt(campaignPerformance[0].emailCount?.toString() || "0") / 100) || 1 
                         : 1}
@@ -463,7 +463,7 @@ export default function Dashboard() {
                       </div>
                       <div className="text-sm text-gray-400">Last 30 days</div>
                     </div>
-                    <div className="text-2xl font-bold text-gray-900">
+                    <div className="text-xl font-semibold text-black dark:text-white">
                       {campaignPerformance && campaignPerformance.length > 0 
                         ? Math.floor(parseInt(campaignPerformance[0].clickRate || "0") * parseInt(campaignPerformance[0].emailCount?.toString() || "0") / 100) || 0 
                         : 0}
@@ -478,7 +478,7 @@ export default function Dashboard() {
                       </div>
                       <div className="text-sm text-gray-400">Last 30 days</div>
                     </div>
-                    <div className="text-2xl font-bold text-gray-900">
+                    <div className="text-xl font-semibold text-black dark:text-white">
                       {campaignPerformance && campaignPerformance.length > 0 
                         ? `${campaignPerformance[0].clickRate || "0"}%`
                         : "0%"}
@@ -861,7 +861,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-500">Signups</div>
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
-                      <div className="text-3xl font-bold text-gray-900">
+                      <div className="text-4xl font-semibold text-black dark:text-white">
                         {metrics?.formSignups || 0}
                       </div>
                     </div>
@@ -925,7 +925,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-500">Avg. Conversion rate</div>
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
-                      <div className="text-3xl font-bold text-gray-900">
+                      <div className="text-xl font-semibold text-black dark:text-white">
                         {metrics?.formConversionRate || "0"}%
                       </div>
                     </div>
@@ -948,7 +948,7 @@ export default function Dashboard() {
                           const totalRate = parseFloat(metrics?.formConversionRate || "0");
                           const dailyRateAvg = totalRate / 30;
                           const rateVariation = Math.sin(percentage * Math.PI * 2) * 0.3 + 0.7;
-                          const rateValue = Math.max(0, (dailyRateAvg * rateVariation).toFixed(1));
+                          const rateValue = Math.max(0, parseFloat((dailyRateAvg * rateVariation).toFixed(1)));
                           
                           tooltip.innerHTML = `
                             <div class="text-white font-semibold">Conversion rate</div>
@@ -1016,7 +1016,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-500">Signups</div>
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
-                      <div className="text-3xl font-bold text-gray-900">
+                      <div className="text-4xl font-semibold text-black dark:text-white">
                         {metrics?.siteSignups || 0}
                       </div>
                     </div>
@@ -1081,7 +1081,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-500">Avg. Conversion rate</div>
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
-                      <div className="text-3xl font-bold text-gray-900">
+                      <div className="text-xl font-semibold text-black dark:text-white">
                         {metrics?.siteConversionRate || "0"}%
                       </div>
                     </div>
@@ -1104,7 +1104,7 @@ export default function Dashboard() {
                           const totalRate = parseFloat(metrics?.siteConversionRate || "0");
                           const dailyRateAvg = totalRate / 30;
                           const rateVariation = Math.sin(percentage * Math.PI * 2) * 0.3 + 0.7;
-                          const rateValue = Math.max(0, (dailyRateAvg * rateVariation).toFixed(1));
+                          const rateValue = Math.max(0, parseFloat((dailyRateAvg * rateVariation).toFixed(1)));
                           
                           tooltip.innerHTML = `
                             <div class="text-white font-semibold">Conversion rate</div>
