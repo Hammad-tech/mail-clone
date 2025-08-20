@@ -24,8 +24,10 @@ export default function Dashboard() {
   if (metricsLoading || campaignLoading || performanceLoading) {
     return (
       <div className="min-h-screen flex bg-gray-50">
-        <Sidebar />
-        <div className="flex-1 overflow-auto">
+        <div className="fixed left-0 top-0 h-full">
+          <Sidebar />
+        </div>
+        <div className="flex-1 ml-64 overflow-auto">
           <div className="p-8">
             <Skeleton className="h-8 w-48 mb-8" />
             <Skeleton className="h-64 w-full" />
@@ -48,9 +50,11 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen flex bg-gray-50">
-      <Sidebar />
+      <div className="fixed left-0 top-0 h-full">
+        <Sidebar />
+      </div>
       
-      <div className="flex-1 overflow-auto">
+      <div className="flex-1 ml-64 overflow-auto">
         {/* Top header warning banners - authentic MailerLite style */}
         <div className="bg-orange-100 border-l-4 border-orange-500 p-4">
           <div className="flex">

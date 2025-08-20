@@ -16,7 +16,7 @@ import {
 
 export function Sidebar() {
   return (
-    <div className="bg-white lg:min-h-screen max-h-screen overflow-hidden lg:border-r border-t lg:border-t-none border-gray-200 border-opacity-75 fixed bottom-0 z-30 lg:z-0 w-full lg:w-64 xl:w-72 lg:static pt-0.5 lg:pt-0 pb-4 lg:pb-0">
+    <div className="bg-white min-h-screen max-h-screen overflow-hidden border-r border-gray-200 border-opacity-75 w-64 xl:w-72">
       
       {/* Desktop Sidebar */}
       <div className="h-full hidden lg:flex flex-col overflow-auto xl:p-10 lg:p-8 pt-0.5 pb-4 lg:pb-0 xl:pb-0 px-1 md:px-8">
