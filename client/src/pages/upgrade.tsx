@@ -97,25 +97,24 @@ export default function Upgrade() {
             </Link>
           </div>
         
-          {/* Price calculator */}
+          {/* Price calculator - Gray background like original */}
           <div className="mb-12">
             <h2 className="text-xl font-semibold text-black dark:text-white mb-4">Calculate your price</h2>
             <p className="text-gray-600 dark:text-gray-400 mb-6">Select your subscribers size.</p>
             
-            <div className="bg-white dark:bg-gray-900 rounded-lg p-8 border border-gray-200 dark:border-gray-700">
-              <div className="mb-8">
-                <div className="flex items-baseline space-x-2 mb-4">
-                  <span className="text-5xl font-bold text-black dark:text-white">
-                    {subscriberCount.toLocaleString()}
-                  </span>
-                  <span className="text-lg text-gray-600 dark:text-gray-400">Subscribers</span>
-                  <span className="text-sm text-gray-500 dark:text-gray-400 ml-4">
-                    Right now you have 15524 subscribers
-                  </span>
-                </div>
-              
-              {/* Slider - Thin like MailerLite */}
-              <div className="relative mb-4">
+            <div className="mb-8">
+              <div className="flex items-baseline space-x-2 mb-6">
+                <span className="text-5xl font-bold text-black dark:text-white">
+                  {subscriberCount.toLocaleString()}
+                </span>
+                <span className="text-lg text-gray-600 dark:text-gray-400">Subscribers</span>
+                <span className="text-sm text-gray-500 dark:text-gray-400 ml-4">
+                  Right now you have 15524 subscribers
+                </span>
+              </div>
+            
+              {/* Slider - Half width on gray background like original */}
+              <div className="relative mb-6 max-w-lg">
                 <input
                   type="range"
                   min="1000"
@@ -129,7 +128,6 @@ export default function Upgrade() {
                   }}
                 />
               </div>
-            </div>
 
               {/* Monthly/Yearly toggle */}
               <div className="flex items-center space-x-4 mb-8">
@@ -144,43 +142,45 @@ export default function Upgrade() {
                 </span>
                 <span className="text-xs bg-gray-100 dark:bg-gray-800 text-black dark:text-white px-2 py-1 rounded">USD EUR</span>
               </div>
+            </div>
           </div>
-        </div>
 
-          {/* Pricing cards - Border to border like MailerLite */}
-          <div className="flex flex-col md:flex-row mb-12 max-w-4xl mx-auto bg-white dark:bg-gray-900 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
+          {/* Pricing cards - Larger cards like original */}
+          <div className="flex flex-col md:flex-row mb-12 max-w-6xl mx-auto bg-white dark:bg-gray-900 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 min-h-[600px]">
             {/* Enterprise */}
-            <div className="flex-1 p-4 relative border-r border-gray-200 dark:border-gray-700">
-              <h3 className="text-lg font-semibold text-black dark:text-white mb-2">Enterprise</h3>
-              <div className="mb-4">
-                <span className="text-2xl font-bold text-black dark:text-white">Let's chat</span>
+            <div className="flex-1 p-6 relative border-r border-gray-200 dark:border-gray-700">
+              <h3 className="text-lg font-semibold text-black dark:text-white mb-4">Enterprise</h3>
+              <div className="mb-6">
+                <span className="text-3xl font-bold text-black dark:text-white">Let's chat</span>
               </div>
               
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-8">
                 For large organizations with more than 100,000 subscribers.
               </p>
               
-              <Button variant="outline" className="w-full mb-4 border-gray-300 dark:border-gray-600 text-black dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
+              <Button variant="outline" className="w-full mb-8 border-gray-300 dark:border-gray-600 text-black dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
                 Contact us
               </Button>
 
               {/* Features */}
-              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
+              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-3">
                 <div>Onboarding consultation and training</div>
                 <div><strong>Unlimited</strong> user seats</div>
                 <div><strong>24/7</strong> Live chat & email support</div>
                 <div><strong>All in Advanced, plus</strong></div>
                 <div>Dedicated success manager</div>
                 <div>Dedicated IP</div>
+                <div>Deliverability consultation</div>
+                <div>Account audit and performance improvements</div>
               </div>
             </div>
 
             {/* Advanced - Elevated with Best Value */}
-            <div className="flex-1 bg-green-50 dark:bg-green-900/20 p-4 relative border-r border-gray-200 dark:border-gray-700 -mx-px border-l-2 border-r-2 border-green-200 dark:border-green-700 shadow-lg z-10">
-              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-3 py-1 rounded text-xs font-medium">
+            <div className="flex-1 bg-green-50 dark:bg-green-900/20 p-6 relative border-r border-gray-200 dark:border-gray-700 -mx-px border-l-2 border-r-2 border-green-200 dark:border-green-700 shadow-lg z-10">
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-4 py-2 rounded text-sm font-medium">
                 🎯 Best value
               </div>
-              <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center justify-between mb-4 mt-4">
                 <h3 className="text-lg font-semibold text-black dark:text-white">Advanced</h3>
                 <span className="bg-green-500 text-white px-2 py-1 rounded text-xs">Save 30%</span>
               </div>
@@ -190,36 +190,43 @@ export default function Upgrade() {
                   ${Math.round(advancedPrice).toLocaleString()}
                 </span>
               </div>
-              <div className="mb-4">
+              <div className="mb-6">
                 <span className="text-4xl font-bold text-black dark:text-white">
                   ${Math.round(advancedPriceDisplay)}
                 </span>
                 <span className="text-lg text-gray-600 dark:text-gray-400">/month</span>
               </div>
               
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-8">
                 ${(advancedPriceDisplay * 12).toLocaleString()} billed yearly 
-                (for up to {subscriberCount >= 20000 ? subscriberCount.toLocaleString() : '20,000'} subscribers)
+                (for up to {subscriberCount >= 20000 ? subscriberCount.toLocaleString() : '1,000,000'} subscribers)
               </p>
             
-              <Button className="w-full bg-green-600 hover:bg-green-700 mb-4">
+              <Button className="w-full bg-green-600 hover:bg-green-700 mb-8">
                 Upgrade plan
               </Button>
 
               {/* Features */}
-              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
+              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-3">
                 <div><strong>12,000,000</strong> monthly emails</div>
                 <div><strong>Unlimited</strong> user seats</div>
                 <div><strong>24/7</strong> Live chat & email support</div>
                 <div><strong>All in Growing Business, plus</strong></div>
                 <div>Smart sending</div>
                 <div>Facebook integration</div>
+                <div>Custom HTML editor</div>
+                <div>Promotion pop-ups</div>
+                <div>Enhanced automations</div>
+                <div>Preference center</div>
+                <div>AI writing assistant</div>
+                <div>Partner discounts</div>
+                <div>15% off Google workspace</div>
               </div>
             </div>
 
             {/* Growing Business */}
-            <div className="flex-1 p-4 border-r border-gray-200 dark:border-gray-700">
-              <div className="flex items-center justify-between mb-2">
+            <div className="flex-1 p-6 border-r border-gray-200 dark:border-gray-700">
+              <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-semibold text-black dark:text-white">Growing Business</h3>
                 <span className="bg-green-500 text-white px-2 py-1 rounded text-xs">Save 30%</span>
               </div>
@@ -229,51 +236,57 @@ export default function Upgrade() {
                   ${Math.round(growingPrice)}
                 </span>
               </div>
-              <div className="mb-4">
+              <div className="mb-6">
                 <span className="text-4xl font-bold text-black dark:text-white">
                   ${Math.round(growingPriceDisplay)}
                 </span>
                 <span className="text-lg text-gray-600 dark:text-gray-400">/month</span>
               </div>
               
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-8">
                 ${(growingPriceDisplay * 12).toLocaleString()} billed yearly 
                 (for up to {Math.min(subscriberCount, 50000).toLocaleString()} subscribers)
               </p>
             
-              <Button variant="outline" className="w-full mb-4 border-gray-300 dark:border-gray-600 text-black dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
+              <Button variant="outline" className="w-full mb-8 border-gray-300 dark:border-gray-600 text-black dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800">
                 Upgrade plan
               </Button>
 
               {/* Features */}
-              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
+              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-3">
                 <div><strong>Unlimited</strong> monthly emails</div>
                 <div><strong>3</strong> user seats</div>
                 <div><strong>24/7</strong> Email support</div>
                 <div><strong>All in Free, plus</strong></div>
                 <div>Sell digital products</div>
                 <div>Unlimited templates</div>
+                <div>Dynamic emails</div>
+                <div>Campaign auto-resend</div>
+                <div>Multivariate testing</div>
+                <div>Unlimited websites & blogs</div>
+                <div>Unlimited landing pages</div>
+                <div>Unsubscribe page builder</div>
               </div>
             </div>
 
             {/* Free */}
-            <div className="flex-1 p-4">
-              <h3 className="text-lg font-semibold text-black dark:text-white mb-2">Free</h3>
-              <div className="mb-4">
+            <div className="flex-1 p-6">
+              <h3 className="text-lg font-semibold text-black dark:text-white mb-4">Free</h3>
+              <div className="mb-6">
                 <span className="text-4xl font-bold text-black dark:text-white">$0</span>
                 <span className="text-lg text-gray-600 dark:text-gray-400">/month</span>
               </div>
               
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-8">
                 Maximum <strong>1,000</strong> subscribers
               </p>
               
-              <Button disabled className="w-full mb-4 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-0">
+              <Button disabled className="w-full mb-8 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-0">
                 ✓ Current plan
               </Button>
 
               {/* Features */}
-              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
+              <div className="text-sm text-gray-700 dark:text-gray-300 space-y-3">
                 <div><strong>12,000</strong> monthly emails</div>
                 <div><strong>1</strong> user seat</div>
                 <div><strong>Community</strong> support</div>
