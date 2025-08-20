@@ -5,6 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Sidebar } from "@/components/layout/sidebar";
 import { ChevronDown, Users, Mail, Zap, FileText, Globe, Info } from "lucide-react";
+import { Link } from "wouter";
 import type { Campaign, DashboardMetrics, CampaignPerformance } from "@shared/schema";
 
 export default function Dashboard() {
@@ -71,9 +72,11 @@ export default function Dashboard() {
                   <div className="text-sm text-gray-500">Free plan</div>
                 </div>
               </div>
-              <Button variant="outline" size="sm">
-                Upgrade
-              </Button>
+              <Link href="/upgrade">
+                <Button variant="outline" size="sm">
+                  Upgrade
+                </Button>
+              </Link>
             </div>
             
             <div className="flex items-center space-x-4">

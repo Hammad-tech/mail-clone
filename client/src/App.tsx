@@ -10,6 +10,7 @@ import Forms from "@/pages/forms";
 import Sites from "@/pages/sites";
 import Automation from "@/pages/automation";
 import Admin from "@/pages/admin";
+import Upgrade from "@/pages/upgrade";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/sites" component={Sites} />
       <Route path="/automation" component={Automation} />
       <Route path="/admin" component={Admin} />
+      <Route path="/upgrade" component={Upgrade} />
       <Route component={NotFound} />
     </Switch>
   );
