@@ -769,7 +769,7 @@ export default function Dashboard() {
                   {/* Active automation workflows */}
                   <div>
                     <div className="text-sm text-gray-500 mb-2">Active automation workflows</div>
-                    <div className="text-3xl font-bold text-gray-900 mb-4">
+                    <div className="text-4xl font-semibold text-black dark:text-white mb-4">
                       {metrics?.activeAutomations || 0}
                     </div>
                     <div className="text-sm text-gray-500">
@@ -789,7 +789,7 @@ export default function Dashboard() {
                           <div className="text-sm text-gray-500">Subscribers in the queue</div>
                           <div className="text-sm text-gray-400">Last 30 days</div>
                         </div>
-                        <div className="text-2xl font-bold text-gray-900">
+                        <div className="text-xl font-semibold text-black dark:text-white">
                           {metrics?.subscribersInQueue || 0}
                         </div>
                       </div>
@@ -800,7 +800,7 @@ export default function Dashboard() {
                           <div className="text-sm text-gray-500">Completed subscribers</div>
                           <div className="text-sm text-gray-400">Last 30 days</div>
                         </div>
-                        <div className="text-2xl font-bold text-gray-900">
+                        <div className="text-xl font-semibold text-black dark:text-white">
                           {metrics?.completedAutomations || 0}
                         </div>
                       </div>
@@ -811,7 +811,7 @@ export default function Dashboard() {
                           <div className="text-sm text-gray-500">Emails sent</div>
                           <div className="text-sm text-gray-400">Last 30 days</div>
                         </div>
-                        <div className="text-2xl font-bold text-gray-900">
+                        <div className="text-xl font-semibold text-black dark:text-white">
                           {metrics?.automationEmailsSent || 0}
                         </div>
                       </div>
@@ -822,7 +822,7 @@ export default function Dashboard() {
                           <div className="text-sm text-gray-500">Unsubscribed</div>
                           <div className="text-sm text-gray-400">Last 30 days</div>
                         </div>
-                        <div className="text-2xl font-bold text-gray-900">
+                        <div className="text-xl font-semibold text-black dark:text-white">
                           {metrics?.automationUnsubscribed || 0}
                         </div>
                       </div>
@@ -844,7 +844,7 @@ export default function Dashboard() {
                       <div className="text-sm text-gray-500">All active forms</div>
                       <ChevronDown className="w-4 h-4 text-gray-400" />
                     </div>
-                    <div className="text-3xl font-bold text-gray-900 mb-4">
+                    <div className="text-4xl font-semibold text-black dark:text-white mb-4">
                       {metrics?.activeForms || 1}
                     </div>
                     <div className="text-sm text-gray-500">
