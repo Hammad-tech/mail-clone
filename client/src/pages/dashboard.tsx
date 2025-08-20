@@ -58,15 +58,7 @@ export default function Dashboard() {
         {/* Top header warning banners - authentic MailerLite style */}
         
         
-        <div className="bg-orange-100 border-l-4 border-orange-500 p-4 border-t">
-          <div className="flex">
-            <div className="ml-3">
-              <p className="text-sm text-orange-700">
-                You have exceeded your plan's subscriber limit.
-              </p>
-            </div>
-          </div>
-        </div>
+        
 
         {/* Account header - authentic MailerLite style */}
         <div className="bg-white border-b border-gray-200 px-8 py-6">
