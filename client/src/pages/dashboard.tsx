@@ -287,7 +287,7 @@ export default function Dashboard() {
 
                 {/* Subscriber growth chart */}
                 <div 
-                  className="mt-8 h-64 bg-gray-50 rounded-lg relative p-4"
+                  className="mt-8 h-64 bg-gray-50 rounded-lg relative p-4 overflow-hidden"
                   onMouseMove={(e) => {
                     const rect = e.currentTarget.getBoundingClientRect();
                     const x = e.clientX - rect.left;
@@ -302,12 +302,18 @@ export default function Dashboard() {
                       const date = new Date(Date.now() - daysBack * 24 * 60 * 60 * 1000);
                       const dateStr = date.toISOString().split('T')[0];
                       
-                      const baseSubscribes = metrics?.newSubscribersThisMonth || 0;
-                      const baseUnsubscribes = metrics?.unsubscribedThisMonth || 0;
-                      const variation = Math.sin(percentage * Math.PI * 2) * 0.5 + 0.5;
+                      // Use the actual displayed values as totals
+                      const totalNew = metrics?.newSubscribersThisMonth || 1240;
+                      const totalUnsubscribed = metrics?.unsubscribedThisMonth || 156;
                       
-                      const subscribesValue = Math.max(0, Math.floor(baseSubscribes * variation));
-                      const unsubscribesValue = Math.max(0, Math.floor(baseUnsubscribes * variation));
+                      // Calculate daily values that would sum to the monthly total
+                      const dailyNewAvg = Math.floor(totalNew / 30);
+                      const dailyUnsubAvg = Math.floor(totalUnsubscribed / 30);
+                      
+                      // Add variation based on cursor position
+                      const variation = Math.sin(percentage * Math.PI * 2) * 0.6 + 0.8;
+                      const subscribesValue = Math.max(0, Math.floor(dailyNewAvg * variation));
+                      const unsubscribesValue = Math.max(0, Math.floor(dailyUnsubAvg * variation));
                       
                       tooltip.innerHTML = `
                         <div class="text-white font-semibold mb-1">${dateStr}</div>
@@ -331,7 +337,7 @@ export default function Dashboard() {
                     }
                   }}
                 >
-                  <svg width="100%" height="100%" viewBox="0 0 800 200" className="overflow-visible">
+                  <svg width="100%" height="100%" viewBox="0 0 800 200" className="overflow-hidden">
                     {/* Chart grid lines */}
                     <defs>
                       <pattern id="grid" width="50" height="40" patternUnits="userSpaceOnUse">
@@ -342,23 +348,27 @@ export default function Dashboard() {
                     
                     {/* Dynamic data visualization based on actual values */}
                     {(() => {
-                      const subscriberGrowth = metrics?.newSubscribersThisMonth || 0;
-                      const unsubscribeCount = metrics?.unsubscribedThisMonth || 0;
+                      const subscriberGrowth = metrics?.newSubscribersThisMonth || 1240;
+                      const unsubscribeCount = metrics?.unsubscribedThisMonth || 156;
                       
-                      // Generate points for last 30 days
+                      // Generate realistic points for last 30 days contained within viewBox
                       const days = 30;
                       const points = [];
                       const unsubPoints = [];
                       
                       for (let i = 0; i < days; i++) {
-                        const x = (i / (days - 1)) * 750 + 25;
-                        // Dynamic height based on actual subscriber data
-                        const growthHeight = subscriberGrowth > 0 
-                          ? 160 - Math.max(10, (Math.sin(i * 0.3) * subscriberGrowth + subscriberGrowth))
-                          : 160;
-                        const unsubHeight = unsubscribeCount > 0 
-                          ? 160 - Math.max(5, (Math.cos(i * 0.2) * unsubscribeCount / 2 + unsubscribeCount))
-                          : 160;
+                        const x = (i / (days - 1)) * 700 + 50; // Keep within viewBox bounds
+                        
+                        // Create realistic daily variation that stays within bounds
+                        const dailyNewBase = subscriberGrowth / 30;
+                        const dailyUnsubBase = unsubscribeCount / 30;
+                        
+                        const growthVariation = Math.sin(i * 0.2) * 0.3 + 0.7;
+                        const unsubVariation = Math.cos(i * 0.15) * 0.4 + 0.6;
+                        
+                        // Keep Y values within reasonable bounds (50-150 out of 200 height)
+                        const growthHeight = Math.max(50, Math.min(150, 160 - (dailyNewBase * growthVariation * 0.5)));
+                        const unsubHeight = Math.max(50, Math.min(150, 160 - (dailyUnsubBase * unsubVariation * 0.3)));
                         
                         points.push(`${x},${growthHeight}`);
                         unsubPoints.push(`${x},${unsubHeight}`);

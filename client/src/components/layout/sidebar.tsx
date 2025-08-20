@@ -16,10 +16,10 @@ import {
 
 export function Sidebar() {
   return (
-    <div className="bg-white min-h-screen max-h-screen overflow-hidden border-r border-gray-200 border-opacity-75 w-64 xl:w-72">
+    <div className="bg-white min-h-screen max-h-screen border-r border-gray-200 border-opacity-75 w-64 xl:w-72 overflow-y-auto">
       
       {/* Desktop Sidebar */}
-      <div className="h-full hidden lg:flex flex-col overflow-auto xl:p-10 lg:p-8 pt-0.5 pb-4 lg:pb-0 xl:pb-0 px-1 md:px-8">
+      <div className="h-full flex flex-col xl:p-10 lg:p-8 pt-0.5 pb-4 lg:pb-0 xl:pb-0 px-1 md:px-8">
         
         {/* Brand Logo */}
         <div className="mb-8 xl:mb-12 hidden lg:block">
