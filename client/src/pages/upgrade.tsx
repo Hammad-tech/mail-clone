@@ -1,205 +1,266 @@
 import { useState } from 'react';
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Check, ArrowLeft } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { ArrowLeft, X } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Upgrade() {
-  const [selectedPlan, setSelectedPlan] = useState<'growing' | 'advanced' | null>(null);
+  const [subscriberCount, setSubscriberCount] = useState(20000);
+  const [isYearly, setIsYearly] = useState(false);
+
+  // Calculate pricing based on subscriber count
+  const calculateGrowingBusinessPrice = (subscribers: number) => {
+    if (subscribers <= 1000) return 0; // Free plan
+    if (subscribers <= 50000) {
+      // Scale from $10 to $202.30 for 1,000 to 50,000 subscribers
+      const pricePerThousand = (202.30 - 10) / 49; // 49 thousand subscriber increments
+      const additionalSubscribers = subscribers - 1000;
+      return Math.min(10 + (additionalSubscribers / 1000) * pricePerThousand, 202.30);
+    }
+    return 202.30; // Max price for Growing Business
+  };
+
+  const calculateAdvancedPrice = (subscribers: number) => {
+    if (subscribers <= 1000) return 126; // Base Advanced price
+    if (subscribers <= 1000000) {
+      // Scale from $126 to $2555 for 1,000 to 1,000,000 subscribers
+      const pricePerThousand = (2555 - 126) / 999; // 999 thousand subscriber increments
+      const additionalSubscribers = subscribers - 1000;
+      return Math.min(126 + (additionalSubscribers / 1000) * pricePerThousand, 2555);
+    }
+    return 2555; // Max price for Advanced
+  };
+
+  const growingPrice = calculateGrowingBusinessPrice(subscriberCount);
+  const advancedPrice = calculateAdvancedPrice(subscriberCount);
+
+  // Apply yearly discount
+  const growingPriceDisplay = isYearly ? growingPrice * 0.7 : growingPrice;
+  const advancedPriceDisplay = isYearly ? advancedPrice * 0.7 : advancedPrice;
+
+  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = parseInt(e.target.value);
+    setSubscriberCount(value);
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center space-x-4">
-            <Link href="/dashboard">
-              <Button variant="ghost" size="sm">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Dashboard
-              </Button>
-            </Link>
-            <div>
-              <h1 className="text-2xl font-semibold text-gray-900">Choose your plan</h1>
-              <p className="text-sm text-gray-500">Upgrade to unlock more features for your growing business</p>
-            </div>
-          </div>
-        </div>
+      {/* Close button */}
+      <div className="fixed top-4 right-4 z-50">
+        <Link href="/dashboard">
+          <Button variant="ghost" size="sm" className="rounded-full p-2">
+            <X className="w-5 h-5" />
+          </Button>
+        </Link>
       </div>
 
-      {/* Content */}
-      <div className="max-w-7xl mx-auto py-20 px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Pricing Plans</h2>
-          <p className="text-lg text-gray-600">Choose the perfect plan for your email marketing needs</p>
-        </div>
+      {/* Breadcrumb */}
+      <div className="px-8 py-6">
+        <nav className="flex items-center space-x-2 text-sm text-gray-600">
+          <Link href="/dashboard" className="hover:text-gray-900">Plan and Billing</Link>
+          <span>›</span>
+          <span className="text-gray-900 font-medium">Choose your plan</span>
+        </nav>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {/* Free Plan */}
-          <Card className="p-6 relative">
-            <div className="text-center">
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Free</h3>
-              <div className="mb-4">
-                <span className="text-3xl font-bold text-gray-900">$0</span>
-                <span className="text-gray-600">/month</span>
+      {/* Main content */}
+      <div className="max-w-6xl mx-auto px-8">
+        <h1 className="text-4xl font-bold text-gray-900 mb-8">Choose your plan</h1>
+        
+        {/* Price calculator */}
+        <div className="mb-12">
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">Calculate your price</h2>
+          <p className="text-gray-600 mb-6">Select your subscribers size.</p>
+          
+          <div className="bg-white rounded-lg p-8 border border-gray-200">
+            <div className="mb-8">
+              <div className="flex items-baseline space-x-2 mb-4">
+                <span className="text-5xl font-bold text-gray-900">
+                  {subscriberCount.toLocaleString()}
+                </span>
+                <span className="text-lg text-gray-600">Subscribers</span>
+                <span className="text-sm text-gray-500 ml-4">
+                  Right now you have 15524 subscribers
+                </span>
               </div>
-              <p className="text-sm text-gray-600 mb-6">Perfect for getting started</p>
+              
+              {/* Slider */}
+              <div className="relative">
+                <input
+                  type="range"
+                  min="1000"
+                  max="1000000"
+                  step="1000"
+                  value={subscriberCount}
+                  onChange={handleSliderChange}
+                  className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
+                  style={{
+                    background: `linear-gradient(to right, #10b981 0%, #10b981 ${((subscriberCount - 1000) / (1000000 - 1000)) * 100}%, #e5e7eb ${((subscriberCount - 1000) / (1000000 - 1000)) * 100}%, #e5e7eb 100%)`
+                  }}
+                />
+              </div>
             </div>
 
-            <ul className="space-y-3 mb-8">
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Up to 1,000 subscribers</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">12,000 monthly emails</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Email support</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Basic templates</span>
-              </li>
-            </ul>
+            {/* Monthly/Yearly toggle */}
+            <div className="flex items-center space-x-4 mb-8">
+              <span className={`${!isYearly ? 'font-semibold' : ''}`}>Pay monthly</span>
+              <Switch
+                checked={isYearly}
+                onCheckedChange={setIsYearly}
+                className="data-[state=checked]:bg-green-600"
+              />
+              <span className={`${isYearly ? 'font-semibold' : ''}`}>
+                Pay yearly (save up to 30%)
+              </span>
+              <span className="text-xs bg-gray-100 px-2 py-1 rounded">USD EUR</span>
+            </div>
+          </div>
+        </div>
 
-            <Button disabled className="w-full">
-              Current Plan
+        {/* Pricing cards */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+          {/* Enterprise */}
+          <div className="bg-white rounded-lg border border-gray-200 p-6">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Enterprise</h3>
+            <p className="text-sm text-gray-600 mb-6">Let's chat</p>
+            <p className="text-sm text-gray-500 mb-8">
+              For large organizations with more than 100,000 subscribers.
+            </p>
+            <Button variant="outline" className="w-full mb-6">
+              Contact us
             </Button>
-          </Card>
+          </div>
 
-          {/* Growing Business Plan */}
-          <Card className={`p-6 relative ${selectedPlan === 'growing' ? 'ring-2 ring-green-500' : ''}`}>
-            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-              <span className="bg-green-500 text-white px-4 py-1 rounded-full text-xs font-medium">
-                Most Popular
+          {/* Advanced */}
+          <div className="bg-green-50 rounded-lg border-2 border-green-200 p-6 relative">
+            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-3 py-1 rounded-full text-xs">
+              Best value
+            </div>
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-lg font-semibold text-gray-900">Advanced</h3>
+              <span className="bg-green-500 text-white px-2 py-1 rounded text-xs">Save 30%</span>
+            </div>
+            
+            <div className="mb-2">
+              <span className="text-lg text-gray-500 line-through">
+                ${Math.round(advancedPrice).toLocaleString()}
               </span>
             </div>
-            <div className="text-center">
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Growing Business</h3>
-              <div className="mb-4">
-                <span className="text-3xl font-bold text-gray-900">$10</span>
-                <span className="text-gray-600">/month</span>
-              </div>
-              <p className="text-sm text-gray-600 mb-6">For growing businesses</p>
+            <div className="mb-4">
+              <span className="text-4xl font-bold text-gray-900">
+                ${Math.round(advancedPriceDisplay)}
+              </span>
+              <span className="text-lg text-gray-600">/month</span>
             </div>
-
-            <ul className="space-y-3 mb-8">
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Up to 2,500 subscribers</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Unlimited monthly emails</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">24/7 email & chat support</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Advanced templates</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">A/B testing</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Landing pages</span>
-              </li>
-            </ul>
-
-            <Button 
-              className="w-full bg-green-600 hover:bg-green-700"
-              onClick={() => setSelectedPlan('growing')}
-            >
-              Upgrade to Growing Business
+            
+            <p className="text-sm text-gray-600 mb-6">
+              ${(advancedPriceDisplay * 12).toLocaleString()} billed yearly 
+              (for up to {subscriberCount >= 20000 ? subscriberCount.toLocaleString() : '20,000'} subscribers)
+            </p>
+            
+            <Button className="w-full bg-green-600 hover:bg-green-700 mb-6">
+              Upgrade plan
             </Button>
-          </Card>
 
-          {/* Advanced Plan */}
-          <Card className={`p-6 relative ${selectedPlan === 'advanced' ? 'ring-2 ring-green-500' : ''}`}>
-            <div className="text-center">
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Advanced</h3>
-              <div className="mb-4">
-                <span className="text-3xl font-bold text-gray-900">$20</span>
-                <span className="text-gray-600">/month</span>
-              </div>
-              <p className="text-sm text-gray-600 mb-6">For advanced marketers</p>
+            {/* Features */}
+            <div className="text-sm text-gray-700 space-y-2">
+              <div><strong>Unlimited</strong> monthly emails</div>
+              <div><strong>Unlimited</strong> user seats</div>
+              <div><strong>24/7</strong> Live chat & email support</div>
+              <div><strong>All in Advanced, plus</strong></div>
+              <div>Smart sending</div>
+              <div>Facebook integration</div>
+              <div>Custom HTML editor</div>
+              <div>Promotion pop-ups</div>
             </div>
+          </div>
 
-            <ul className="space-y-3 mb-8">
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Up to 5,000 subscribers</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Unlimited monthly emails</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Priority support</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Custom HTML editor</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Facebook integration</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Auto resend campaigns</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Check className="w-5 h-5 text-green-500 mt-0.5" />
-                <span className="text-sm text-gray-700">Unlimited landing pages</span>
-              </li>
-            </ul>
-
-            <Button 
-              className="w-full"
-              variant="outline"
-              onClick={() => setSelectedPlan('advanced')}
-            >
-              Upgrade to Advanced
+          {/* Growing Business */}
+          <div className="bg-white rounded-lg border border-gray-200 p-6">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-lg font-semibold text-gray-900">Growing Business</h3>
+              <span className="bg-green-500 text-white px-2 py-1 rounded text-xs">Save 30%</span>
+            </div>
+            
+            <div className="mb-2">
+              <span className="text-lg text-gray-500 line-through">
+                ${Math.round(growingPrice)}
+              </span>
+            </div>
+            <div className="mb-4">
+              <span className="text-4xl font-bold text-gray-900">
+                ${Math.round(growingPriceDisplay)}
+              </span>
+              <span className="text-lg text-gray-600">/month</span>
+            </div>
+            
+            <p className="text-sm text-gray-600 mb-6">
+              ${(growingPriceDisplay * 12).toLocaleString()} billed yearly 
+              (for up to {Math.min(subscriberCount, 50000).toLocaleString()} subscribers)
+            </p>
+            
+            <Button variant="outline" className="w-full mb-6">
+              Upgrade plan
             </Button>
-          </Card>
+
+            {/* Features */}
+            <div className="text-sm text-gray-700 space-y-2">
+              <div><strong>Unlimited</strong> monthly emails</div>
+              <div><strong>3</strong> user seats</div>
+              <div><strong>24/7</strong> Email support</div>
+              <div><strong>All in Free, plus</strong></div>
+              <div>Sell digital products</div>
+              <div>Unlimited templates</div>
+              <div>Dynamic emails</div>
+              <div>Campaign auto-resend</div>
+            </div>
+          </div>
+
+          {/* Free */}
+          <div className="bg-white rounded-lg border border-gray-200 p-6">
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">Free</h3>
+            <div className="mb-4">
+              <span className="text-4xl font-bold text-gray-900">$0</span>
+              <span className="text-lg text-gray-600">/month</span>
+            </div>
+            
+            <p className="text-sm text-gray-600 mb-6">
+              Maximum 1,000 subscribers
+            </p>
+            
+            <Button disabled className="w-full mb-6 bg-green-100 text-green-700">
+              ✓ Current plan
+            </Button>
+
+            {/* Features */}
+            <div className="text-sm text-gray-700 space-y-2">
+              <div><strong>12,000</strong> monthly emails</div>
+              <div><strong>1</strong> user seat</div>
+              <div><strong>Community</strong> support</div>
+              <div><strong>Core features</strong></div>
+              <div>Drag & drop editor</div>
+              <div>Email automation builder</div>
+              <div>Websites</div>
+              <div>10 landing pages</div>
+            </div>
+          </div>
         </div>
 
-        {selectedPlan && (
-          <div className="mt-12 max-w-2xl mx-auto">
-            <Card className="p-8 text-center">
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">
-                Ready to upgrade to {selectedPlan === 'growing' ? 'Growing Business' : 'Advanced'}?
-              </h3>
-              <p className="text-gray-600 mb-6">
-                You'll be charged immediately and your new features will be available right away.
-              </p>
-              <div className="flex space-x-4 justify-center">
-                <Button onClick={() => setSelectedPlan(null)} variant="outline">
-                  Cancel
-                </Button>
-                <Button className="bg-green-600 hover:bg-green-700">
-                  Confirm Upgrade
-                </Button>
-              </div>
-            </Card>
-          </div>
-        )}
+        {/* Additional info */}
+        <div className="mb-12">
+          <p className="text-sm text-gray-600 mb-4">
+            If you exceed your subscriber or monthly email limits, you'll be moved to the next plan tier. We'll tell you about this beforehand.
+          </p>
+          <button className="text-blue-600 text-sm hover:underline">More details here</button>
+          <br />
+          <p className="text-xs text-gray-500 mt-4">All prices may be subject to applicable taxes. learn more</p>
+        </div>
 
-        {/* Contact Sales */}
-        <div className="mt-16 text-center">
-          <p className="text-gray-600 mb-4">Need more than 5,000 subscribers?</p>
-          <Button id="contact-sale-button" variant="outline" className="text-green-600 border-green-600 hover:bg-green-50">
-            Contact Sales
-          </Button>
+        {/* Full pricing comparison link */}
+        <div className="text-center">
+          <button className="text-blue-600 hover:underline">
+            Full pricing plan comparison →
+          </button>
         </div>
       </div>
     </div>
