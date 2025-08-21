@@ -313,11 +313,11 @@ export default function CampaignReportPage() {
                   active={activeTab === "overview"} 
                   onClick={() => setActiveTab("overview")} 
                 />
-                <Link href={`/campaign-report/${id}/view-email`}>
-                  <button className="px-3 py-3 -mb-px border-b-2 border-transparent text-slate-600 hover:text-slate-800">
-                    View email
-                  </button>
-                </Link>
+                <Tab 
+                  label="View email" 
+                  active={activeTab === "view-email"} 
+                  onClick={() => setActiveTab("view-email")} 
+                />
                 <Tab 
                   label="Subscriber activity" 
                   active={activeTab === "subscriber-activity"} 

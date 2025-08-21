@@ -27,34 +27,26 @@ export default function ViewEmailPage() {
   const [match, params] = useRoute("/campaign-report/:campaignId/view-email");
   const [clickMapOn, setClickMapOn] = useState<boolean>(true);
   
-  const { data: campaign, isLoading, error } = useQuery<CampaignEmailDetails>({
+  const { data: campaignData, isLoading, error } = useQuery({
     queryKey: ['/api/campaigns', params?.campaignId, 'report'],
-    queryFn: async () => {
-      if (!params?.campaignId) throw new Error('Missing campaign ID');
-      const response = await fetch(`/api/campaigns/${params.campaignId}/report`);
-      if (!response.ok) {
-        throw new Error(`Failed to fetch campaign: ${response.status}`);
-      }
-      const data = await response.json();
-      
-      // Transform the campaign report data to match email details structure
-      return {
-        id: data.id,
-        title: data.name,
-        subject: data.name.includes("Renovation") ? "🏠 Planning a Home Renovation? Don't Start Without This!" : data.name,
-        senderName: "Great daily Blog",
-        senderEmail: "newsletter@greatdailyblog.com",
-        language: "English",
-        previewUrl: `https://preview.mailerlite.io/preview/1396772/emails/150687983239486532`,
-        sentAt: data.sentAtISO,
-        emailHtml: data.emailHtml,
-        clickMapEnabled: true,
-        clickMapSupported: true,
-        viewInBrowserUrl: `https://preview.mailerlite.io/preview/1396772/emails/150687983239486532`
-      };
-    },
     enabled: !!params?.campaignId
   });
+
+  // Transform data to email details structure
+  const campaign: CampaignEmailDetails | null = campaignData ? {
+    id: campaignData.id,
+    title: campaignData.name,
+    subject: campaignData.name.includes("Renovation") ? "🏠 Planning a Home Renovation? Don't Start Without This!" : campaignData.name,
+    senderName: "Great daily Blog",
+    senderEmail: "newsletter@greatdailyblog.com", 
+    language: "English",
+    previewUrl: `https://preview.mailerlite.io/preview/1396772/emails/150687983239486532`,
+    sentAt: campaignData.sentAtISO,
+    emailHtml: "<html><body>Email content placeholder</body></html>",
+    clickMapEnabled: true,
+    clickMapSupported: true,
+    viewInBrowserUrl: `https://preview.mailerlite.io/preview/1396772/emails/150687983239486532`
+  } : null;
 
   if (isLoading) {
     return (
@@ -159,7 +151,8 @@ export default function ViewEmailPage() {
                 <span>Sent on {new Date(campaign.sentAt).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: '2-digit',
-                  day: '2-digit',
+                  day: '2-digit'
+                })} {new Date(campaign.sentAt).toLocaleTimeString('en-US', {
                   hour: '2-digit',
                   minute: '2-digit'
                 })}</span>
@@ -176,7 +169,7 @@ export default function ViewEmailPage() {
             <Link href={`/campaign-report/${params?.campaignId}`} className="pb-2 text-slate-600 hover:text-blue-600">
               Overview
             </Link>
-            <span className="pb-2 text-blue-600 border-b-2 border-blue-600 font-medium">View email</span>
+            <span className="pb-2 text-green-600 border-b-2 border-green-600 font-medium">View email</span>
             <span className="pb-2 text-slate-600">Subscriber activity</span>
             <Link href={`/campaign-report/${params?.campaignId}/link-activity`} className="pb-2 text-slate-600 hover:text-blue-600">
               Link activity
@@ -203,7 +196,14 @@ export default function ViewEmailPage() {
 
           {/* Email Preview */}
           <div className="mt-4 mb-8">
-            <EmailPreview html={campaign.emailHtml} height={1600} />
+            <div className="rounded-lg border border-gray-200 overflow-hidden bg-white">
+              <img 
+                src="/api/placeholder/600/800" 
+                alt="Email Template Preview" 
+                className="w-full h-auto max-w-full"
+                style={{ maxHeight: '1200px', objectFit: 'contain' }}
+              />
+            </div>
           </div>
         </div>
       </div>
