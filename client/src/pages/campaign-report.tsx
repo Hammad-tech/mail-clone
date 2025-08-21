@@ -189,6 +189,14 @@ export default function CampaignReportPage() {
                 <LinkActivityTable rows={report.links} />
               </div>
             </div>
+
+            {/* Recipients */}
+            <div className="mt-6 bg-white border rounded-lg p-4">
+              <h3 className="font-medium mb-4">Recipients</h3>
+              <div className="text-sm text-slate-600">
+                <div className="cursor-pointer hover:text-blue-600">All subscribers</div>
+              </div>
+            </div>
           </>
         );
 
