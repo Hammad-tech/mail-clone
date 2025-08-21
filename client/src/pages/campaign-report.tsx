@@ -266,7 +266,7 @@ export default function CampaignReportPage() {
           <Header />
 
           {/* Report content */}
-          <div className="pl-0 pr-4 sm:pr-6 lg:pr-8 py-6">
+          <div className="pl-4 pr-4 sm:pr-6 lg:pr-8 py-6">
             <div className="text-sm text-slate-500 mb-2">
               Campaigns <span className="mx-1">›</span> Report
             </div>
