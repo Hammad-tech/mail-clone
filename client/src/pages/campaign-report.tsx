@@ -161,19 +161,15 @@ export default function CampaignReportPage() {
               <OpensClicksChart data={report.series24h} />
             </div>
 
-            {/* Environment + top clients - matching heights */}
+            {/* Environment + top clients */}
             <div className="mt-6 grid md:grid-cols-2 gap-6">
-              <div className="bg-white border rounded-lg p-4 h-[400px] flex flex-col">
+              <div className="bg-white border rounded-lg p-4">
                 <h3 className="font-medium mb-4">Reading environment</h3>
-                <div className="flex-1 flex items-center justify-center">
-                  <ReadingEnvironment env={report.env} />
-                </div>
+                <ReadingEnvironment env={report.env} />
               </div>
-              <div className="bg-white border rounded-lg p-4 h-[400px] flex flex-col">
+              <div className="bg-white border rounded-lg p-4">
                 <h3 className="font-medium mb-4">Top email clients</h3>
-                <div className="flex-1 overflow-auto">
-                  <TopEmailClientsTable rows={report.clients} />
-                </div>
+                <TopEmailClientsTable rows={report.clients} />
               </div>
             </div>
 
