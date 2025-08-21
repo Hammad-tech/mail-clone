@@ -373,7 +373,10 @@ export default function CampaignReportPage() {
         report.geo.forEach(country => {
           const iso3 = asIso3(country.name);
           countryDataByISO.set(iso3, country.recipients);
+          console.log(`Mapping: ${country.name} -> ${iso3} = ${country.recipients} recipients`);
         });
+
+        console.log("Country data map:", Object.fromEntries(countryDataByISO));
 
         // Proper threshold scale (domain.length + 1 colors)
         const colorScale = scaleThreshold<number, string>()
@@ -383,8 +386,11 @@ export default function CampaignReportPage() {
         // Function to get color based on recipient count
         const getCountryColor = (countryISO: string) => {
           const count = countryDataByISO.get(countryISO);
-          if (!count || count === 0) return "#f3f4f6"; // Light gray for no data
-          return colorScale(count);
+          const color = count && count > 0 ? colorScale(count) : "#f3f4f6";
+          if (count && count > 0) {
+            console.log(`Country ${countryISO}: ${count} recipients -> color ${color}`);
+          }
+          return color;
         };
 
         return (
@@ -408,6 +414,11 @@ export default function CampaignReportPage() {
                           const countryName = props.name;
                           const recipients = countryDataByISO.get(countryISO) || 0;
                           const fill = getCountryColor(countryISO);
+                          
+                          // Debug first few countries
+                          if (countryISO === "USA" || countryISO === "CAN" || countryISO === "GBR") {
+                            console.log(`Rendering ${countryName} (${countryISO}): ${recipients} recipients, fill: ${fill}`);
+                          }
                           
                           return (
                             <Geography
