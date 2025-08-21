@@ -55,7 +55,7 @@ export default function Dashboard() {
         <Sidebar />
       </div>
       
-      <div className="flex-1 ml-64 overflow-auto">
+      <div className="flex-1 ml-64 overflow-auto min-w-0">
         {/* Top header warning banners - authentic MailerLite style */}
         
         
@@ -96,13 +96,15 @@ export default function Dashboard() {
                   <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
                 </div>
               </Button>
-              <Button variant="ghost" size="sm" className="text-sm text-gray-600 px-2">
-                <div className="w-4 h-4 bg-gray-600 rounded-full mr-1.5"></div>
+              <Button variant="ghost" size="sm" className="text-sm text-gray-600 px-2 flex items-center">
+                <div className="w-4 h-4 bg-gray-600 rounded-full mr-1.5 flex items-center justify-center">
+                  <div className="w-2 h-2 bg-white rounded-full"></div>
+                </div>
                 Help
               </Button>
               <Button variant="ghost" size="sm" className="relative p-1.5">
                 <div className="w-4 h-4 bg-gray-600 rounded-full"></div>
-                <div className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-red-500 rounded-full"></div>
+                <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full border border-white"></div>
               </Button>
               <div className="flex items-center space-x-2 text-sm text-gray-600">
                 <span className="font-medium">Omar Atiq</span>
@@ -137,43 +139,46 @@ export default function Dashboard() {
                     />
                     <div>
                       <h4 className="font-medium text-gray-900 text-base mb-1">{latestCampaign.title}</h4>
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-gray-500 mb-2">
                         <span className="capitalize">{latestCampaign.type}</span>
                         <span className="mx-2">•</span>
                         <span>Sent {formatDateTime(latestCampaign.sentAt)}</span>
                       </div>
+                      <Button variant="outline" size="sm" className="px-3 py-1 text-xs">
+                        View report
+                        <ChevronDown className="w-3 h-3 ml-1" />
+                      </Button>
                     </div>
                   </div>
                   
-                  <div className="flex items-center space-x-12">
+                  <div className="flex items-center space-x-8">
                     <div className="text-center">
                       <div className="text-sm text-gray-500 mb-1">Recipients</div>
                       <div className="font-medium text-gray-900 text-lg">
                         {(latestCampaign.recipientCount || 19123).toLocaleString()}
                       </div>
                     </div>
+                    <div className="border-l border-gray-300 h-12"></div>
                     <div className="text-center">
                       <div className="text-sm text-gray-500 mb-1">Opened</div>
                       <div className="font-medium text-gray-900 text-lg">
                         6.19%
                       </div>
                     </div>
+                    <div className="border-l border-gray-300 h-12"></div>
                     <div className="text-center">
                       <div className="text-sm text-gray-500 mb-1">Clicked</div>
                       <div className="font-medium text-gray-900 text-lg">
                         0.2%
                       </div>
                     </div>
+                    <div className="border-l border-gray-300 h-12"></div>
                     <div className="text-center">
                       <div className="text-sm text-gray-500 mb-1">CTOR</div>
                       <div className="font-medium text-gray-900 text-lg">
                         3.29%
                       </div>
                     </div>
-                    <Button variant="outline" size="sm" className="px-4 py-2">
-                      View report
-                      <ChevronDown className="w-4 h-4 ml-2" />
-                    </Button>
                   </div>
                 </div>
               </div>
