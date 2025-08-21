@@ -215,9 +215,9 @@ export default function CampaignsPage() {
                             3.29%
                           </div>
                         </div>
-                        <Button variant="outline" size="sm" className="flex items-center space-x-1 bg-gray-100 hover:bg-gray-200 border-gray-300 absolute top-4 right-4">
+                        <Button variant="outline" size="sm" className="flex items-center space-x-1 bg-gray-100 hover:bg-gray-200 border-gray-300 absolute top-2 right-2 px-2 py-1 text-xs">
                           <span>More</span>
-                          <ChevronDown className="w-4 h-4" />
+                          <ChevronDown className="w-3 h-3" />
                         </Button>
                       </div>
                     </div>
