@@ -67,7 +67,7 @@ export default function CampaignReportPage() {
                 <div className="border-r border-gray-200 pr-8">
                   <div className="text-slate-500 text-sm mb-1 flex items-center gap-1">
                     <span>Opened</span>
-                    <span className="text-xs">👤</span>
+                    <span className="text-[10px]">👤</span>
                     <span>{t.opened.toLocaleString()}</span>
                   </div>
                   <div className="text-2xl font-semibold mb-2">{t.openedPct}%</div>
@@ -76,7 +76,7 @@ export default function CampaignReportPage() {
                 <div className="border-r border-gray-200 pr-8">
                   <div className="text-slate-500 text-sm mb-1 flex items-center gap-1">
                     <span>Clicked</span>
-                    <span className="text-xs">👤</span>
+                    <span className="text-[10px]">👤</span>
                     <span>{t.clicked}</span>
                   </div>
                   <div className="text-2xl font-semibold mb-2">{t.clickedPct}%</div>
@@ -97,7 +97,7 @@ export default function CampaignReportPage() {
                 <div className="flex justify-between items-center border-b border-gray-100 pb-2">
                   <div className="text-slate-500 flex items-center gap-1">
                     <span>Unsubscribed</span>
-                    <span className="text-xs">👤</span>
+                    <span className="text-[10px]">👤</span>
                     <span>{t.unsub}</span>
                   </div>
                   <span className="font-medium">{t.unsubPct}%</span>
@@ -105,7 +105,7 @@ export default function CampaignReportPage() {
                 <div className="flex justify-between items-center border-b border-gray-100 pb-2">
                   <div className="text-slate-500 flex items-center gap-1">
                     <span>Hard bounce</span>
-                    <span className="text-xs">👤</span>
+                    <span className="text-[10px]">👤</span>
                     <span>{t.hardBounce.toLocaleString()}</span>
                   </div>
                   <span className="font-medium">{t.hardBouncePct}%</span>
@@ -114,7 +114,7 @@ export default function CampaignReportPage() {
                 <div className="flex justify-between items-center border-b border-gray-100 pb-2">
                   <div className="text-slate-500 flex items-center gap-1">
                     <span>Spam complaints</span>
-                    <span className="text-xs">👤</span>
+                    <span className="text-[10px]">👤</span>
                     <span>1</span>
                   </div>
                   <span className="font-medium">0.01%</span>
@@ -122,7 +122,7 @@ export default function CampaignReportPage() {
                 <div className="flex justify-between items-center border-b border-gray-100 pb-2">
                   <div className="text-slate-500 flex items-center gap-1">
                     <span>Soft bounce</span>
-                    <span className="text-xs">👤</span>
+                    <span className="text-[10px]">👤</span>
                     <span>{t.softBounce.toLocaleString()}</span>
                   </div>
                   <span className="font-medium">{t.softBouncePct}%</span>
@@ -131,7 +131,7 @@ export default function CampaignReportPage() {
                 <div className="flex justify-between items-center">
                   <div className="text-slate-500 flex items-center gap-1">
                     <span>Forwarded</span>
-                    <span className="text-xs">👤</span>
+                    <span className="text-[10px]">👤</span>
                     <span>0</span>
                   </div>
                   <span className="font-medium">0%</span>
@@ -139,7 +139,7 @@ export default function CampaignReportPage() {
                 <div className="flex justify-between items-center">
                   <div className="text-slate-500 flex items-center gap-1">
                     <span>Social interactions</span>
-                    <span className="text-xs">👤</span>
+                    <span className="text-[10px]">👤</span>
                     <span>0</span>
                   </div>
                   <span className="font-medium">0%</span>
