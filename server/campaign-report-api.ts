@@ -1,5 +1,18 @@
 import { CampaignReport } from "@shared/campaign-report-types";
 
+export interface LinkActivityData {
+  campaignId: string;
+  linkUrl: string;
+  linkLabel: string;
+  totalClicks: number;
+  uniqueClicks: number;
+  emailClicks: Array<{
+    email: string;
+    clicks: number;
+    lastClickedAt: string;
+  }>;
+}
+
 // Generate report data based on campaign ID
 function generateReportData(campaignId: string, campaignName: string): CampaignReport {
   // Use campaign ID to generate consistent but varied data
@@ -272,4 +285,56 @@ export async function getCampaignReport(campaignId: string): Promise<CampaignRep
     console.error("Error generating campaign report:", error);
     return null;
   }
+}
+
+// Generate link activity data for a specific URL
+export async function getLinkActivity(campaignId: string, linkUrl: string): Promise<LinkActivityData | null> {
+  const report = await getCampaignReport(campaignId);
+  if (!report) return null;
+  
+  // Find the link in the campaign report
+  const link = report.links.find(l => l.url === linkUrl);
+  if (!link) return null;
+  
+  // Generate email clicks data based on the link and campaign
+  const hash = (campaignId + linkUrl).split('').reduce((a, b) => {
+    a = ((a << 5) - a) + b.charCodeAt(0);
+    return a & a;
+  }, 0);
+  
+  const baseData = Math.abs(hash) % 100;
+  const emailClicks = [];
+  
+  // Generate realistic email addresses and click data
+  for (let i = 0; i < link.uniqueClicks && i < 50; i++) {
+    const domains = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'company.com', 'example.org'];
+    const names = ['john', 'mary', 'david', 'sarah', 'mike', 'lisa', 'ryan', 'amy', 'chris', 'jen'];
+    
+    const name = names[i % names.length];
+    const domain = domains[i % domains.length];
+    const email = `${name}${i > 9 ? i : ''}@${domain}`;
+    
+    const clicks = Math.max(1, (baseData + i) % 5);
+    const daysAgo = (baseData + i) % 7;
+    const hoursAgo = (baseData + i) % 24;
+    
+    const lastClickedAt = new Date();
+    lastClickedAt.setDate(lastClickedAt.getDate() - daysAgo);
+    lastClickedAt.setHours(lastClickedAt.getHours() - hoursAgo);
+    
+    emailClicks.push({
+      email,
+      clicks,
+      lastClickedAt: lastClickedAt.toISOString()
+    });
+  }
+  
+  return {
+    campaignId,
+    linkUrl,
+    linkLabel: link.label,
+    totalClicks: link.totalClicks,
+    uniqueClicks: link.uniqueClicks,
+    emailClicks
+  };
 }

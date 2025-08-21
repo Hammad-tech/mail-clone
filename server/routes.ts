@@ -259,6 +259,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Link activity details API
+  app.get("/api/campaigns/:campaignId/link-activity", async (req, res) => {
+    try {
+      const { getLinkActivity } = await import("./campaign-report-api");
+      const { campaignId } = req.params;
+      const { url } = req.query;
+      
+      if (!url) {
+        return res.status(400).json({ error: "URL parameter is required" });
+      }
+      
+      const linkActivity = await getLinkActivity(campaignId, url as string);
+      if (!linkActivity) {
+        return res.status(404).json({ error: "Link activity not found" });
+      }
+      
+      res.json(linkActivity);
+    } catch (error) {
+      console.error("Link activity error:", error);
+      res.status(500).json({ message: "Failed to fetch link activity" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

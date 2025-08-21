@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Dashboard from "@/pages/dashboard";
 import Campaigns from "@/pages/campaigns";
 import CampaignReport from "@/pages/campaign-report";
+import LinkActivity from "@/pages/link-activity";
 import Subscribers from "@/pages/subscribers";
 import Forms from "@/pages/forms";
 import Sites from "@/pages/sites";
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/campaigns" component={Campaigns} />
       <Route path="/campaign-report/:id" component={CampaignReport} />
+      <Route path="/campaign-report/:campaignId/link-activity" component={LinkActivity} />
       <Route path="/subscribers" component={Subscribers} />
       <Route path="/forms" component={Forms} />
       <Route path="/sites" component={Sites} />
