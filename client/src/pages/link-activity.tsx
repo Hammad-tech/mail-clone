@@ -62,9 +62,9 @@ export default function LinkActivityPage() {
     <div className="min-h-screen bg-gray-50 flex">
       <Sidebar />
       
-      <div className="flex-1">
+      <div className="flex-1 flex flex-col min-h-screen">
         {/* Header with logo and user info */}
-        <div className="bg-white border-b px-6 py-3">
+        <div className="bg-white border-b px-6 py-3 flex-shrink-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 bg-green-500 rounded flex items-center justify-center text-white text-sm font-semibold">
@@ -86,8 +86,10 @@ export default function LinkActivityPage() {
           </div>
         </div>
 
-        {/* Breadcrumb and campaign header */}
-        <div className="px-6 py-4">
+        {/* Scrollable content area */}
+        <div className="flex-1 overflow-y-auto">
+          {/* Breadcrumb and campaign header */}
+          <div className="px-6 py-4">
         <div className="flex items-center gap-2 text-sm text-slate-600 mb-4">
           <Link href="/campaigns" className="hover:text-blue-600">Campaigns</Link>
           <span>›</span>
@@ -183,6 +185,7 @@ export default function LinkActivityPage() {
                 Next
               </Button>
             </div>
+          </div>
           </div>
         </div>
         </div>
