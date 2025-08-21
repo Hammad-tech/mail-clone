@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Search, Filter, MoreHorizontal, ChevronDown } from "lucide-react";
 import { Sidebar } from "@/components/layout/sidebar";
+import { Header } from "@/components/layout/header";
 import type { Campaign } from "@shared/schema";
 
 export default function CampaignsPage() {
@@ -54,61 +55,7 @@ export default function CampaignsPage() {
       
       <div className="flex-1 ml-64 overflow-auto min-w-0">
         {/* Top header - exact MailerLite style */}
-        <div className="bg-white border-b border-gray-200 px-8 py-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-3">
-                <div className="w-6 h-6 bg-orange-500 rounded flex items-center justify-center text-white text-sm font-bold">
-                  ML
-                </div>
-                <div>
-                  <div className="font-medium text-gray-900">Great Daily Blog</div>
-                  <div className="text-xs text-gray-500">Free plan</div>
-                </div>
-                <Button variant="ghost" size="sm" className="p-1">
-                  <ChevronDown className="w-4 h-4 text-gray-400" />
-                </Button>
-              </div>
-              <Button variant="outline" size="sm" className="px-4 py-2">
-                Upgrade
-              </Button>
-            </div>
-            
-            <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="sm" className="p-1.5">
-                <div className="grid grid-cols-3 gap-0.5">
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                </div>
-              </Button>
-              <Button variant="ghost" size="sm" className="text-sm text-gray-600 px-2 flex items-center">
-                <div className="w-4 h-4 bg-gray-600 rounded-full mr-1.5 flex items-center justify-center">
-                  <span className="text-white text-xs font-bold">?</span>
-                </div>
-                Help
-              </Button>
-              <Button variant="ghost" size="sm" className="relative p-1.5">
-                <div className="w-4 h-4 bg-gray-600 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs">🔔</span>
-                </div>
-                <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full border border-white"></div>
-              </Button>
-              <div className="text-sm text-gray-600 font-medium">
-                Omar Altiq
-              </div>
-              <div className="text-xs text-gray-500">
-                pimepatricads@gmail.com
-              </div>
-            </div>
-          </div>
-        </div>
+        <Header />
 
         {/* Page title */}
         <div className="px-8 py-6">

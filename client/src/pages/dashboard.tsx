@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Sidebar } from "@/components/layout/sidebar";
+import { Header } from "@/components/layout/header";
 import { ChevronDown, Users, Mail, Zap, FileText, Globe, Info } from "lucide-react";
 import { Link } from "wouter";
 import type { Campaign, DashboardMetrics, CampaignPerformance } from "@shared/schema";
@@ -62,62 +63,7 @@ export default function Dashboard() {
         
 
         {/* Top header - exact MailerLite style */}
-        <div className="bg-white border-b border-gray-200 px-8 py-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 bg-orange-200 rounded-sm flex items-center justify-center">
-                  <span className="text-orange-600 text-sm font-bold">ML</span>
-                </div>
-                <div>
-                  <div className="font-medium text-gray-900 text-sm">Great Daily Blog</div>
-                  <div className="text-xs text-gray-500">Free plan</div>
-                </div>
-                <ChevronDown className="w-4 h-4 text-gray-400" />
-              </div>
-              <Link href="/upgrade">
-                <Button size="sm" className="bg-gray-100 hover:bg-gray-200 text-gray-700 border-0 text-xs px-3 py-1">
-                  Upgrade
-                </Button>
-              </Link>
-            </div>
-            
-            <div className="flex items-center space-x-3">
-              <Button variant="ghost" size="sm" className="p-1.5">
-                <div className="w-5 h-5 grid grid-cols-3 gap-0.5">
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
-                </div>
-              </Button>
-              <Button variant="ghost" size="sm" className="text-sm text-gray-600 px-2 flex items-center">
-                <div className="w-4 h-4 bg-gray-600 rounded-full mr-1.5 flex items-center justify-center">
-                  <span className="text-white text-xs font-bold">?</span>
-                </div>
-                Help
-              </Button>
-              <Button variant="ghost" size="sm" className="relative p-1.5">
-                <div className="w-4 h-4 bg-gray-600 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs">🔔</span>
-                </div>
-                <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full border border-white"></div>
-              </Button>
-              <div className="flex items-center space-x-2 text-sm text-gray-600">
-                <span className="font-medium">Omar Atiq</span>
-                <span className="text-xs text-gray-500">primeaptheads@gmail.com</span>
-                <Button variant="ghost" size="sm" className="p-1">
-                  <ChevronDown className="w-3 h-3" />
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <Header />
 
         {/* Page title */}
         <div className="px-8 py-6">

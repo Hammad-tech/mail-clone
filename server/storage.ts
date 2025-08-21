@@ -18,6 +18,7 @@ import {
   type CampaignPerformance,
   type InsertCampaignPerformance
 } from "@shared/schema";
+import type { HeaderConfig } from "@shared/types";
 import { db } from "./db";
 import { eq, desc, sql, and } from "drizzle-orm";
 
@@ -54,6 +55,10 @@ export interface IStorage {
   // Campaign Performance
   getCampaignPerformance(): Promise<CampaignPerformance[]>;
   updateCampaignPerformance(performance: InsertCampaignPerformance): Promise<CampaignPerformance>;
+  
+  // Header Configuration
+  getHeaderConfig(): Promise<HeaderConfig>;
+  updateHeaderConfig(config: HeaderConfig): Promise<HeaderConfig>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -234,6 +239,33 @@ export class DatabaseStorage implements IStorage {
         .returning();
       return newPerformance;
     }
+  }
+
+  // Header Configuration - stored in memory for admin panel management
+  private headerConfig: HeaderConfig = {
+    company: {
+      logo: "ML",
+      logoColor: "bg-orange-500",
+      name: "Great Daily Blog",
+      plan: "Free plan"
+    },
+    user: {
+      name: "Omar Altiq",
+      email: "pimepatricads@gmail.com"
+    },
+    notifications: {
+      hasNotifications: true,
+      notificationCount: 1
+    }
+  };
+
+  async getHeaderConfig(): Promise<HeaderConfig> {
+    return this.headerConfig;
+  }
+
+  async updateHeaderConfig(config: HeaderConfig): Promise<HeaderConfig> {
+    this.headerConfig = { ...config };
+    return this.headerConfig;
   }
 }
 

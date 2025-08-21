@@ -225,6 +225,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Header configuration endpoints for admin management
+  app.get("/api/admin/header-config", async (req, res) => {
+    try {
+      const config = await storage.getHeaderConfig();
+      res.json(config);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch header configuration" });
+    }
+  });
+
+  app.put("/api/admin/header-config", async (req, res) => {
+    try {
+      const config = await storage.updateHeaderConfig(req.body);
+      res.json(config);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update header configuration" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
