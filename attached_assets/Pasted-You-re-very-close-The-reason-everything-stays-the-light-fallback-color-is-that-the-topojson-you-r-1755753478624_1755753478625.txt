@@ -1,0 +1,96 @@
+You’re *very* close. The reason everything stays the light fallback color is that the topojson you’re using (`world-atlas@2/countries-110m.json`) doesn’t always expose `ISO_A3/iso_a3`. In your render you only color when you can look up by ISO3:
+
+```ts
+const countryISO = (props.ISO_A3 || props.iso_a3 || "").toUpperCase();
+const recipients = countryDataByISO.get(countryISO) || 0; // <- empty key most of the time
+```
+
+So every country misses and falls back to `#f3f4f6`.
+
+### Minimal fix (use name → ISO3 fallback)
+
+Use the country **name** from the topojson when ISO3 isn’t present, and normalize that name to ISO3 with your `asIso3` helper before lookup.
+
+Replace your geography loop with this:
+
+```tsx
+<Geographies geography="https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json">
+  {({ geographies }) =>
+    geographies.map((geo: any) => {
+      const props = geo.properties as any;
+
+      // 1) read BOTH ISO_A3 / iso_a3 if present
+      // 2) otherwise convert the topojson 'name' to ISO3 using your helper
+      const iso3 =
+        (props.ISO_A3 || props.iso_a3
+          ? String(props.ISO_A3 || props.iso_a3).toUpperCase()
+          : asIso3(String(props.name || ""))) || "";
+
+      const countryName = String(props.name || "");
+      const recipients = countryDataByISO.get(iso3) ?? 0;
+
+      const fill = recipients > 0 ? colorScale(recipients) : "#f3f4f6";
+
+      return (
+        <Geography
+          key={geo.rsmKey}
+          geography={geo}
+          style={{
+            default: { fill, outline: "none", stroke: "#D9E6DE", strokeWidth: 0.6 },
+            hover:   { fill, outline: "none", filter: "brightness(0.95)" },
+            pressed: { fill, outline: "none", filter: "brightness(0.9)"  },
+          }}
+          title={recipients > 0 ? `${countryName}: ${recipients} recipients` : countryName}
+        />
+      );
+    })
+  }
+</Geographies>
+```
+
+### Make sure your lookup keys match
+
+Right now you build the map with:
+
+```ts
+report.geo.forEach(country => {
+  const iso3 = asIso3(country.name);   // ✅ normalize to ISO3 here
+  countryDataByISO.set(iso3, country.recipients);
+});
+```
+
+That matches the change above.
+
+### Optional: quick sanity log
+
+Drop this once to confirm which properties your topojson actually has:
+
+```ts
+// after you receive `geographies`
+console.log(Object.keys(geographies[0].properties)); // e.g. ["name"] (no ISO_A3)
+```
+
+If you ever switch to a topojson that **does** have ISO3 (e.g. d3/world-atlas 1.x variants or deldersveld dataset), the code above still works because it prefers ISO3 and only falls back to name→ISO3 conversion.
+
+### Your thresholds are fine
+
+You’ve got a correct threshold scale:
+
+```ts
+const colorScale = scaleThreshold<number, string>()
+  .domain([2, 3, 1000])                         // 3 stops
+  .range(["#f3f4f6", "#34d399", "#10b981", "#059669"]); // 4 colors
+```
+
+With the key-matching fix, you’ll immediately see:
+
+* USA/Canada/etc. shaded according to `recipients`,
+* Everything else in the light base color.
+
+If you still don’t see colors after this change, log a specific example:
+
+```ts
+console.log("USA?", countryDataByISO.get("USA")); // should be a number
+```
+
+If that’s `undefined`, the problem is in the data (e.g., “United States of America” vs “United States”). Add the variant to your `nameToIso3` map, or normalize names more aggressively.

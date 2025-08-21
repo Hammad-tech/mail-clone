@@ -359,7 +359,8 @@ export default function CampaignReportPage() {
           "italy": "ITA",
           "france": "FRA",
           "brazil": "BRA",
-          "hong kong": "HKG"
+          "hong kong": "HKG",
+          "germany": "DEU"
         };
 
         // Helper function to normalize country names to ISO3
@@ -406,18 +407,27 @@ export default function CampaignReportPage() {
                     style={{ width: "100%" }}
                   >
                     <Geographies geography="https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json">
-                      {({ geographies }: { geographies: any[] }) =>
-                        geographies.map((geo: any) => {
-                          const props = geo.properties;
-                          // Be tolerant of both ISO_A3 and iso_a3
-                          const countryISO = (props.ISO_A3 || props.iso_a3 || "").toUpperCase();
-                          const countryName = props.name;
-                          const recipients = countryDataByISO.get(countryISO) || 0;
-                          const fill = getCountryColor(countryISO);
+                      {({ geographies }: { geographies: any[] }) => {
+                        // Debug: check what properties are available
+                        if (geographies.length > 0) {
+                          console.log("Topojson properties:", Object.keys(geographies[0].properties));
+                        }
+                        
+                        return geographies.map((geo: any) => {
+                          const props = geo.properties as any;
                           
-                          // Debug first few countries
-                          if (countryISO === "USA" || countryISO === "CAN" || countryISO === "GBR") {
-                            console.log(`Rendering ${countryName} (${countryISO}): ${recipients} recipients, fill: ${fill}`);
+                          // Use ISO3 if present, otherwise convert name to ISO3
+                          const iso3 = props.ISO_A3 || props.iso_a3
+                            ? String(props.ISO_A3 || props.iso_a3).toUpperCase()
+                            : asIso3(String(props.name || ""));
+                            
+                          const countryName = String(props.name || "");
+                          const recipients = countryDataByISO.get(iso3) ?? 0;
+                          const fill = recipients > 0 ? colorScale(recipients) : "#f3f4f6";
+                          
+                          // Debug key countries
+                          if (iso3 === "USA" || iso3 === "CAN" || iso3 === "GBR" || iso3 === "DEU") {
+                            console.log(`Rendering ${countryName} (${iso3}): ${recipients} recipients, fill: ${fill}`);
                           }
                           
                           return (
@@ -446,8 +456,8 @@ export default function CampaignReportPage() {
                               title={recipients > 0 ? `${countryName}: ${recipients} recipients` : countryName}
                             />
                           );
-                        })
-                      }
+                        });
+                      }}
                     </Geographies>
                   </ComposableMap>
                   
