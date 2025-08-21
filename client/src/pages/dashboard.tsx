@@ -98,12 +98,14 @@ export default function Dashboard() {
               </Button>
               <Button variant="ghost" size="sm" className="text-sm text-gray-600 px-2 flex items-center">
                 <div className="w-4 h-4 bg-gray-600 rounded-full mr-1.5 flex items-center justify-center">
-                  <div className="w-2 h-2 bg-white rounded-full"></div>
+                  <span className="text-white text-xs font-bold">?</span>
                 </div>
                 Help
               </Button>
               <Button variant="ghost" size="sm" className="relative p-1.5">
-                <div className="w-4 h-4 bg-gray-600 rounded-full"></div>
+                <div className="w-4 h-4 bg-gray-600 rounded-full flex items-center justify-center">
+                  <span className="text-white text-xs">🔔</span>
+                </div>
                 <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full border border-white"></div>
               </Button>
               <div className="flex items-center space-x-2 text-sm text-gray-600">
@@ -158,21 +160,21 @@ export default function Dashboard() {
                         {(latestCampaign.recipientCount || 19123).toLocaleString()}
                       </div>
                     </div>
-                    <div className="border-l border-gray-300 h-12"></div>
+                    <div className="border-l border-green-400 h-12 w-0.5"></div>
                     <div className="text-center">
                       <div className="text-sm text-gray-500 mb-1">Opened</div>
                       <div className="font-medium text-gray-900 text-lg">
                         6.19%
                       </div>
                     </div>
-                    <div className="border-l border-gray-300 h-12"></div>
+                    <div className="border-l border-blue-400 h-12 w-0.5"></div>
                     <div className="text-center">
                       <div className="text-sm text-gray-500 mb-1">Clicked</div>
                       <div className="font-medium text-gray-900 text-lg">
                         0.2%
                       </div>
                     </div>
-                    <div className="border-l border-gray-300 h-12"></div>
+                    <div className="border-l border-purple-400 h-12 w-0.5"></div>
                     <div className="text-center">
                       <div className="text-sm text-gray-500 mb-1">CTOR</div>
                       <div className="font-medium text-gray-900 text-lg">
