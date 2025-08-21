@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "wouter";
+import { useParams, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import type { CampaignReport } from "@shared/campaign-report-types";
 import { StatKPI, Bar } from "@/components/report/stat-kpi";
@@ -313,11 +313,11 @@ export default function CampaignReportPage() {
                   active={activeTab === "overview"} 
                   onClick={() => setActiveTab("overview")} 
                 />
-                <Tab 
-                  label="View email" 
-                  active={activeTab === "view-email"} 
-                  onClick={() => setActiveTab("view-email")} 
-                />
+                <Link href={`/campaign-report/${id}/view-email`}>
+                  <button className="px-3 py-3 -mb-px border-b-2 border-transparent text-slate-600 hover:text-slate-800">
+                    View email
+                  </button>
+                </Link>
                 <Tab 
                   label="Subscriber activity" 
                   active={activeTab === "subscriber-activity"} 
