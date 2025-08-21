@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { useRoute, Link } from "wouter";
+import { useRoute } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, Copy } from "lucide-react";
+import { Copy } from "lucide-react";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Header } from "@/components/layout/header";
+import { CampaignHeader } from "@/components/campaign/campaign-header";
 
 interface CampaignReport {
   id: string;
@@ -61,45 +62,20 @@ export default function ViewEmailPage() {
       <div className="flex-1 lg:ml-64 overflow-auto min-w-0">
         <Header />
 
-        {/* Breadcrumb and campaign header */}
-        <div className="px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center gap-2 text-sm text-slate-600 mb-4">
-            <Link href="/campaigns" className="hover:text-blue-600">Campaigns</Link>
-            <span>›</span>
-            <span>Report</span>
-          </div>
-          
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h1 className="text-2xl font-semibold text-slate-900">{campaign.name}</h1>
-              <div className="flex items-center gap-2 text-sm text-slate-600 mt-1">
-                <span>📅</span>
-                <span>Sent on {new Date(campaign.sentAtISO).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: '2-digit',
-                  day: '2-digit',
-                  hour: '2-digit',
-                  minute: '2-digit'
-                })}</span>
-              </div>
-            </div>
-            <Button variant="outline" className="flex items-center gap-1">
-              Actions
-              <ChevronDown className="w-4 h-4" />
-            </Button>
-          </div>
+        <CampaignHeader 
+          campaignId={params?.campaignId || ''}
+          campaignName={campaign.name}
+          sentDate={new Date(campaign.sentAtISO).toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+          })}
+          activeTab="view-email"
+        />
 
-          {/* Tab navigation */}
-          <div className="flex gap-6 border-b mb-6">
-            <Link href={`/campaign-report/${params?.campaignId}`} className="pb-2 text-slate-600 hover:text-blue-600">
-              Overview
-            </Link>
-            <span className="pb-2 text-blue-600 border-b-2 border-blue-600 font-medium">View email</span>
-            <span className="pb-2 text-slate-600">Subscriber activity</span>
-            <span className="pb-2 text-slate-600">Link activity</span>
-            <span className="pb-2 text-slate-600">Location data</span>
-          </div>
-
+        <div className="px-4 sm:px-6 lg:px-8">
           {/* Details section */}
           <div className="bg-white rounded border mb-6">
             <div className="px-6 py-4 border-b">
@@ -143,7 +119,6 @@ export default function ViewEmailPage() {
                   </div>
                   <Button variant="ghost" size="sm" className="text-slate-600">
                     More
-                    <ChevronDown className="w-4 h-4 ml-1" />
                   </Button>
                 </div>
               </div>
@@ -155,11 +130,12 @@ export default function ViewEmailPage() {
             <a href="#" className="text-sm text-blue-600 hover:underline">View in browser</a>
           </div>
 
-          {/* Email preview */}
-          <div className="bg-white border rounded">
+          {/* Email preview with proper sizing */}
+          <div className="bg-white border rounded overflow-hidden">
             <div 
               className="w-full"
-              dangerouslySetInnerHTML={{ __html: campaign.emailHtml }}
+              style={{ minHeight: '600px' }}
+              dangerouslySetInnerHTML={{ __html: campaign.emailHtml || '<div class="p-8 text-center text-gray-500">No email template available</div>' }}
             />
           </div>
         </div>
