@@ -100,6 +100,12 @@ export default function CampaignsPage() {
                 </div>
                 <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full border border-white"></div>
               </Button>
+              <div className="text-sm text-gray-600 font-medium">
+                Omar Altiq
+              </div>
+              <div className="text-xs text-gray-500">
+                pimepatricads@gmail.com
+              </div>
             </div>
           </div>
         </div>
@@ -239,25 +245,28 @@ export default function CampaignsPage() {
                             {(campaign.recipientCount || 19123).toLocaleString()}
                           </div>
                         </div>
+                        <div className="border-l border-green-400 h-12 w-0.5"></div>
                         <div className="text-center">
                           <div className="text-sm text-gray-500 mb-1">Opened</div>
                           <div className="font-medium text-gray-900">
                             6.19%
                           </div>
                         </div>
+                        <div className="border-l border-blue-400 h-12 w-0.5"></div>
                         <div className="text-center">
                           <div className="text-sm text-gray-500 mb-1">Clicked</div>
                           <div className="font-medium text-gray-900">
                             0.2%
                           </div>
                         </div>
+                        <div className="border-l border-purple-400 h-12 w-0.5"></div>
                         <div className="text-center">
                           <div className="text-sm text-gray-500 mb-1">CTOR</div>
                           <div className="font-medium text-gray-900">
                             3.29%
                           </div>
                         </div>
-                        <Button variant="outline" size="sm" className="flex items-center space-x-1">
+                        <Button variant="outline" size="sm" className="flex items-center space-x-1 ml-8">
                           <span>More</span>
                           <MoreHorizontal className="w-4 h-4" />
                         </Button>
