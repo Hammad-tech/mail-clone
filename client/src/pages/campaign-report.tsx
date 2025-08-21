@@ -181,7 +181,13 @@ export default function CampaignReportPage() {
             <div className="mt-6 bg-white border rounded-lg p-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-medium">Link activity</h3>
-                <Button variant="outline" size="sm">All activity</Button>
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => setActiveTab("link-activity")}
+                >
+                  All activity
+                </Button>
               </div>
               <div className="mt-3">
                 <LinkActivityTable rows={report.links} />
