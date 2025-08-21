@@ -135,7 +135,7 @@ export default function SubscribersPage() {
   };
 
   const handleSelectAll = (checked: boolean) => {
-    if (checked && subscribersData?.data) {
+    if (checked && subscribersData?.data && Array.isArray(subscribersData.data)) {
       setSelectedSubscribers(subscribersData.data.map((s: SubscriberData) => s.id));
     } else {
       setSelectedSubscribers([]);
@@ -251,7 +251,7 @@ export default function SubscribersPage() {
         <div className="divide-y divide-gray-200">
           {subscribersLoading ? (
             <div className="px-4 py-8 text-center text-gray-500">Loading subscribers...</div>
-          ) : subscribersData?.data?.length > 0 ? (
+          ) : subscribersData?.data && Array.isArray(subscribersData.data) && subscribersData.data.length > 0 ? (
             subscribersData.data.map((subscriber: SubscriberData) => (
               <div key={subscriber.id} className="px-4 py-3 hover:bg-gray-50">
                 <div className="grid grid-cols-12 items-center">
@@ -507,42 +507,55 @@ export default function SubscribersPage() {
         </Select>
       </div>
 
-      {/* Key Metrics */}
-      <div className="grid grid-cols-4 gap-8">
-        <div>
+      {/* Key Metrics with dividers */}
+      <div className="grid grid-cols-4 divide-x divide-gray-200 bg-white border border-gray-200 rounded-lg">
+        <div className="px-6 py-4">
           <div className="text-sm text-gray-600 mb-1">Avg open rate</div>
           <div className="text-2xl font-bold text-gray-900">7.21%</div>
         </div>
-        <div>
+        <div className="px-6 py-4">
           <div className="text-sm text-gray-600 mb-1">Avg click rate</div>
           <div className="text-2xl font-bold text-gray-900">0.25%</div>
         </div>
-        <div>
+        <div className="px-6 py-4">
           <div className="text-sm text-gray-600 mb-1">Avg new subscribers</div>
           <div className="text-2xl font-bold text-gray-900">25,713</div>
           <div className="text-xs text-gray-500">per month</div>
         </div>
-        <div>
+        <div className="px-6 py-4">
           <div className="text-sm text-gray-600 mb-1">Avg unsubscribes</div>
           <div className="text-2xl font-bold text-gray-900">32</div>
           <div className="text-xs text-gray-500">per month</div>
         </div>
       </div>
 
-      {/* List Growth Chart */}
+      {/* List Growth Chart with better proportions */}
       <div>
         <h3 className="text-lg font-semibold text-gray-900 mb-4">List growth</h3>
         <div className="bg-white border border-gray-200 rounded-lg p-6">
-          <div className="flex items-end justify-between h-64 gap-4">
-            {["March", "April", "May", "June", "July", "August"].map((month) => (
-              <div key={month} className="flex-1 flex flex-col items-center">
-                <div className="w-full bg-green-500 rounded-t-sm" style={{ height: "200px" }} />
-                <div className="text-xs text-gray-600 mt-2">{month}</div>
-                <div className="text-xs text-gray-500">2025</div>
-              </div>
-            ))}
+          <div className="flex items-end justify-between h-80 gap-6 mb-4">
+            {["March", "April", "May", "June", "July", "August"].map((month, index) => {
+              const heights = ["240px", "240px", "240px", "240px", "220px", "230px"];
+              return (
+                <div key={month} className="flex flex-col items-center">
+                  <div className="relative">
+                    {index === 4 && (
+                      <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+                        Subscribers 15,524
+                      </div>
+                    )}
+                    <div 
+                      className="w-12 bg-green-500 rounded-t-sm" 
+                      style={{ height: heights[index] }} 
+                    />
+                  </div>
+                  <div className="text-xs text-gray-600 mt-2">{month}</div>
+                  <div className="text-xs text-gray-500">2025</div>
+                </div>
+              );
+            })}
           </div>
-          <div className="flex justify-between text-xs text-gray-500 mt-4">
+          <div className="flex justify-between text-xs text-gray-500 border-t pt-2">
             <span>0</span>
             <span>5k</span>
             <span>10k</span>
@@ -554,27 +567,55 @@ export default function SubscribersPage() {
 
       {/* Engagement and Environment Stats */}
       <div className="grid grid-cols-2 gap-8">
-        {/* Subscriber Engagement */}
+        {/* Subscriber Engagement - Proper donut chart */}
         <div>
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Subscriber engagement</h3>
           <div className="flex items-center gap-6">
-            <div className="w-32 h-32 rounded-full bg-gray-200 relative">
-              <div className="absolute inset-4 rounded-full bg-gray-300"></div>
-              <div className="absolute inset-6 rounded-full bg-gray-400"></div>
+            <div className="relative w-32 h-32">
+              <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 100 100">
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  stroke="#e5e7eb"
+                  strokeWidth="20"
+                  fill="transparent"
+                />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  stroke="#9ca3af"
+                  strokeWidth="20"
+                  fill="transparent"
+                  strokeDasharray={`${7.21 * 2.51} ${(92.79) * 2.51}`}
+                  strokeDashoffset="0"
+                />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  stroke="#d1d5db"
+                  strokeWidth="20"
+                  fill="transparent"
+                  strokeDasharray={`${92.79 * 2.51} ${7.21 * 2.51}`}
+                  strokeDashoffset={`-${7.21 * 2.51}`}
+                />
+              </svg>
             </div>
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-gray-200"></div>
+                <div className="w-3 h-3 rounded-full bg-gray-300"></div>
                 <span className="text-sm">Read never</span>
                 <span className="text-sm font-medium">92.79%</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-gray-300"></div>
+                <div className="w-3 h-3 rounded-full bg-gray-400"></div>
                 <span className="text-sm">Read sometimes</span>
                 <span className="text-sm font-medium">0%</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-gray-400"></div>
+                <div className="w-3 h-3 rounded-full bg-gray-500"></div>
                 <span className="text-sm">Read often</span>
                 <span className="text-sm font-medium">7.21%</span>
               </div>
@@ -582,17 +623,55 @@ export default function SubscribersPage() {
           </div>
         </div>
 
-        {/* Reading Environment */}
+        {/* Reading Environment - Proper donut chart */}
         <div>
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Reading environment</h3>
           <div className="flex items-center gap-6">
-            <div className="w-32 h-32 rounded-full bg-green-600 relative">
-              <div className="absolute inset-2 rounded-full bg-green-500"></div>
-              <div className="absolute inset-8 rounded-full bg-green-300"></div>
+            <div className="relative w-32 h-32">
+              <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 100 100">
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  stroke="#e5e7eb"
+                  strokeWidth="20"
+                  fill="transparent"
+                />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  stroke="#059669"
+                  strokeWidth="20"
+                  fill="transparent"
+                  strokeDasharray={`${95.72 * 2.51} ${4.28 * 2.51}`}
+                  strokeDashoffset="0"
+                />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  stroke="#10b981"
+                  strokeWidth="20"
+                  fill="transparent"
+                  strokeDasharray={`${3.66 * 2.51} ${96.34 * 2.51}`}
+                  strokeDashoffset={`-${95.72 * 2.51}`}
+                />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  stroke="#6ee7b7"
+                  strokeWidth="20"
+                  fill="transparent"
+                  strokeDasharray={`${0.62 * 2.51} ${99.38 * 2.51}`}
+                  strokeDashoffset={`-${(95.72 + 3.66) * 2.51}`}
+                />
+              </svg>
             </div>
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-green-600"></div>
+                <div className="w-3 h-3 rounded-full bg-green-700"></div>
                 <span className="text-sm">Webmail</span>
                 <span className="text-sm font-medium">95.72%</span>
               </div>
