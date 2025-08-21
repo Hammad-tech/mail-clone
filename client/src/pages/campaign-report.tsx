@@ -13,6 +13,8 @@ import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
 import { ComposableMap, Geographies, Geography } from "react-simple-maps";
+import { scaleThreshold } from "d3-scale";
+import { geoEqualEarth } from "d3-geo";
 
 const Tab = ({ label, active = false, onClick }: { label: string; active?: boolean; onClick: () => void }) => (
   <button 
@@ -343,19 +345,35 @@ export default function CampaignReportPage() {
         );
 
       case "location-data":
-        // Create a map for quick lookup of recipient counts by country
-        const countryData = report.geo.reduce((acc: Record<string, number>, country) => {
-          acc[country.name] = country.recipients;
+        // Map country names to ISO codes for proper matching
+        const countryNameToISO: Record<string, string> = {
+          "United States of America": "USA",
+          "Singapore": "SGP", 
+          "Canada": "CAN",
+          "Italy": "ITA",
+          "Australia": "AUS",
+          "Brazil": "BRA",
+          "France": "FRA",
+          "United Kingdom": "GBR",
+          "Hong Kong": "HKG"
+        };
+
+        // Create lookup map with ISO codes
+        const countryDataByISO = report.geo.reduce((acc: Record<string, number>, country) => {
+          const iso = countryNameToISO[country.name] || country.name;
+          acc[iso] = country.recipients;
           return acc;
         }, {});
 
+        // Color scale using d3-scale for proper thresholds
+        const colorScale = scaleThreshold<number, string>()
+          .domain([2, 3, 1000])
+          .range(["#e5e7eb", "#34d399", "#10b981", "#059669"]);
+
         // Function to get color based on recipient count
-        const getCountryColor = (countryName: string) => {
-          const count = countryData[countryName] || 0;
-          if (count >= 1000) return "#059669"; // Dark green
-          if (count >= 3) return "#10b981";     // Medium green  
-          if (count >= 2) return "#34d399";     // Light green
-          return "#e5e7eb";                     // Gray for no data
+        const getCountryColor = (countryISO: string) => {
+          const count = countryDataByISO[countryISO] || 0;
+          return colorScale(count);
         };
 
         return (
@@ -365,34 +383,40 @@ export default function CampaignReportPage() {
                 <h3 className="font-medium mb-4">Locations</h3>
                 <div className="h-[420px] bg-gray-50 rounded relative overflow-hidden">
                   <ComposableMap
-                    projection="geoMercator"
-                    projectionConfig={{
-                      scale: 100,
-                      center: [0, 20]
-                    }}
-                    width={800}
-                    height={400}
+                    projection={geoEqualEarth()}
+                    projectionConfig={{ scale: 155 }}
+                    height={420}
+                    style={{ width: "100%" }}
                   >
-                    <Geographies geography="https://raw.githubusercontent.com/deldersveld/topojson/master/world-countries.json">
+                    <Geographies geography="https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json">
                       {({ geographies }) =>
-                        geographies.map((geo) => {
-                          const countryName = geo.properties.NAME;
+                        geographies.map((geo: any) => {
+                          const countryISO = geo.properties.iso_a3;
+                          const countryName = geo.properties.name;
+                          const recipients = countryDataByISO[countryISO] || 0;
+                          const fill = getCountryColor(countryISO);
+                          
                           return (
                             <Geography
                               key={geo.rsmKey}
                               geography={geo}
-                              fill={getCountryColor(countryName)}
-                              stroke="#FFFFFF"
-                              strokeWidth={0.5}
+                              fill={fill}
+                              stroke="#C8DED2"
+                              strokeWidth={0.6}
                               style={{
                                 default: { outline: "none" },
                                 hover: { 
-                                  fill: "#F59E0B", 
+                                  fill: fill,
                                   outline: "none",
-                                  cursor: "pointer"
+                                  cursor: "pointer",
+                                  filter: "brightness(0.95)"
                                 },
-                                pressed: { outline: "none" }
+                                pressed: { 
+                                  outline: "none",
+                                  filter: "brightness(0.9)"
+                                }
                               }}
+                              title={recipients > 0 ? `${countryName}: ${recipients} recipients` : countryName}
                             />
                           );
                         })
@@ -404,15 +428,15 @@ export default function CampaignReportPage() {
                   <div className="absolute bottom-4 left-4 bg-white p-3 rounded shadow text-xs border">
                     <div className="font-medium mb-2">Recipients:</div>
                     <div className="flex items-center gap-2 mb-1">
-                      <div className="w-3 h-3 rounded" style={{ backgroundColor: "#059669" }}></div>
-                      <span>1000</span>
+                      <div className="w-3 h-3 rounded bg-green-600"></div>
+                      <span>1000+</span>
                     </div>
                     <div className="flex items-center gap-2 mb-1">
-                      <div className="w-3 h-3 rounded" style={{ backgroundColor: "#10b981" }}></div>
+                      <div className="w-3 h-3 rounded bg-green-500"></div>
                       <span>3+</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded" style={{ backgroundColor: "#34d399" }}></div>
+                      <div className="w-3 h-3 rounded bg-green-300"></div>
                       <span>2+</span>
                     </div>
                   </div>
