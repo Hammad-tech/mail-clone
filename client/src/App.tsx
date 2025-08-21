@@ -24,7 +24,7 @@ function Router() {
       <Route path="/campaigns" component={Campaigns} />
       <Route path="/campaign-report/:id" component={CampaignReport} />
       <Route path="/campaign-report/:campaignId/link-activity" component={LinkActivity} />
-      <Route path="/campaign-report/:campaignId/view-email" component={ViewEmail} />
+
       <Route path="/subscribers" component={Subscribers} />
       <Route path="/forms" component={Forms} />
       <Route path="/sites" component={Sites} />
