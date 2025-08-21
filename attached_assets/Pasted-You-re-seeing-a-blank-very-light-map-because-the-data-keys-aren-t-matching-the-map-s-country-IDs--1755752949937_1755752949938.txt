@@ -1,0 +1,225 @@
+You’re seeing a blank (very light) map because the data keys aren’t matching the map’s country IDs, so every country falls back to the “no data” fill.
+
+Two common gotchas:
+
+1. **ID mismatch:** the topojson uses ISO-3166 **alpha-3** codes (`USA`, `CAN`, `GBR`…), but your data is using names (“United States”, “Canada”, …).
+2. **Property name variance:** some world-atlas builds expose `ISO_A3`, others `iso_a3`.
+
+Below is a drop-in, defensive version that:
+
+* Accepts either *names* or *ISO3 codes* and normalizes them,
+* Reads either `ISO_A3` or `iso_a3` from the geographies,
+* Uses a proper **threshold** scale (domain length **+ 1** colors),
+* Colors countries as soon as the data matches.
+
+---
+
+### `geo/iso3.ts` – minimal name → ISO3 helper
+
+```ts
+// Add/adjust entries you need. Keep keys lowercase without punctuation.
+export const NAME_TO_ISO3: Record<string, string> = {
+  "united states": "USA",
+  "united states of america": "USA",
+  "usa": "USA",
+  "canada": "CAN",
+  "united kingdom": "GBR",
+  "uk": "GBR",
+  "great britain": "GBR",
+  "australia": "AUS",
+  "germany": "DEU",
+  // examples from your earlier screenshots
+  "singapore": "SGP",
+  "italy": "ITA",
+  "france": "FRA",
+  "brazil": "BRA",
+  "hong kong": "HKG",
+};
+
+export function asIso3(idOrName: string): string {
+  const k = idOrName.trim().toLowerCase();
+  return NAME_TO_ISO3[k] || idOrName.toUpperCase();
+}
+```
+
+---
+
+### `geo/types.ts` (unchanged type, allows name or ISO3)
+
+```ts
+export type CountryDatum = {
+  id: string;   // name ("United States") or ISO3 ("USA")
+  value: number;
+  name?: string;
+};
+
+export type MapThresholds = {
+  stops: number[];   // e.g. [2, 3, 1000]
+  colors: string[];  // MUST be stops.length + 1
+};
+```
+
+---
+
+### `geo/WorldChoropleth.tsx` – fixed & robust
+
+```tsx
+import React, { useMemo, useState } from "react";
+import { ComposableMap, Geographies, Geography } from "react-simple-maps";
+import { scaleThreshold } from "d3-scale";
+import { geoEqualEarth } from "d3-geo";
+import { CountryDatum, MapThresholds } from "./types";
+import { asIso3 } from "./iso3";
+
+const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
+
+type Props = {
+  data: CountryDatum[];
+  thresholds: MapThresholds;
+  height?: number;
+  className?: string;
+};
+
+export const WorldChoropleth: React.FC<Props> = ({
+  data,
+  thresholds,
+  height = 460,
+  className,
+}) => {
+  // Normalize incoming IDs to ISO3 for matching
+  const valueByIso3 = useMemo(() => {
+    const m = new Map<string, CountryDatum>();
+    data.forEach((d) => m.set(asIso3(d.id), { ...d, id: asIso3(d.id) }));
+    return m;
+  }, [data]);
+
+  // d3 threshold requires range.length === domain.length + 1
+  const color = useMemo(() => {
+    if (thresholds.colors.length !== thresholds.stops.length + 1) {
+      console.warn(
+        "MapThresholds.colors must have domain.length + 1 entries. Falling back."
+      );
+    }
+    return scaleThreshold<number, string>()
+      .domain(thresholds.stops)
+      .range(thresholds.colors);
+  }, [thresholds]);
+
+  const [hover, setHover] = useState<{ name: string; value?: number } | null>(null);
+
+  return (
+    <div className={className} style={{ position: "relative" }}>
+      <ComposableMap
+        projection={geoEqualEarth()}
+        projectionConfig={{ scale: 155 }}
+        height={height}
+        style={{ width: "100%" }}
+      >
+        <Geographies geography={geoUrl}>
+          {({ geographies }) =>
+            geographies.map((geo) => {
+              const props = geo.properties as any;
+              // Be tolerant of both ISO_A3 and iso_a3
+              const iso3: string = (props.ISO_A3 || props.iso_a3 || "").toUpperCase();
+              const countryName: string = props.name;
+              const row = valueByIso3.get(iso3);
+              const fill = row ? color(row.value) : "#EEF3F0"; // base grey-green
+
+              return (
+                <Geography
+                  key={geo.rsmKey}
+                  geography={geo}
+                  onMouseEnter={() =>
+                    setHover({ name: row?.name || countryName, value: row?.value })
+                  }
+                  onMouseLeave={() => setHover(null)}
+                  style={{
+                    default: { fill, outline: "none", stroke: "#D9E6DE", strokeWidth: 0.6 },
+                    hover:   { fill, outline: "none", filter: "brightness(0.95)" },
+                    pressed: { fill, outline: "none", filter: "brightness(0.9)"  },
+                  }}
+                />
+              );
+            })
+          }
+        </Geographies>
+      </ComposableMap>
+
+      {hover && (
+        <div
+          style={{
+            position: "absolute",
+            left: 12,
+            bottom: 12,
+            background: "rgba(0,0,0,0.75)",
+            color: "#fff",
+            borderRadius: 8,
+            padding: "8px 10px",
+            fontSize: 12,
+            pointerEvents: "none",
+          }}
+        >
+          <div style={{ fontWeight: 600 }}>{hover.name}</div>
+          {typeof hover.value === "number" && (
+            <div>{hover.value.toLocaleString()} recipients</div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+```
+
+---
+
+### Example usage (matches your right panel list)
+
+```tsx
+import React from "react";
+import { WorldChoropleth } from "../geo/WorldChoropleth";
+import { CountryList } from "../geo/CountryList";
+import { MapThresholds, CountryDatum } from "../geo/types";
+
+const rows: CountryDatum[] = [
+  { id: "United States", value: 9072 },
+  { id: "Canada", value: 2268 },
+  { id: "United Kingdom", value: 1512 },
+  { id: "Australia", value: 1209 },
+  { id: "Germany", value: 1058 },
+];
+
+const thresholds: MapThresholds = {
+  stops: [2, 3, 1000],                                // bucket cutoffs
+  colors: ["#EAF4EE", "#CFEEDC", "#59D48E", "#118F4B"] // 4 colors for 3 stops
+};
+
+export default function LocationPage() {
+  return (
+    <div className="grid grid-cols-12 gap-6">
+      <div className="col-span-12 lg:col-span-8">
+        <div className="rounded-lg border bg-white p-5">
+          <div className="text-2xl font-semibold mb-3">Locations</div>
+          <WorldChoropleth data={rows} thresholds={thresholds} height={480} />
+          {/* your Legend component here */}
+        </div>
+      </div>
+      <div className="col-span-12 lg:col-span-4">
+        <CountryList
+          data={rows.map(r => ({ ...r, id: r.id, name: r.id }))}
+        />
+      </div>
+    </div>
+  );
+}
+```
+
+---
+
+### Quick checklist to troubleshoot
+
+* If everything is still pale: open devtools → `console` and ensure no warning “colors must have domain.length + 1”.
+* Hover a country—if the tooltip shows a name but **no value**, your data key isn’t matching; add it to `NAME_TO_ISO3`.
+* Make sure your numbers are **numbers**, not strings (e.g., `9072`, not `"9072"`).
+* If you swapped to a different topojson, confirm which property holds the ISO3 (`ISO_A3` vs `iso_a3`) and keep the fallback shown above.
+
+With these fixes the countries in your screenshot will render with the proper green shades and will update instantly whenever `rows` changes from your admin.

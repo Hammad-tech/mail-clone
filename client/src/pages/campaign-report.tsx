@@ -345,36 +345,44 @@ export default function CampaignReportPage() {
         );
 
       case "location-data":
-        // Map country names to ISO codes for proper matching
-        const countryNameToISO: Record<string, string> = {
-          "United States of America": "USA",
-          "Singapore": "SGP", 
-          "Canada": "CAN",
-          "Italy": "ITA",
-          "Australia": "AUS",
-          "Brazil": "BRA",
-          "France": "FRA",
-          "United Kingdom": "GBR",
-          "Hong Kong": "HKG"
+        // Comprehensive name to ISO3 mapping (case-insensitive)
+        const nameToIso3: Record<string, string> = {
+          "united states": "USA",
+          "united states of america": "USA",
+          "usa": "USA",
+          "canada": "CAN",
+          "united kingdom": "GBR",
+          "uk": "GBR",
+          "great britain": "GBR",
+          "australia": "AUS",
+          "singapore": "SGP",
+          "italy": "ITA",
+          "france": "FRA",
+          "brazil": "BRA",
+          "hong kong": "HKG"
         };
 
-        // Create lookup map with ISO codes
-        const countryDataByISO: Record<string, number> = {};
+        // Helper function to normalize country names to ISO3
+        const asIso3 = (nameOrCode: string): string => {
+          const normalized = nameOrCode.trim().toLowerCase();
+          return nameToIso3[normalized] || nameOrCode.toUpperCase();
+        };
+
+        // Create lookup map with ISO3 codes
+        const countryDataByISO = new Map<string, number>();
         report.geo.forEach(country => {
-          const iso = countryNameToISO[country.name];
-          if (iso) {
-            countryDataByISO[iso] = country.recipients;
-          }
+          const iso3 = asIso3(country.name);
+          countryDataByISO.set(iso3, country.recipients);
         });
 
-        // Color scale using d3-scale for proper thresholds
+        // Proper threshold scale (domain.length + 1 colors)
         const colorScale = scaleThreshold<number, string>()
           .domain([2, 3, 1000])
-          .range(["#e5e7eb", "#34d399", "#10b981", "#059669"]);
+          .range(["#f3f4f6", "#34d399", "#10b981", "#059669"]); // 4 colors for 3 thresholds
 
         // Function to get color based on recipient count
         const getCountryColor = (countryISO: string) => {
-          const count = countryDataByISO[countryISO];
+          const count = countryDataByISO.get(countryISO);
           if (!count || count === 0) return "#f3f4f6"; // Light gray for no data
           return colorScale(count);
         };
@@ -392,33 +400,36 @@ export default function CampaignReportPage() {
                     style={{ width: "100%" }}
                   >
                     <Geographies geography="https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json">
-                      {({ geographies }) =>
+                      {({ geographies }: { geographies: any[] }) =>
                         geographies.map((geo: any) => {
-                          const countryISO = geo.properties.iso_a3;
-                          const countryName = geo.properties.name;
-                          const recipients = countryDataByISO[countryISO] || 0;
+                          const props = geo.properties;
+                          // Be tolerant of both ISO_A3 and iso_a3
+                          const countryISO = (props.ISO_A3 || props.iso_a3 || "").toUpperCase();
+                          const countryName = props.name;
+                          const recipients = countryDataByISO.get(countryISO) || 0;
                           const fill = getCountryColor(countryISO);
                           
                           return (
                             <Geography
                               key={geo.rsmKey}
                               geography={geo}
-                              fill={fill}
-                              stroke="#ffffff"
-                              strokeWidth={0.5}
                               style={{
                                 default: { 
                                   fill: fill,
-                                  outline: "none" 
+                                  outline: "none",
+                                  stroke: "#D9E6DE",
+                                  strokeWidth: 0.6
                                 },
                                 hover: { 
-                                  fill: recipients > 0 ? "#059669" : fill,
+                                  fill: fill,
                                   outline: "none",
+                                  filter: "brightness(0.95)",
                                   cursor: recipients > 0 ? "pointer" : "default"
                                 },
                                 pressed: { 
                                   fill: fill,
-                                  outline: "none"
+                                  outline: "none",
+                                  filter: "brightness(0.9)"
                                 }
                               }}
                               title={recipients > 0 ? `${countryName}: ${recipients} recipients` : countryName}
