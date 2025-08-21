@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useParams } from "wouter";
-import { getReport } from "@/lib/fake-api";
+import { useQuery } from "@tanstack/react-query";
+import type { CampaignReport } from "@shared/campaign-report-types";
 import { StatKPI, Bar } from "@/components/report/stat-kpi";
 import OpensClicksChart from "@/components/report/opens-clicks-chart";
 import ReadingEnvironment from "@/components/report/reading-environment";
@@ -24,7 +25,27 @@ const Tab = ({ label, active = false, onClick }: { label: string; active?: boole
 export default function CampaignReportPage() {
   const { id } = useParams();
   const [activeTab, setActiveTab] = useState("overview");
-  const report = getReport();
+  
+  const { data: report, isLoading } = useQuery<CampaignReport>({
+    queryKey: ["/api/campaigns", id, "report"],
+  });
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-lg">Loading campaign report...</div>
+      </div>
+    );
+  }
+
+  if (!report) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-lg">Campaign report not found</div>
+      </div>
+    );
+  }
+
   const sent = new Date(report.sentAtISO);
   const t = report.totals;
 
@@ -33,53 +54,67 @@ export default function CampaignReportPage() {
       case "overview":
         return (
           <>
-            {/* KPIs */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-slate-200 rounded-lg overflow-hidden">
-              <div className="bg-white">
-                <StatKPI title="Total emails sent" value={<span>{t.sent.toLocaleString()}</span>} />
+            {/* KPIs - Exact MailerLite layout */}
+            <div className="bg-white border rounded-lg p-6">
+              {/* Total emails sent - full width */}
+              <div className="mb-6">
+                <div className="text-slate-500 text-sm">Total emails sent</div>
+                <div className="text-4xl font-semibold tracking-tight">{t.sent.toLocaleString()}</div>
               </div>
-              <div className="bg-white">
-                <StatKPI title="Opened" value={<span>{t.openedPct}%</span>} right={<Bar pct={t.openedPct} />} />
+              
+              {/* Three metrics in horizontal row */}
+              <div className="grid grid-cols-3 gap-8 mb-6">
+                <div>
+                  <div className="text-slate-500 text-sm">Opened</div>
+                  <div className="text-xl font-semibold">△ {t.opened.toLocaleString()}</div>
+                  <div className="text-2xl font-semibold">{t.openedPct}%</div>
+                  <Bar pct={t.openedPct} colorClass="bg-emerald-500" />
+                </div>
+                <div>
+                  <div className="text-slate-500 text-sm">Clicked</div>
+                  <div className="text-xl font-semibold">△ {t.clicked}</div>
+                  <div className="text-2xl font-semibold">{t.clickedPct}%</div>
+                  <Bar pct={t.clickedPct} colorClass="bg-blue-500" />
+                </div>
+                <div>
+                  <div className="text-slate-500 text-sm">Click to open rate</div>
+                  <div className="text-2xl font-semibold">{t.ctorPct}%</div>
+                  <Bar pct={t.ctorPct} colorClass="bg-violet-500" />
+                </div>
               </div>
-              <div className="bg-white">
-                <StatKPI title="Clicked" value={<span>{t.clickedPct}%</span>} right={<Bar pct={t.clickedPct} colorClass="bg-blue-500" />} />
-              </div>
-              <div className="bg-white">
-                <StatKPI title="Click to open rate" value={<span>{t.ctorPct}%</span>} right={<Bar pct={t.ctorPct} colorClass="bg-violet-500" />} />
-              </div>
-            </div>
-
-            {/* Second line metrics */}
-            <div className="mt-4 grid md:grid-cols-2 gap-4">
-              <div className="bg-white border rounded-lg p-4">
-                <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div>
-                    <div className="text-slate-500">Unsubscribed</div>
-                    <div className="font-medium">{t.unsub} <span className="text-slate-500">• {t.unsubPct}%</span></div>
-                  </div>
-                  <div>
-                    <div className="text-slate-500">Hard bounce</div>
-                    <div className="font-medium">{t.hardBounce.toLocaleString()} <span className="text-slate-500">• {t.hardBouncePct}%</span></div>
-                  </div>
-                  <div>
-                    <div className="text-slate-500">Spam complaints</div>
-                    <div className="font-medium">1 <span className="text-slate-500">• 0.01%</span></div>
-                  </div>
-                  <div>
-                    <div className="text-slate-500">Soft bounce</div>
-                    <div className="font-medium">{t.softBounce.toLocaleString()} <span className="text-slate-500">• {t.softBouncePct}%</span></div>
-                  </div>
-                  <div>
-                    <div className="text-slate-500">Forwarded</div>
-                    <div className="font-medium">0 <span className="text-slate-500">• 0%</span></div>
-                  </div>
-                  <div>
-                    <div className="text-slate-500">Social interactions</div>
-                    <div className="font-medium">0 <span className="text-slate-500">• 0%</span></div>
-                  </div>
+              
+              {/* Two columns, three rows for additional metrics */}
+              <div className="grid grid-cols-2 gap-x-8 gap-y-4 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Unsubscribed</span>
+                  <span className="font-medium">{t.unsubPct}%</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Hard bounce</span>
+                  <span className="font-medium">{t.hardBouncePct}%</span>
+                </div>
+                
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Spam complaints</span>
+                  <span className="font-medium">0.01%</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Soft bounce</span>
+                  <span className="font-medium">{t.softBouncePct}%</span>
+                </div>
+                
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Forwarded</span>
+                  <span className="font-medium">0%</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Social interactions</span>
+                  <span className="font-medium">0%</span>
                 </div>
               </div>
             </div>
+
+
 
             {/* Opens vs clicks chart */}
             <div className="mt-6 bg-white border rounded-lg p-4">
@@ -206,7 +241,7 @@ export default function CampaignReportPage() {
           <Header />
 
           {/* Report content */}
-          <div className="px-4 sm:px-6 lg:px-8 py-6 max-w-7xl mx-auto">
+          <div className="px-4 sm:px-6 lg:px-8 py-6">
             <div className="text-sm text-slate-500 mb-2">
               Campaigns <span className="mx-1">›</span> Report
             </div>

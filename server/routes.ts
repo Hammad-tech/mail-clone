@@ -244,6 +244,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Campaign report API
+  app.get("/api/campaigns/:id/report", async (req, res) => {
+    try {
+      const { getCampaignReport } = await import("./campaign-report-api");
+      const report = getCampaignReport(req.params.id);
+      if (!report) {
+        return res.status(404).json({ message: "Campaign report not found" });
+      }
+      res.json(report);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch campaign report" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
