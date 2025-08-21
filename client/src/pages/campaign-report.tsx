@@ -359,11 +359,13 @@ export default function CampaignReportPage() {
         };
 
         // Create lookup map with ISO codes
-        const countryDataByISO = report.geo.reduce((acc: Record<string, number>, country) => {
-          const iso = countryNameToISO[country.name] || country.name;
-          acc[iso] = country.recipients;
-          return acc;
-        }, {});
+        const countryDataByISO: Record<string, number> = {};
+        report.geo.forEach(country => {
+          const iso = countryNameToISO[country.name];
+          if (iso) {
+            countryDataByISO[iso] = country.recipients;
+          }
+        });
 
         // Color scale using d3-scale for proper thresholds
         const colorScale = scaleThreshold<number, string>()
@@ -372,7 +374,8 @@ export default function CampaignReportPage() {
 
         // Function to get color based on recipient count
         const getCountryColor = (countryISO: string) => {
-          const count = countryDataByISO[countryISO] || 0;
+          const count = countryDataByISO[countryISO];
+          if (!count || count === 0) return "#f3f4f6"; // Light gray for no data
           return colorScale(count);
         };
 
@@ -401,19 +404,21 @@ export default function CampaignReportPage() {
                               key={geo.rsmKey}
                               geography={geo}
                               fill={fill}
-                              stroke="#C8DED2"
-                              strokeWidth={0.6}
+                              stroke="#ffffff"
+                              strokeWidth={0.5}
                               style={{
-                                default: { outline: "none" },
-                                hover: { 
+                                default: { 
                                   fill: fill,
+                                  outline: "none" 
+                                },
+                                hover: { 
+                                  fill: recipients > 0 ? "#059669" : fill,
                                   outline: "none",
-                                  cursor: "pointer",
-                                  filter: "brightness(0.95)"
+                                  cursor: recipients > 0 ? "pointer" : "default"
                                 },
                                 pressed: { 
-                                  outline: "none",
-                                  filter: "brightness(0.9)"
+                                  fill: fill,
+                                  outline: "none"
                                 }
                               }}
                               title={recipients > 0 ? `${countryName}: ${recipients} recipients` : countryName}
@@ -428,15 +433,15 @@ export default function CampaignReportPage() {
                   <div className="absolute bottom-4 left-4 bg-white p-3 rounded shadow text-xs border">
                     <div className="font-medium mb-2">Recipients:</div>
                     <div className="flex items-center gap-2 mb-1">
-                      <div className="w-3 h-3 rounded bg-green-600"></div>
+                      <div className="w-3 h-3 rounded" style={{ backgroundColor: "#059669" }}></div>
                       <span>1000+</span>
                     </div>
                     <div className="flex items-center gap-2 mb-1">
-                      <div className="w-3 h-3 rounded bg-green-500"></div>
+                      <div className="w-3 h-3 rounded" style={{ backgroundColor: "#10b981" }}></div>
                       <span>3+</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded bg-green-300"></div>
+                      <div className="w-3 h-3 rounded" style={{ backgroundColor: "#34d399" }}></div>
                       <span>2+</span>
                     </div>
                   </div>
