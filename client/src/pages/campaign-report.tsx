@@ -345,8 +345,73 @@ export default function CampaignReportPage() {
         return (
           <div className="grid md:grid-cols-3 gap-6">
             <div className="md:col-span-2">
-              <div className="h-[420px] border rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
-                Interactive Map (World Geography Data)
+              <div className="bg-white border rounded-lg p-4">
+                <h3 className="font-medium mb-4">Locations</h3>
+                <div className="h-[420px] bg-gray-50 rounded flex items-center justify-center relative overflow-hidden">
+                  {/* SVG World Map */}
+                  <svg viewBox="0 0 1000 500" className="w-full h-full">
+                    {/* North America - Dark Green (1000+ recipients) */}
+                    <g fill="#059669">
+                      {/* United States */}
+                      <path d="M150 200 L350 180 L380 220 L350 250 L320 280 L280 290 L240 285 L200 270 L160 250 Z" />
+                      {/* Canada */}
+                      <path d="M160 120 L380 100 L400 140 L380 180 L150 200 L140 160 Z" />
+                    </g>
+                    
+                    {/* Europe - Medium Green (3+ recipients) */}
+                    <g fill="#10b981">
+                      {/* UK */}
+                      <path d="M420 180 L440 170 L450 190 L435 200 Z" />
+                      {/* France */}
+                      <path d="M450 200 L470 190 L480 210 L465 220 Z" />
+                      {/* Italy */}
+                      <path d="M480 220 L490 210 L500 240 L485 250 Z" />
+                    </g>
+                    
+                    {/* Asia - Light Green (2+ recipients) */}
+                    <g fill="#34d399">
+                      {/* China/Asia */}
+                      <path d="M650 180 L750 170 L780 200 L760 230 L700 240 L650 220 Z" />
+                      {/* Singapore area */}
+                      <circle cx="720" cy="280" r="3" />
+                    </g>
+                    
+                    {/* Australia - Medium Green */}
+                    <g fill="#10b981">
+                      <path d="M750 350 L850 340 L870 370 L840 390 L780 385 L750 370 Z" />
+                    </g>
+                    
+                    {/* South America - Light Green */}
+                    <g fill="#34d399">
+                      <path d="M280 320 L320 310 L340 380 L320 450 L290 460 L270 420 L260 380 Z" />
+                    </g>
+                    
+                    {/* Other continents - Gray */}
+                    <g fill="#e5e7eb">
+                      {/* Africa */}
+                      <path d="M450 280 L550 270 L580 350 L560 420 L500 430 L470 400 L450 350 Z" />
+                      {/* Russia */}
+                      <path d="M500 120 L750 100 L780 150 L750 170 L650 180 L550 170 L500 140 Z" />
+                    </g>
+                  </svg>
+                  
+                  {/* Legend */}
+                  <div className="absolute bottom-4 left-4 bg-white p-3 rounded shadow text-xs">
+                    <div className="font-medium mb-2">Recipients:</div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <div className="w-3 h-3 bg-green-600 rounded"></div>
+                      <span>1000</span>
+                    </div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <div className="w-3 h-3 bg-green-500 rounded"></div>
+                      <span>3+</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 bg-green-300 rounded"></div>
+                      <span>2+</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <div className="bg-white border rounded-lg overflow-hidden">
