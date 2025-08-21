@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { Header } from "@/components/layout/header";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Button } from "@/components/ui/button";
@@ -251,7 +252,7 @@ export default function SubscribersPage() {
         <div className="divide-y divide-gray-200">
           {subscribersLoading ? (
             <div className="px-4 py-8 text-center text-gray-500">Loading subscribers...</div>
-          ) : subscribersData?.data && Array.isArray(subscribersData.data) && subscribersData.data.length > 0 ? (
+          ) : subscribersData?.data && subscribersData.data.length > 0 ? (
             subscribersData.data.map((subscriber: SubscriberData) => (
               <div key={subscriber.id} className="px-4 py-3 hover:bg-gray-50">
                 <div className="grid grid-cols-12 items-center">
@@ -355,53 +356,43 @@ export default function SubscribersPage() {
           <div className="text-center py-8 text-gray-500">Loading groups...</div>
         ) : groupsData && groupsData.length > 0 ? (
           groupsData.map((group: GroupData) => (
-            <div key={group.id} className="border border-gray-200 rounded-lg p-6">
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
+            <div key={group.id} className="border border-gray-200 rounded-lg overflow-hidden">
+              <div className="p-6">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="flex items-start gap-3">
                     <Checkbox />
-                    <h3 className="font-semibold text-gray-900">{group.name}</h3>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">{group.name}</h3>
+                      <p className="text-sm text-gray-500 mt-1">Created {group.description}</p>
+                    </div>
                   </div>
-                  <p className="text-sm text-gray-600 mb-4">Created {group.createdAt}</p>
-                  <Button variant="outline" size="sm">
-                    View group
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    <Button variant="outline" size="sm">
+                      View group
+                    </Button>
+                    <Button variant="outline" size="sm">
+                      More
+                      <ChevronDown className="h-4 w-4 ml-1" />
+                    </Button>
+                  </div>
                 </div>
-                
-                <div className="flex items-center gap-8">
-                  <div className="text-right">
-                    <div className="text-xs text-gray-500">Subscribers</div>
-                    <div className="text-lg font-semibold">{group.subscriberCount}</div>
+              </div>
+              
+              {/* Stats section with colored dividers matching the screenshot */}
+              <div className="border-t border-gray-200 bg-gray-50">
+                <div className="grid grid-cols-3">
+                  <div className="px-6 py-4 text-center">
+                    <div className="text-sm text-gray-500 mb-1">Subscribers</div>
+                    <div className="text-2xl font-bold text-gray-900">{group.subscriberCount}</div>
                   </div>
-                  
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-gray-500">Open rate</span>
-                      <span className="font-medium">{group.openRate}%</span>
-                    </div>
-                    <div className="w-16 h-1 bg-gray-200 rounded-full">
-                      <div 
-                        className="h-1 bg-gray-400 rounded-full" 
-                        style={{ width: `${group.openRate}%` }}
-                      />
-                    </div>
-                    
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-gray-500">Click rate</span>
-                      <span className="font-medium">{group.clickRate}%</span>
-                    </div>
-                    <div className="w-16 h-1 bg-gray-200 rounded-full">
-                      <div 
-                        className="h-1 bg-gray-400 rounded-full" 
-                        style={{ width: `${group.clickRate}%` }}
-                      />
-                    </div>
+                  <div className="px-6 py-4 text-center border-l border-green-200">
+                    <div className="text-sm text-gray-500 mb-1">Open rate</div>
+                    <div className="text-2xl font-bold text-gray-900">{Number(group.openRate).toFixed(0)}%</div>
                   </div>
-                  
-                  <Button variant="outline" size="sm">
-                    <MoreHorizontal className="h-4 w-4" />
-                    More
-                  </Button>
+                  <div className="px-6 py-4 text-center border-l border-blue-200">
+                    <div className="text-sm text-gray-500 mb-1">Click rate</div>
+                    <div className="text-2xl font-bold text-gray-900">{Number(group.clickRate).toFixed(0)}%</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -567,41 +558,31 @@ export default function SubscribersPage() {
 
       {/* Engagement and Environment Stats */}
       <div className="grid grid-cols-2 gap-8">
-        {/* Subscriber Engagement - Proper donut chart */}
+        {/* Subscriber Engagement */}
         <div>
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Subscriber engagement</h3>
           <div className="flex items-center gap-6">
-            <div className="relative w-32 h-32">
-              <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 100 100">
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  stroke="#e5e7eb"
-                  strokeWidth="20"
-                  fill="transparent"
-                />
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  stroke="#9ca3af"
-                  strokeWidth="20"
-                  fill="transparent"
-                  strokeDasharray={`${7.21 * 2.51} ${(92.79) * 2.51}`}
-                  strokeDashoffset="0"
-                />
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  stroke="#d1d5db"
-                  strokeWidth="20"
-                  fill="transparent"
-                  strokeDasharray={`${92.79 * 2.51} ${7.21 * 2.51}`}
-                  strokeDashoffset={`-${7.21 * 2.51}`}
-                />
-              </svg>
+            <div className="w-32 h-32">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={[
+                      { name: 'Read never', value: 92.79, color: '#d1d5db' },
+                      { name: 'Read sometimes', value: 0, color: '#9ca3af' },
+                      { name: 'Read often', value: 7.21, color: '#6b7280' }
+                    ]}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={30}
+                    outerRadius={60}
+                    dataKey="value"
+                  >
+                    <Cell fill="#d1d5db" />
+                    <Cell fill="#9ca3af" />
+                    <Cell fill="#6b7280" />
+                  </Pie>
+                </PieChart>
+              </ResponsiveContainer>
             </div>
             <div className="space-y-2">
               <div className="flex items-center gap-2">
@@ -623,51 +604,31 @@ export default function SubscribersPage() {
           </div>
         </div>
 
-        {/* Reading Environment - Proper donut chart */}
+        {/* Reading Environment */}
         <div>
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Reading environment</h3>
           <div className="flex items-center gap-6">
-            <div className="relative w-32 h-32">
-              <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 100 100">
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  stroke="#e5e7eb"
-                  strokeWidth="20"
-                  fill="transparent"
-                />
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  stroke="#059669"
-                  strokeWidth="20"
-                  fill="transparent"
-                  strokeDasharray={`${95.72 * 2.51} ${4.28 * 2.51}`}
-                  strokeDashoffset="0"
-                />
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  stroke="#10b981"
-                  strokeWidth="20"
-                  fill="transparent"
-                  strokeDasharray={`${3.66 * 2.51} ${96.34 * 2.51}`}
-                  strokeDashoffset={`-${95.72 * 2.51}`}
-                />
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  stroke="#6ee7b7"
-                  strokeWidth="20"
-                  fill="transparent"
-                  strokeDasharray={`${0.62 * 2.51} ${99.38 * 2.51}`}
-                  strokeDashoffset={`-${(95.72 + 3.66) * 2.51}`}
-                />
-              </svg>
+            <div className="w-32 h-32">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={[
+                      { name: 'Webmail', value: 95.72, color: '#059669' },
+                      { name: 'Desktop', value: 3.66, color: '#10b981' },
+                      { name: 'Mobile', value: 0.62, color: '#6ee7b7' }
+                    ]}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={30}
+                    outerRadius={60}
+                    dataKey="value"
+                  >
+                    <Cell fill="#059669" />
+                    <Cell fill="#10b981" />
+                    <Cell fill="#6ee7b7" />
+                  </Pie>
+                </PieChart>
+              </ResponsiveContainer>
             </div>
             <div className="space-y-2">
               <div className="flex items-center gap-2">
