@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import { LinkRow } from "@shared/campaign-report-types";
 
 export default function LinkActivityTable({ rows }: { rows: LinkRow[] }) {
+  const safeRows = rows || [];
   const handleUniqueClicksClick = (linkUrl: string) => {
     // Navigate to link details page
     const campaignId = window.location.pathname.split('/')[2];
@@ -19,7 +20,7 @@ export default function LinkActivityTable({ rows }: { rows: LinkRow[] }) {
         </tr>
       </thead>
       <tbody>
-        {rows.map((row, i) => (
+        {safeRows.map((row, i) => (
           <tr key={i} className={`${i % 2 === 1 ? 'bg-gray-50' : 'bg-white'}`}>
             <td className="py-2 px-2 text-green-600 hover:text-green-800 cursor-pointer">
               {row.label}

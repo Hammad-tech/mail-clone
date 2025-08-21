@@ -9,6 +9,7 @@ import { CampaignHeader } from "@/components/campaign/campaign-header";
 
 interface LinkActivityData {
   campaignId: string;
+  campaignName: string;
   linkUrl: string;
   linkLabel: string;
   totalClicks: number;
@@ -87,7 +88,7 @@ export default function LinkActivityPage() {
 
         <CampaignHeader 
           campaignId={params?.campaignId || ''}
-          campaignName="Home Renovation"
+          campaignName={linkActivity?.campaignName || "Home Renovation"}
           sentDate="2025-04-03 19:14:05"
           activeTab="link-activity"
         />

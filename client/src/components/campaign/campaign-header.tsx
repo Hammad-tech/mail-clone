@@ -48,14 +48,18 @@ export function CampaignHeader({ campaignId, campaignName, sentDate, activeTab }
         >
           View email
         </Link>
-        <span className="pb-2 text-slate-600 hover:text-blue-600 cursor-pointer">Subscriber activity</span>
+        <span className={`pb-2 cursor-pointer ${activeTab === 'subscriber-activity' ? 'text-blue-600 border-b-2 border-blue-600 font-medium' : 'text-slate-600 hover:text-blue-600'}`}>
+          Subscriber activity
+        </span>
         <Link 
           href={`/campaign-report/${campaignId}/link-activity`} 
           className={`pb-2 ${activeTab === 'link-activity' ? 'text-blue-600 border-b-2 border-blue-600 font-medium' : 'text-slate-600 hover:text-blue-600'}`}
         >
           Link activity
         </Link>
-        <span className="pb-2 text-slate-600 hover:text-blue-600 cursor-pointer">Location data</span>
+        <span className={`pb-2 cursor-pointer ${activeTab === 'location-data' ? 'text-blue-600 border-b-2 border-blue-600 font-medium' : 'text-slate-600 hover:text-blue-600'}`}>
+          Location data
+        </span>
       </div>
     </div>
   );
