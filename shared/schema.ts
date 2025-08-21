@@ -75,6 +75,85 @@ export const campaignPerformance = pgTable("campaign_performance", {
   spamRate: decimal("spam_rate", { precision: 5, scale: 2 }).default("0.00"),
 });
 
+export const segments = pgTable("segments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  description: text("description"),
+  subscriberCount: integer("subscriber_count").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const groups = pgTable("groups", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  description: text("description"),
+  subscriberCount: integer("subscriber_count").default(0),
+  openRate: decimal("open_rate", { precision: 5, scale: 2 }).default("0.00"),
+  clickRate: decimal("click_rate", { precision: 5, scale: 2 }).default("0.00"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const subscriberFields = pgTable("subscriber_fields", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  type: text("type").notNull().default("TEXT"), // TEXT, NUMBER, DATE
+  tag: text("tag").notNull(),
+  required: boolean("required").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const subscriberStats = pgTable("subscriber_stats", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  avgOpenRate: decimal("avg_open_rate", { precision: 5, scale: 2 }).default("0.00"),
+  avgClickRate: decimal("avg_click_rate", { precision: 5, scale: 2 }).default("0.00"),
+  newSubscribersMonth: integer("new_subscribers_month").default(0),
+  avgUnsubscribes: integer("avg_unsubscribes").default(0),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const subscriberActivity = pgTable("subscriber_activity", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  subscriberId: varchar("subscriber_id").notNull(),
+  campaignId: varchar("campaign_id"),
+  type: text("type").notNull(), // sent, opened, clicked, unsubscribed
+  timestamp: timestamp("timestamp").defaultNow(),
+  location: text("location"),
+});
+
+export const subscriberImportHistory = pgTable("subscriber_import_history", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  fileName: text("file_name").notNull(),
+  totalSubscribers: integer("total_subscribers").default(0),
+  subscribersAdded: integer("subscribers_added").default(0),
+  importedAt: timestamp("imported_at").defaultNow(),
+});
+
+export const emailDomainStats = pgTable("email_domain_stats", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  domain: text("domain").notNull(),
+  count: integer("count").default(0),
+  percentage: decimal("percentage", { precision: 5, scale: 2 }).default("0.00"),
+});
+
+export const emailClientStats = pgTable("email_client_stats", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  client: text("client").notNull(),
+  count: integer("count").default(0),
+  percentage: decimal("percentage", { precision: 5, scale: 2 }).default("0.00"),
+});
+
+export const readingEnvironmentStats = pgTable("reading_environment_stats", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  environment: text("environment").notNull(), // Webmail, Desktop, Mobile
+  percentage: decimal("percentage", { precision: 5, scale: 2 }).default("0.00"),
+});
+
+export const subscriberEngagementStats = pgTable("subscriber_engagement_stats", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  engagementLevel: text("engagement_level").notNull(), // Read never, Read sometimes, Read often
+  percentage: decimal("percentage", { precision: 5, scale: 2 }).default("0.00"),
+});
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
@@ -104,6 +183,52 @@ export const insertCampaignPerformanceSchema = createInsertSchema(campaignPerfor
   id: true,
 });
 
+export const insertSegmentSchema = createInsertSchema(segments).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertGroupSchema = createInsertSchema(groups).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertSubscriberFieldSchema = createInsertSchema(subscriberFields).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertSubscriberStatsSchema = createInsertSchema(subscriberStats).omit({
+  id: true,
+  updatedAt: true,
+});
+
+export const insertSubscriberActivitySchema = createInsertSchema(subscriberActivity).omit({
+  id: true,
+  timestamp: true,
+});
+
+export const insertSubscriberImportHistorySchema = createInsertSchema(subscriberImportHistory).omit({
+  id: true,
+  importedAt: true,
+});
+
+export const insertEmailDomainStatsSchema = createInsertSchema(emailDomainStats).omit({
+  id: true,
+});
+
+export const insertEmailClientStatsSchema = createInsertSchema(emailClientStats).omit({
+  id: true,
+});
+
+export const insertReadingEnvironmentStatsSchema = createInsertSchema(readingEnvironmentStats).omit({
+  id: true,
+});
+
+export const insertSubscriberEngagementStatsSchema = createInsertSchema(subscriberEngagementStats).omit({
+  id: true,
+});
+
 // Types
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -122,3 +247,33 @@ export type InsertSubscriberGrowth = z.infer<typeof insertSubscriberGrowthSchema
 
 export type CampaignPerformance = typeof campaignPerformance.$inferSelect;
 export type InsertCampaignPerformance = z.infer<typeof insertCampaignPerformanceSchema>;
+
+export type Segment = typeof segments.$inferSelect;
+export type InsertSegment = z.infer<typeof insertSegmentSchema>;
+
+export type Group = typeof groups.$inferSelect;
+export type InsertGroup = z.infer<typeof insertGroupSchema>;
+
+export type SubscriberField = typeof subscriberFields.$inferSelect;
+export type InsertSubscriberField = z.infer<typeof insertSubscriberFieldSchema>;
+
+export type SubscriberStats = typeof subscriberStats.$inferSelect;
+export type InsertSubscriberStats = z.infer<typeof insertSubscriberStatsSchema>;
+
+export type SubscriberActivity = typeof subscriberActivity.$inferSelect;
+export type InsertSubscriberActivity = z.infer<typeof insertSubscriberActivitySchema>;
+
+export type SubscriberImportHistory = typeof subscriberImportHistory.$inferSelect;
+export type InsertSubscriberImportHistory = z.infer<typeof insertSubscriberImportHistorySchema>;
+
+export type EmailDomainStats = typeof emailDomainStats.$inferSelect;
+export type InsertEmailDomainStats = z.infer<typeof insertEmailDomainStatsSchema>;
+
+export type EmailClientStats = typeof emailClientStats.$inferSelect;
+export type InsertEmailClientStats = z.infer<typeof insertEmailClientStatsSchema>;
+
+export type ReadingEnvironmentStats = typeof readingEnvironmentStats.$inferSelect;
+export type InsertReadingEnvironmentStats = z.infer<typeof insertReadingEnvironmentStatsSchema>;
+
+export type SubscriberEngagementStats = typeof subscriberEngagementStats.$inferSelect;
+export type InsertSubscriberEngagementStats = z.infer<typeof insertSubscriberEngagementStatsSchema>;

@@ -1,265 +1,906 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Sidebar } from "@/components/layout/sidebar";
-import { MobileNav } from "@/components/layout/mobile-nav";
+import { useQuery } from "@tanstack/react-query";
 import { Header } from "@/components/layout/header";
+import { Sidebar } from "@/components/layout/sidebar";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
-import { Plus, Users, Search, Mail, Trash2 } from "lucide-react";
-import { apiRequest } from "@/lib/queryClient";
-import { useToast } from "@/hooks/use-toast";
-import type { Subscriber } from "@shared/schema";
+import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
+import { 
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { 
+  ChevronDown, 
+  Search, 
+  Filter,
+  Users,
+  Plus,
+  MoreHorizontal,
+  Eye,
+  Calendar,
+  ChevronLeft,
+  ChevronRight
+} from "lucide-react";
+import { cn } from "@/lib/utils";
 
-export default function Subscribers() {
-  const { toast } = useToast();
-  const queryClient = useQueryClient();
-  const [page, setPage] = useState(0);
+type TabType = "all" | "segments" | "groups" | "fields" | "stats" | "cleanup" | "history";
+
+interface SubscriberData {
+  id: string;
+  email: string;
+  sent: number;
+  opens: number;
+  clicks: number;
+  subscribed: string;
+  location?: string;
+}
+
+interface GroupData {
+  id: string;
+  name: string;
+  description: string;
+  subscriberCount: number;
+  openRate: number;
+  clickRate: number;
+  createdAt: string;
+}
+
+interface FieldData {
+  id: string;
+  name: string;
+  type: string;
+  tag: string;
+  actions: string;
+}
+
+interface StatsData {
+  avgOpenRate: string;
+  avgClickRate: string;
+  newSubscribers: string;
+  avgUnsubscribes: number;
+  listGrowth: Array<{ month: string; value: number }>;
+  engagementStats: Array<{ label: string; percentage: number; color: string }>;
+  readingEnvironment: Array<{ label: string; percentage: number; color: string }>;
+  topDomains: Array<{ domain: string; count: number; percentage: string }>;
+  topEmailClients: Array<{ client: string; count: number; percentage: string }>;
+}
+
+export default function SubscribersPage() {
+  const [activeTab, setActiveTab] = useState<TabType>("all");
+  const [showingFilter, setShowingFilter] = useState("Active");
   const [searchTerm, setSearchTerm] = useState("");
-  const limit = 20;
+  const [selectedSubscribers, setSelectedSubscribers] = useState<string[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const { data: subscribers = [], isLoading } = useQuery<Subscriber[]>({
-    queryKey: ["/api/subscribers", { limit, offset: page * limit }]
-  });
+  // Fetch subscriber data based on active tab
+  const { data: subscribersData, isLoading: subscribersLoading } = useQuery({
+    queryKey: ["/api/subscribers", activeTab, showingFilter, searchTerm, currentPage],
+    enabled: activeTab === "all",
+  }) as { data: { data: SubscriberData[] } | undefined; isLoading: boolean };
 
-  const { data: subscriberCount } = useQuery<{ count: number }>({
-    queryKey: ["/api/subscribers/count"]
-  });
+  const { data: segmentsData, isLoading: segmentsLoading } = useQuery({
+    queryKey: ["/api/segments"],
+    enabled: activeTab === "segments",
+  }) as { data: any[] | undefined; isLoading: boolean };
 
-  const deleteSubscriberMutation = useMutation({
-    mutationFn: async (id: string) => {
-      return await apiRequest("DELETE", `/api/subscribers/${id}`);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/subscribers"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/subscribers/count"] });
-      toast({
-        title: "Subscriber deleted",
-        description: "The subscriber has been successfully removed.",
-      });
-    },
-    onError: () => {
-      toast({
-        title: "Error",
-        description: "Failed to delete the subscriber.",
-        variant: "destructive",
-      });
-    },
-  });
+  const { data: groupsData, isLoading: groupsLoading } = useQuery({
+    queryKey: ["/api/groups"],
+    enabled: activeTab === "groups",
+  }) as { data: GroupData[] | undefined; isLoading: boolean };
 
-  const filteredSubscribers = subscribers.filter(subscriber =>
-    subscriber.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    (subscriber.firstName && subscriber.firstName.toLowerCase().includes(searchTerm.toLowerCase())) ||
-    (subscriber.lastName && subscriber.lastName.toLowerCase().includes(searchTerm.toLowerCase()))
-  );
+  const { data: fieldsData, isLoading: fieldsLoading } = useQuery({
+    queryKey: ["/api/subscriber-fields"],
+    enabled: activeTab === "fields",
+  }) as { data: FieldData[] | undefined; isLoading: boolean };
 
-  const formatDate = (date: string | null) => {
-    if (!date) return "Unknown";
-    return new Date(date).toLocaleDateString();
+  const { data: statsData, isLoading: statsLoading } = useQuery({
+    queryKey: ["/api/subscriber-stats"],
+    enabled: activeTab === "stats",
+  }) as { data: StatsData | undefined; isLoading: boolean };
+
+  const { data: cleanupData, isLoading: cleanupLoading } = useQuery({
+    queryKey: ["/api/subscribers/cleanup"],
+    enabled: activeTab === "cleanup",
+  }) as { data: { count: number } | undefined; isLoading: boolean };
+
+  const { data: historyData, isLoading: historyLoading } = useQuery({
+    queryKey: ["/api/subscriber-history"],
+    enabled: activeTab === "history",
+  }) as { data: any[] | undefined; isLoading: boolean };
+
+  const { data: subscriberCount } = useQuery({
+    queryKey: ["/api/subscribers/count"],
+  }) as { data: { count: string } | undefined };
+
+  const tabs = [
+    { id: "all", label: "All subscribers", count: subscriberCount?.count },
+    { id: "segments", label: "Segments" },
+    { id: "groups", label: "Groups" },
+    { id: "fields", label: "Fields" },
+    { id: "stats", label: "Stats" },
+    { id: "cleanup", label: "Clean up inactive" },
+    { id: "history", label: "History" },
+  ];
+
+  const handleSelectSubscriber = (subscriberId: string, checked: boolean) => {
+    setSelectedSubscribers(prev => 
+      checked 
+        ? [...prev, subscriberId]
+        : prev.filter(id => id !== subscriberId)
+    );
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "active": return "bg-green-100 text-green-800";
-      case "unsubscribed": return "bg-red-100 text-red-800";
-      default: return "bg-gray-100 text-gray-800";
+  const handleSelectAll = (checked: boolean) => {
+    if (checked && subscribersData?.data) {
+      setSelectedSubscribers(subscribersData.data.map((s: SubscriberData) => s.id));
+    } else {
+      setSelectedSubscribers([]);
     }
   };
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen max-h-screen flex bg-gray-100">
-        <Sidebar />
-        <div className="flex flex-col flex-1 overflow-y-auto">
-          <Header title="Subscribers" />
-          <main className="flex-1 p-6 bg-gray-50">
-            <div className="space-y-4">
-              {[1, 2, 3, 4, 5].map((i) => (
-                <Card key={i}>
-                  <CardContent className="p-4">
-                    <div className="flex items-center space-x-4">
-                      <Skeleton className="w-10 h-10 rounded-full" />
-                      <div className="flex-1 space-y-2">
-                        <Skeleton className="h-4 w-1/3" />
-                        <Skeleton className="h-3 w-1/4" />
-                      </div>
-                      <Skeleton className="h-6 w-16" />
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </main>
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case "all":
+        return renderAllSubscribers();
+      case "segments":
+        return renderSegments();
+      case "groups":
+        return renderGroups();
+      case "fields":
+        return renderFields();
+      case "stats":
+        return renderStats();
+      case "cleanup":
+        return renderCleanup();
+      case "history":
+        return renderHistory();
+      default:
+        return null;
+    }
+  };
+
+  const renderAllSubscribers = () => (
+    <div className="space-y-6">
+      {/* Filter Controls */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <Select value="filter" onValueChange={() => {}}>
+            <SelectTrigger className="w-[200px] h-8">
+              <SelectValue placeholder="Choose a filter" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="filter">Choose a filter</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
-        <MobileNav />
       </div>
-    );
-  }
 
-  return (
-    <div className="min-h-screen max-h-screen flex bg-gray-100">
-      <Sidebar />
-      
-      <div className="flex flex-col flex-1 overflow-y-auto">
-        <Header title="Subscribers" />
-        
-        <main className="flex-1 p-6 bg-gray-50">
-          
-          {/* Header Actions */}
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900">Subscribers</h2>
-              <p className="text-gray-600 mt-1">
-                {subscriberCount?.count?.toLocaleString() || "0"} total subscribers
-              </p>
-            </div>
-            <Button className="bg-brand text-white hover:bg-brand-dark">
-              <Plus className="w-4 h-4 mr-2" />
-              Add Subscriber
-            </Button>
+      {/* Subscriber Count and Controls */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className="text-sm text-gray-600">
+            Showing <span className="font-medium">{showingFilter}</span> subscribers
           </div>
+          <div className="text-2xl font-bold">
+            {subscriberCount?.count || "0"}
+          </div>
+        </div>
+        
+        <div className="flex items-center gap-3">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+            <Input
+              placeholder="Search by email, name, or campaign"
+              className="pl-10 w-64 h-8"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+        </div>
+      </div>
 
-          {/* Search Bar */}
-          <div className="mb-6">
-            <div className="relative max-w-md">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-              <Input
-                placeholder="Search subscribers..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
+      {/* Actions Row */}
+      <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+        <Select value="actions" onValueChange={() => {}}>
+          <SelectTrigger className="w-[120px] h-8">
+            <SelectValue placeholder="Actions" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="actions">Actions</SelectItem>
+          </SelectContent>
+        </Select>
+
+        <Select value="columns" onValueChange={() => {}}>
+          <SelectTrigger className="w-[140px] h-8">
+            <SelectValue placeholder="Toggle columns" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="columns">Toggle columns</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      {/* Subscribers Table */}
+      <div className="border border-gray-200 rounded-lg overflow-hidden">
+        <div className="bg-gray-50 px-4 py-3 border-b border-gray-200">
+          <div className="grid grid-cols-12 items-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <div className="col-span-1">
+              <Checkbox 
+                checked={selectedSubscribers.length > 0}
+                onCheckedChange={(checked) => handleSelectAll(!!checked)}
               />
             </div>
+            <div className="col-span-4">Subscriber</div>
+            <div className="col-span-1 text-center">Sent</div>
+            <div className="col-span-1 text-center">Opens</div>
+            <div className="col-span-1 text-center">Clicks</div>
+            <div className="col-span-2">
+              <div className="flex items-center gap-1">
+                Subscribed
+                <ChevronDown className="h-3 w-3" />
+              </div>
+            </div>
+            <div className="col-span-2">Location</div>
           </div>
+        </div>
 
-          {/* Subscribers List */}
-          <div className="space-y-4">
-            {filteredSubscribers.length === 0 ? (
-              <Card>
-                <CardContent className="p-8 text-center">
-                  <Users className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                    {searchTerm ? "No subscribers found" : "No subscribers yet"}
-                  </h3>
-                  <p className="text-gray-600 mb-4">
-                    {searchTerm 
-                      ? "Try adjusting your search terms to find what you're looking for."
-                      : "Start building your subscriber list by adding your first subscriber."
-                    }
-                  </p>
-                  {!searchTerm && (
-                    <Button className="bg-brand text-white hover:bg-brand-dark">
-                      <Plus className="w-4 h-4 mr-2" />
-                      Add Your First Subscriber
-                    </Button>
-                  )}
-                </CardContent>
-              </Card>
-            ) : (
-              <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full divide-y divide-gray-200">
-                    <thead className="bg-gray-50">
-                      <tr>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                          Subscriber
-                        </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                          Status
-                        </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                          Subscribed
-                        </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                          Actions
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="bg-white divide-y divide-gray-200">
-                      {filteredSubscribers.map((subscriber) => (
-                        <tr key={subscriber.id} className="hover:bg-gray-50">
-                          <td className="px-6 py-4 whitespace-nowrap">
-                            <div className="flex items-center space-x-3">
-                              <div className="w-10 h-10 bg-brand text-white rounded-full flex items-center justify-center font-medium text-sm">
-                                {subscriber.firstName 
-                                  ? subscriber.firstName.charAt(0).toUpperCase()
-                                  : subscriber.email.charAt(0).toUpperCase()
-                                }
-                              </div>
-                              <div>
-                                <div className="text-sm font-medium text-gray-900">
-                                  {subscriber.firstName || subscriber.lastName 
-                                    ? `${subscriber.firstName || ""} ${subscriber.lastName || ""}`.trim()
-                                    : "Unknown Name"
-                                  }
-                                </div>
-                                <div className="text-sm text-gray-500 flex items-center">
-                                  <Mail className="w-3 h-3 mr-1" />
-                                  {subscriber.email}
-                                </div>
-                              </div>
-                            </div>
-                          </td>
-                          <td className="px-6 py-4 whitespace-nowrap">
-                            <Badge className={getStatusColor(subscriber.status)}>
-                              {subscriber.status}
-                            </Badge>
-                          </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            {formatDate(subscriber.subscribedAt ? subscriber.subscribedAt.toString() : null)}
-                          </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                            <div className="flex items-center space-x-2">
-                              <Button variant="outline" size="sm">
-                                Edit
-                              </Button>
-                              <Button 
-                                variant="outline" 
-                                size="sm"
-                                onClick={() => deleteSubscriberMutation.mutate(subscriber.id)}
-                                disabled={deleteSubscriberMutation.isPending}
-                                className="text-red-600 hover:text-red-700"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </Button>
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+        <div className="divide-y divide-gray-200">
+          {subscribersLoading ? (
+            <div className="px-4 py-8 text-center text-gray-500">Loading subscribers...</div>
+          ) : subscribersData?.data?.length > 0 ? (
+            subscribersData.data.map((subscriber: SubscriberData) => (
+              <div key={subscriber.id} className="px-4 py-3 hover:bg-gray-50">
+                <div className="grid grid-cols-12 items-center">
+                  <div className="col-span-1">
+                    <Checkbox 
+                      checked={selectedSubscribers.includes(subscriber.id)}
+                      onCheckedChange={(checked) => handleSelectSubscriber(subscriber.id, !!checked)}
+                    />
+                  </div>
+                  <div className="col-span-4">
+                    <div className="text-sm text-green-600 hover:text-green-800 cursor-pointer">
+                      {subscriber.email}
+                    </div>
+                  </div>
+                  <div className="col-span-1 text-center text-sm text-gray-900">
+                    {subscriber.sent}
+                  </div>
+                  <div className="col-span-1 text-center text-sm text-gray-900">
+                    {subscriber.opens}
+                  </div>
+                  <div className="col-span-1 text-center text-sm text-gray-900">
+                    {subscriber.clicks}
+                  </div>
+                  <div className="col-span-2 text-sm text-gray-600">
+                    {subscriber.subscribed}
+                  </div>
+                  <div className="col-span-2 text-sm text-gray-600">
+                    {subscriber.location || ""}
+                  </div>
                 </div>
               </div>
-            )}
-          </div>
-
-          {/* Pagination */}
-          {filteredSubscribers.length >= limit && (
-            <div className="flex items-center justify-center space-x-4 mt-8">
-              <Button 
-                variant="outline" 
-                disabled={page === 0}
-                onClick={() => setPage(p => Math.max(0, p - 1))}
-              >
-                Previous
-              </Button>
-              <span className="text-sm text-gray-600">Page {page + 1}</span>
-              <Button 
-                variant="outline" 
-                disabled={filteredSubscribers.length < limit}
-                onClick={() => setPage(p => p + 1)}
-              >
-                Next
-              </Button>
-            </div>
+            ))
+          ) : (
+            <div className="px-4 py-8 text-center text-gray-500">No subscribers found</div>
           )}
-
-        </main>
+        </div>
       </div>
 
-      <MobileNav />
+      {/* Pagination */}
+      <div className="flex items-center justify-between">
+        <div className="text-sm text-gray-700">
+          Showing 1 to 50 of {subscriberCount?.count || 0} results
+        </div>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" disabled>
+            <ChevronLeft className="h-4 w-4" />
+            Previous
+          </Button>
+          <Button variant="outline" size="sm">
+            Next
+            <ChevronRight className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderSegments = () => (
+    <div className="flex flex-col items-center justify-center py-16">
+      <div className="text-center space-y-4 max-w-md">
+        <h2 className="text-xl font-semibold text-gray-900">You don't have any segments</h2>
+        <p className="text-gray-600">
+          Segments are dynamic lists of your subscribers based on their attributes and behaviors.
+        </p>
+        <Button className="bg-green-600 hover:bg-green-700 text-white">
+          Create segment
+        </Button>
+      </div>
+    </div>
+  );
+
+  const renderGroups = () => (
+    <div className="space-y-6">
+      {/* Controls */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <Button variant="outline" size="sm">
+            Select all
+          </Button>
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+            <Input
+              placeholder="Search group"
+              className="pl-10 w-64 h-8"
+            />
+          </div>
+          <Select defaultValue="date">
+            <SelectTrigger className="w-[120px] h-8">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="date">Date created</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      {/* Groups List */}
+      <div className="space-y-4">
+        {groupsLoading ? (
+          <div className="text-center py-8 text-gray-500">Loading groups...</div>
+        ) : groupsData && groupsData.length > 0 ? (
+          groupsData.map((group: GroupData) => (
+            <div key={group.id} className="border border-gray-200 rounded-lg p-6">
+              <div className="flex items-start justify-between">
+                <div className="flex-1">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Checkbox />
+                    <h3 className="font-semibold text-gray-900">{group.name}</h3>
+                  </div>
+                  <p className="text-sm text-gray-600 mb-4">Created {group.createdAt}</p>
+                  <Button variant="outline" size="sm">
+                    View group
+                  </Button>
+                </div>
+                
+                <div className="flex items-center gap-8">
+                  <div className="text-right">
+                    <div className="text-xs text-gray-500">Subscribers</div>
+                    <div className="text-lg font-semibold">{group.subscriberCount}</div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-gray-500">Open rate</span>
+                      <span className="font-medium">{group.openRate}%</span>
+                    </div>
+                    <div className="w-16 h-1 bg-gray-200 rounded-full">
+                      <div 
+                        className="h-1 bg-gray-400 rounded-full" 
+                        style={{ width: `${group.openRate}%` }}
+                      />
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-gray-500">Click rate</span>
+                      <span className="font-medium">{group.clickRate}%</span>
+                    </div>
+                    <div className="w-16 h-1 bg-gray-200 rounded-full">
+                      <div 
+                        className="h-1 bg-gray-400 rounded-full" 
+                        style={{ width: `${group.clickRate}%` }}
+                      />
+                    </div>
+                  </div>
+                  
+                  <Button variant="outline" size="sm">
+                    <MoreHorizontal className="h-4 w-4" />
+                    More
+                  </Button>
+                </div>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="text-center py-8 text-gray-500">No groups found</div>
+        )}
+      </div>
+
+      {/* Pagination */}
+      <div className="flex items-center justify-between">
+        <div className="text-sm text-gray-700">
+          Showing 1 to 2 of 2 results
+        </div>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" disabled>
+            Previous
+          </Button>
+          <Button variant="outline" size="sm" disabled>
+            Next
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderFields = () => (
+    <div className="space-y-6">
+      {/* Controls */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <Button variant="outline" size="sm">
+            Select all
+          </Button>
+          <Select defaultValue="field-name">
+            <SelectTrigger className="w-[120px] h-8">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="field-name">Field name</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      {/* Fields Table */}
+      <div className="border border-gray-200 rounded-lg overflow-hidden">
+        <div className="bg-gray-50 px-4 py-3 border-b border-gray-200">
+          <div className="grid grid-cols-12 items-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <div className="col-span-3">Name</div>
+            <div className="col-span-2">Type</div>
+            <div className="col-span-3">Tag</div>
+            <div className="col-span-4">Actions</div>
+          </div>
+        </div>
+
+        <div className="divide-y divide-gray-200">
+          {fieldsLoading ? (
+            <div className="px-4 py-8 text-center text-gray-500">Loading fields...</div>
+          ) : fieldsData && fieldsData.length > 0 ? (
+            fieldsData.map((field: FieldData) => (
+              <div key={field.id} className="px-4 py-3 hover:bg-gray-50">
+                <div className="grid grid-cols-12 items-center">
+                  <div className="col-span-3 text-sm font-medium text-gray-900">
+                    {field.name}
+                  </div>
+                  <div className="col-span-2">
+                    <Badge variant="secondary" className="text-xs">
+                      {field.type}
+                    </Badge>
+                  </div>
+                  <div className="col-span-3">
+                    <code className="text-xs bg-gray-100 px-2 py-1 rounded text-gray-700">
+                      {field.tag}
+                    </code>
+                  </div>
+                  <div className="col-span-4 text-sm text-gray-600">
+                    {field.actions}
+                  </div>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="px-4 py-8 text-center text-gray-500">No fields found</div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderStats = () => (
+    <div className="space-y-8">
+      {/* Showing Selector */}
+      <div className="flex items-center gap-2">
+        <span className="text-sm text-gray-700">Showing</span>
+        <Select defaultValue="all-subscribers">
+          <SelectTrigger className="w-[160px] h-8">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all-subscribers">All Subscribers</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      {/* Key Metrics */}
+      <div className="grid grid-cols-4 gap-8">
+        <div>
+          <div className="text-sm text-gray-600 mb-1">Avg open rate</div>
+          <div className="text-2xl font-bold text-gray-900">7.21%</div>
+        </div>
+        <div>
+          <div className="text-sm text-gray-600 mb-1">Avg click rate</div>
+          <div className="text-2xl font-bold text-gray-900">0.25%</div>
+        </div>
+        <div>
+          <div className="text-sm text-gray-600 mb-1">Avg new subscribers</div>
+          <div className="text-2xl font-bold text-gray-900">25,713</div>
+          <div className="text-xs text-gray-500">per month</div>
+        </div>
+        <div>
+          <div className="text-sm text-gray-600 mb-1">Avg unsubscribes</div>
+          <div className="text-2xl font-bold text-gray-900">32</div>
+          <div className="text-xs text-gray-500">per month</div>
+        </div>
+      </div>
+
+      {/* List Growth Chart */}
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">List growth</h3>
+        <div className="bg-white border border-gray-200 rounded-lg p-6">
+          <div className="flex items-end justify-between h-64 gap-4">
+            {["March", "April", "May", "June", "July", "August"].map((month) => (
+              <div key={month} className="flex-1 flex flex-col items-center">
+                <div className="w-full bg-green-500 rounded-t-sm" style={{ height: "200px" }} />
+                <div className="text-xs text-gray-600 mt-2">{month}</div>
+                <div className="text-xs text-gray-500">2025</div>
+              </div>
+            ))}
+          </div>
+          <div className="flex justify-between text-xs text-gray-500 mt-4">
+            <span>0</span>
+            <span>5k</span>
+            <span>10k</span>
+            <span>15k</span>
+            <span>20k</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Engagement and Environment Stats */}
+      <div className="grid grid-cols-2 gap-8">
+        {/* Subscriber Engagement */}
+        <div>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Subscriber engagement</h3>
+          <div className="flex items-center gap-6">
+            <div className="w-32 h-32 rounded-full bg-gray-200 relative">
+              <div className="absolute inset-4 rounded-full bg-gray-300"></div>
+              <div className="absolute inset-6 rounded-full bg-gray-400"></div>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-gray-200"></div>
+                <span className="text-sm">Read never</span>
+                <span className="text-sm font-medium">92.79%</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-gray-300"></div>
+                <span className="text-sm">Read sometimes</span>
+                <span className="text-sm font-medium">0%</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-gray-400"></div>
+                <span className="text-sm">Read often</span>
+                <span className="text-sm font-medium">7.21%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Reading Environment */}
+        <div>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Reading environment</h3>
+          <div className="flex items-center gap-6">
+            <div className="w-32 h-32 rounded-full bg-green-600 relative">
+              <div className="absolute inset-2 rounded-full bg-green-500"></div>
+              <div className="absolute inset-8 rounded-full bg-green-300"></div>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-green-600"></div>
+                <span className="text-sm">Webmail</span>
+                <span className="text-sm font-medium">95.72%</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                <span className="text-sm">Desktop</span>
+                <span className="text-sm font-medium">3.66%</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-green-300"></div>
+                <span className="text-sm">Mobile</span>
+                <span className="text-sm font-medium">0.62%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Domain and Client Stats */}
+      <div className="grid grid-cols-2 gap-8">
+        {/* Top Domains */}
+        <div>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Top domains</h3>
+          <div className="space-y-3">
+            {[
+              { domain: "gmail.com", count: 12336, percentage: "47.98%" },
+              { domain: "yahoo.com", count: 6722, percentage: "26.14%" },
+              { domain: "aol.com", count: 2375, percentage: "9.24%" },
+              { domain: "hotmail.com", count: 1694, percentage: "6.59%" },
+              { domain: "comcast.net", count: 198, percentage: "0.77%" }
+            ].map((item) => (
+              <div key={item.domain} className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-medium">{item.domain}</span>
+                  <span className="text-xs text-gray-500">↑ {item.count}</span>
+                </div>
+                <span className="text-sm font-medium">{item.percentage}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Top Email Clients */}
+        <div>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Top email clients</h3>
+          <div className="space-y-3">
+            {[
+              { client: "Unknown", count: 768, percentage: "68.51%" },
+              { client: "Gmail Image Proxy", count: 296, percentage: "26.4%" },
+              { client: "Chrome", count: 29, percentage: "2.59%" },
+              { client: "Yahoo! Mail Proxy", count: 7, percentage: "0.62%" },
+              { client: "Internet Explorer", count: 6, percentage: "0.54%" }
+            ].map((item) => (
+              <div key={item.client} className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-medium">{item.client}</span>
+                  <span className="text-xs text-gray-500">↑ {item.count}</span>
+                </div>
+                <span className="text-sm font-medium">{item.percentage}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderCleanup = () => (
+    <div className="space-y-6">
+      <div className="max-w-2xl">
+        <h2 className="text-xl font-semibold text-gray-900 mb-4">Clean up inactive</h2>
+        
+        <div className="prose text-gray-600 space-y-4 mb-8">
+          <p>
+            Inactive subscribers are people who have either never opened an email from you or have previously opened an email from you BUT haven't opened one in 
+            more than 6 months (or the specified duration you set). You can change the time period or the number of sent emails using the <strong>Time inactive</strong> and <strong>Emails sent</strong> 
+            options.
+          </p>
+          
+          <p>
+            Before you unsubscribe your inactive subscribers, you can try a <strong>win-back</strong> campaign. For those that remain inactive, we highly recommend that you remove 
+            these email addresses to maintain healthy deliverability and optimal performance.
+          </p>
+        </div>
+
+        <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="text-sm text-gray-600 mb-2">This list contains inactive subscribers</div>
+              <div className="text-3xl font-bold">0</div>
+            </div>
+            
+            <div className="flex items-center gap-3">
+              <Button className="bg-green-600 hover:bg-green-700 text-white">
+                Unsubscribe inactive
+                <ChevronDown className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between mt-6">
+          <div className="flex items-center gap-4">
+            <Select defaultValue="inactive-6">
+              <SelectTrigger className="w-[180px] h-8">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="inactive-6">Inactive for last 6 month</SelectItem>
+              </SelectContent>
+            </Select>
+            
+            <Select defaultValue="sent-10">
+              <SelectTrigger className="w-[160px] h-8">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="sent-10">Sent more than 10 email</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        {/* Table Headers */}
+        <div className="mt-8">
+          <div className="bg-gray-50 px-4 py-3 border border-gray-200 rounded-t-lg">
+            <div className="grid grid-cols-12 items-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <div className="col-span-1">
+                <Checkbox />
+              </div>
+              <div className="col-span-3">Email</div>
+              <div className="col-span-2">
+                <div className="flex items-center gap-1">
+                  Sent
+                  <ChevronDown className="h-3 w-3" />
+                </div>
+              </div>
+              <div className="col-span-2">Opened</div>
+              <div className="col-span-2">Clicked</div>
+              <div className="col-span-2">Subscribed</div>
+            </div>
+          </div>
+          
+          <div className="border-l border-r border-b border-gray-200 rounded-b-lg">
+            <div className="px-4 py-8 text-center text-gray-500">
+              No subscribers found.
+            </div>
+          </div>
+        </div>
+
+        {/* Pagination */}
+        <div className="flex items-center justify-between mt-4">
+          <div className="text-sm text-gray-700">
+            Showing 0 to 0 of 0 results
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="sm" disabled>
+              Previous
+            </Button>
+            <Button variant="outline" size="sm" disabled>
+              Next
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderHistory = () => (
+    <div className="space-y-6">
+      {/* Import History List */}
+      <div className="space-y-4">
+        {historyLoading ? (
+          <div className="text-center py-8 text-gray-500">Loading history...</div>
+        ) : historyData && historyData.length > 0 ? (
+          historyData.map((item: any) => (
+            <div key={item.id} className="flex items-center justify-between py-4 border-b border-gray-200 last:border-b-0">
+              <div className="flex items-center gap-3">
+                <div className="w-2 h-2 bg-green-500 rounded-full" />
+                <div>
+                  <div className="font-medium text-gray-900">{item.fileName}</div>
+                  <div className="text-sm text-gray-500">
+                    <Calendar className="inline h-3 w-3 mr-1" />
+                    Imported {item.importedAt}
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex items-center gap-8">
+                <div className="text-right">
+                  <div className="flex items-center gap-1 text-xs text-gray-500">
+                    <Users className="h-3 w-3" />
+                    Subscribers
+                  </div>
+                  <div className="font-semibold">{item.totalSubscribers}</div>
+                </div>
+                
+                <div className="text-right">
+                  <div className="flex items-center gap-1 text-xs text-gray-500">
+                    <Plus className="h-3 w-3" />
+                    Subscribers added
+                  </div>
+                  <div className="font-semibold">{item.subscribersAdded}</div>
+                </div>
+                
+                <Button variant="outline" size="sm">
+                  <Eye className="h-4 w-4 mr-1" />
+                  View
+                  <ChevronDown className="ml-1 h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="text-center py-8 text-gray-500">No import history found</div>
+        )}
+      </div>
+
+      {/* Pagination */}
+      <div className="flex items-center justify-between">
+        <div className="text-sm text-gray-700">
+          Showing 1 to 3 of 3 results
+        </div>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" disabled>
+            Previous
+          </Button>
+          <Button variant="outline" size="sm" disabled>
+            Next
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const getActionButton = () => {
+    switch (activeTab) {
+      case "segments":
+        return (
+          <Button className="bg-green-600 hover:bg-green-700 text-white">
+            Create segment
+          </Button>
+        );
+      case "groups":
+        return (
+          <Button className="bg-green-600 hover:bg-green-700 text-white">
+            Create group
+          </Button>
+        );
+      case "fields":
+        return (
+          <Button className="bg-green-600 hover:bg-green-700 text-white">
+            Create field
+          </Button>
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 flex">
+      <Sidebar />
+      
+      <div className="flex-1 flex flex-col">
+        <Header />
+        
+        <main className="flex-1 px-6 py-6">
+          <div className="mb-8">
+            <div className="flex items-center justify-between mb-6">
+              <h1 className="text-2xl font-bold text-gray-900">Subscribers</h1>
+              {getActionButton()}
+            </div>
+            
+            {/* Tabs Navigation */}
+            <div className="border-b border-gray-200">
+              <nav className="flex space-x-8">
+                {tabs.map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id as TabType)}
+                    className={cn(
+                      "py-2 px-1 border-b-2 font-medium text-sm whitespace-nowrap",
+                      activeTab === tab.id
+                        ? "border-green-500 text-green-600"
+                        : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                    )}
+                  >
+                    {tab.label}
+                    {tab.count && (
+                      <span className="ml-2 text-xs text-gray-400">
+                        ({tab.count})
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </nav>
+            </div>
+          </div>
+          
+          {/* Tab Content */}
+          <div className="bg-white rounded-lg shadow-sm">
+            <div className="p-6">
+              {renderTabContent()}
+            </div>
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

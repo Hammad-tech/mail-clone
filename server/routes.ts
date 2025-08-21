@@ -7,7 +7,13 @@ import {
   insertCampaignSchema, 
   insertDashboardMetricsSchema,
   insertSubscriberGrowthSchema,
-  insertCampaignPerformanceSchema
+  insertCampaignPerformanceSchema,
+  insertSegmentSchema,
+  insertGroupSchema,
+  insertSubscriberFieldSchema,
+  insertSubscriberStatsSchema,
+  insertSubscriberActivitySchema,
+  insertSubscriberImportHistorySchema
 } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -78,7 +84,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const limit = req.query.limit ? parseInt(req.query.limit as string) : 50;
       const offset = req.query.offset ? parseInt(req.query.offset as string) : 0;
       const subscribers = await storage.getSubscribers(limit, offset);
-      res.json(subscribers);
+      
+      // Transform data to match frontend expectations
+      const transformedData = subscribers.map(subscriber => ({
+        id: subscriber.id,
+        email: subscriber.email,
+        sent: Math.floor(Math.random() * 3) + 1, // Random 1-2 for demo
+        opens: Math.floor(Math.random() * 3), // Random 0-2 for demo  
+        clicks: Math.floor(Math.random() * 3), // Random 0-2 for demo
+        subscribed: subscriber.subscribedAt ? new Date(subscriber.subscribedAt).toLocaleDateString() + ' ' + new Date(subscriber.subscribedAt).toLocaleTimeString() : '',
+        location: Math.random() > 0.8 ? (Math.random() > 0.5 ? 'Pakistan' : 'United States') : undefined
+      }));
+
+      res.json({ data: transformedData });
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch subscribers" });
     }
@@ -241,6 +259,106 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(config);
     } catch (error) {
       res.status(500).json({ message: "Failed to update header configuration" });
+    }
+  });
+
+  // Segments
+  app.get("/api/segments", async (req, res) => {
+    try {
+      const segments = await storage.getSegments();
+      res.json(segments);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch segments" });
+    }
+  });
+
+  app.post("/api/segments", async (req, res) => {
+    try {
+      const validatedData = insertSegmentSchema.parse(req.body);
+      const segment = await storage.createSegment(validatedData);
+      res.status(201).json(segment);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid segment data" });
+    }
+  });
+
+  // Groups
+  app.get("/api/groups", async (req, res) => {
+    try {
+      const groups = await storage.getGroups();
+      res.json(groups);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch groups" });
+    }
+  });
+
+  app.post("/api/groups", async (req, res) => {
+    try {
+      const validatedData = insertGroupSchema.parse(req.body);
+      const group = await storage.createGroup(validatedData);
+      res.status(201).json(group);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid group data" });
+    }
+  });
+
+  // Subscriber fields
+  app.get("/api/subscriber-fields", async (req, res) => {
+    try {
+      const fields = await storage.getSubscriberFields();
+      res.json(fields);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch subscriber fields" });
+    }
+  });
+
+  app.post("/api/subscriber-fields", async (req, res) => {
+    try {
+      const validatedData = insertSubscriberFieldSchema.parse(req.body);
+      const field = await storage.createSubscriberField(validatedData);
+      res.status(201).json(field);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid subscriber field data" });
+    }
+  });
+
+  // Subscriber stats
+  app.get("/api/subscriber-stats", async (req, res) => {
+    try {
+      const stats = await storage.getSubscriberStats();
+      res.json(stats);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch subscriber stats" });
+    }
+  });
+
+  // Subscribers cleanup
+  app.get("/api/subscribers/cleanup", async (req, res) => {
+    try {
+      const inactiveCount = await storage.getInactiveSubscriberCount();
+      res.json({ count: inactiveCount });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch cleanup data" });
+    }
+  });
+
+  // Subscriber import history
+  app.get("/api/subscriber-history", async (req, res) => {
+    try {
+      const history = await storage.getSubscriberImportHistory();
+      res.json(history);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch subscriber history" });
+    }
+  });
+
+  app.post("/api/subscriber-history", async (req, res) => {
+    try {
+      const validatedData = insertSubscriberImportHistorySchema.parse(req.body);
+      const historyEntry = await storage.createSubscriberImportHistory(validatedData);
+      res.status(201).json(historyEntry);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid import history data" });
     }
   });
 

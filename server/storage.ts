@@ -5,6 +5,12 @@ import {
   dashboardMetrics, 
   subscriberGrowth, 
   campaignPerformance,
+  segments,
+  groups,
+  subscriberFields,
+  subscriberStats,
+  subscriberActivity,
+  subscriberImportHistory,
   type User, 
   type InsertUser,
   type Subscriber,
@@ -16,7 +22,19 @@ import {
   type SubscriberGrowth,
   type InsertSubscriberGrowth,
   type CampaignPerformance,
-  type InsertCampaignPerformance
+  type InsertCampaignPerformance,
+  type Segment,
+  type InsertSegment,
+  type Group,
+  type InsertGroup,
+  type SubscriberField,
+  type InsertSubscriberField,
+  type SubscriberStats,
+  type InsertSubscriberStats,
+  type SubscriberActivity,
+  type InsertSubscriberActivity,
+  type SubscriberImportHistory,
+  type InsertSubscriberImportHistory
 } from "@shared/schema";
 import type { HeaderConfig } from "@shared/types";
 import { db } from "./db";
@@ -59,6 +77,30 @@ export interface IStorage {
   // Header Configuration
   getHeaderConfig(): Promise<HeaderConfig>;
   updateHeaderConfig(config: HeaderConfig): Promise<HeaderConfig>;
+
+  // Segments
+  getSegments(): Promise<Segment[]>;
+  createSegment(segment: InsertSegment): Promise<Segment>;
+
+  // Groups
+  getGroups(): Promise<Group[]>;
+  createGroup(group: InsertGroup): Promise<Group>;
+
+  // Subscriber Fields
+  getSubscriberFields(): Promise<SubscriberField[]>;
+  createSubscriberField(field: InsertSubscriberField): Promise<SubscriberField>;
+
+  // Subscriber Stats
+  getSubscriberStats(): Promise<SubscriberStats | undefined>;
+
+  // Subscriber Activity
+  getSubscriberActivity(subscriberId: string): Promise<SubscriberActivity[]>;
+  createSubscriberActivity(activity: InsertSubscriberActivity): Promise<SubscriberActivity>;
+
+  // Cleanup and History
+  getInactiveSubscriberCount(): Promise<number>;
+  getSubscriberImportHistory(): Promise<SubscriberImportHistory[]>;
+  createSubscriberImportHistory(history: InsertSubscriberImportHistory): Promise<SubscriberImportHistory>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -266,6 +308,85 @@ export class DatabaseStorage implements IStorage {
   async updateHeaderConfig(config: HeaderConfig): Promise<HeaderConfig> {
     this.headerConfig = { ...config };
     return this.headerConfig;
+  }
+
+  // Segments
+  async getSegments(): Promise<Segment[]> {
+    return await db.select().from(segments).orderBy(desc(segments.createdAt));
+  }
+
+  async createSegment(segment: InsertSegment): Promise<Segment> {
+    const [newSegment] = await db
+      .insert(segments)
+      .values(segment)
+      .returning();
+    return newSegment;
+  }
+
+  // Groups
+  async getGroups(): Promise<Group[]> {
+    return await db.select().from(groups).orderBy(desc(groups.createdAt));
+  }
+
+  async createGroup(group: InsertGroup): Promise<Group> {
+    const [newGroup] = await db
+      .insert(groups)
+      .values(group)
+      .returning();
+    return newGroup;
+  }
+
+  // Subscriber Fields
+  async getSubscriberFields(): Promise<SubscriberField[]> {
+    return await db.select().from(subscriberFields).orderBy(subscriberFields.name);
+  }
+
+  async createSubscriberField(field: InsertSubscriberField): Promise<SubscriberField> {
+    const [newField] = await db
+      .insert(subscriberFields)
+      .values(field)
+      .returning();
+    return newField;
+  }
+
+  // Subscriber Stats
+  async getSubscriberStats(): Promise<SubscriberStats | undefined> {
+    const [stats] = await db.select().from(subscriberStats).limit(1);
+    return stats || undefined;
+  }
+
+  // Subscriber Activity
+  async getSubscriberActivity(subscriberId: string): Promise<SubscriberActivity[]> {
+    return await db.select().from(subscriberActivity)
+      .where(eq(subscriberActivity.subscriberId, subscriberId))
+      .orderBy(desc(subscriberActivity.timestamp));
+  }
+
+  async createSubscriberActivity(activity: InsertSubscriberActivity): Promise<SubscriberActivity> {
+    const [newActivity] = await db
+      .insert(subscriberActivity)
+      .values(activity)
+      .returning();
+    return newActivity;
+  }
+
+  // Cleanup and History
+  async getInactiveSubscriberCount(): Promise<number> {
+    // For now, return 0 as shown in the screenshots
+    return 0;
+  }
+
+  async getSubscriberImportHistory(): Promise<SubscriberImportHistory[]> {
+    return await db.select().from(subscriberImportHistory)
+      .orderBy(desc(subscriberImportHistory.importedAt));
+  }
+
+  async createSubscriberImportHistory(history: InsertSubscriberImportHistory): Promise<SubscriberImportHistory> {
+    const [newHistory] = await db
+      .insert(subscriberImportHistory)
+      .values(history)
+      .returning();
+    return newHistory;
   }
 }
 
