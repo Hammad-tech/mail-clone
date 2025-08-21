@@ -1,6 +1,82 @@
 import { CampaignReport } from "@shared/campaign-report-types";
 
-// Campaign-specific report data
+// Generate report data based on campaign ID
+function generateReportData(campaignId: string, campaignName: string): CampaignReport {
+  // Use campaign ID to generate consistent but varied data
+  const hash = campaignId.split('').reduce((a, b) => {
+    a = ((a << 5) - a) + b.charCodeAt(0);
+    return a & a;
+  }, 0);
+  
+  const baseData = Math.abs(hash) % 1000;
+  const sent = 15000 + (baseData * 10);
+  const opened = Math.floor(sent * (0.05 + (baseData % 10) / 100));
+  const clicked = Math.floor(opened * (0.15 + (baseData % 5) / 50));
+  
+  return {
+    id: campaignId,
+    name: campaignName,
+    sentAtISO: new Date(2025, 3, 3 + (baseData % 10), 19, 14, 5).toISOString(),
+    totals: {
+      sent,
+      opened,
+      openedPct: parseFloat(((opened / sent) * 100).toFixed(2)),
+      clicked,
+      clickedPct: parseFloat(((clicked / sent) * 100).toFixed(2)),
+      ctorPct: parseFloat(((clicked / opened) * 100).toFixed(2)),
+      unsub: Math.floor(sent * 0.003),
+      unsubPct: 0.3,
+      hardBounce: Math.floor(sent * 0.15),
+      hardBouncePct: 15.0,
+      softBounce: Math.floor(sent * 0.08),
+      softBouncePct: 8.0,
+      socialPct: 0,
+      forwardedPct: 0,
+    },
+    series24h: Array.from({ length: 15 }, (_, i) => ({
+      ts: new Date(2025, 3, 3, 19 + i, 0, 0).toISOString(),
+      opens: Math.floor(Math.random() * 100) + (i === 0 ? 200 : 10),
+      clicks: Math.floor(Math.random() * 10) + (i === 0 ? 20 : 1),
+    })),
+    env: { 
+      desktop: 20 + (baseData % 20), 
+      mobile: 30 + (baseData % 30), 
+      webmail: 50 + (baseData % 20) 
+    },
+    clients: [
+      { client: "Gmail", sharePct: 40 + (baseData % 20) },
+      { client: "Apple Mail", sharePct: 20 + (baseData % 15) },
+      { client: "Outlook", sharePct: 15 + (baseData % 10) },
+      { client: "Yahoo Mail", sharePct: 10 + (baseData % 8) },
+      { client: "Other", sharePct: 5 + (baseData % 5) },
+    ],
+    links: [
+      { label: "Main CTA", url: "#cta", uniqueClicks: clicked - 5, totalClicks: clicked },
+      { label: "Secondary Link", url: "#secondary", uniqueClicks: 3, totalClicks: 5 },
+      { label: "Unsubscribe", url: "#unsubscribe", uniqueClicks: 2, totalClicks: 2 },
+    ],
+    recipientsSample: Array.from({ length: 30 }, (_, i) => ({
+      email: `user${i + 1}@example.com`,
+      opens: [0, 1, 2, 1][i % 4],
+      clicks: [0, 0, 1, 0][i % 4],
+    })),
+    geo: [
+      { code: "US", name: "United States", recipients: Math.floor(sent * 0.6) },
+      { code: "CA", name: "Canada", recipients: Math.floor(sent * 0.15) },
+      { code: "GB", name: "United Kingdom", recipients: Math.floor(sent * 0.1) },
+      { code: "AU", name: "Australia", recipients: Math.floor(sent * 0.08) },
+      { code: "DE", name: "Germany", recipients: Math.floor(sent * 0.07) },
+    ],
+    emailHtml: `<!doctype html><html><head><title>${campaignName}</title></head><body style="font-family: Arial; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <h1 style="color: #2563eb;">${campaignName}</h1>
+    <p>This is the email content for ${campaignName}. Campaign ID: ${campaignId}</p>
+    <a href="#" style="background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px;">Learn More</a>
+    <p style="margin-top: 20px; color: #666; font-size: 12px;">© 2025 Great Daily Blog. <a href="#unsubscribe">Unsubscribe</a></p>
+    </body></html>`,
+  };
+}
+
+// Campaign-specific report data with fallback generation
 const campaignReports: Record<string, CampaignReport> = {
   "d22a5383-3f2e-44bd-a85e-f1dfdf706267": {
     id: "d22a5383-3f2e-44bd-a85e-f1dfdf706267",
@@ -165,6 +241,25 @@ const campaignReports: Record<string, CampaignReport> = {
   }
 };
 
-export function getCampaignReport(campaignId: string): CampaignReport | null {
-  return campaignReports[campaignId] || null;
+export async function getCampaignReport(campaignId: string): Promise<CampaignReport | null> {
+  // Check if we have a predefined report
+  if (campaignReports[campaignId]) {
+    return campaignReports[campaignId];
+  }
+  
+  // Try to get campaign from storage to generate report
+  try {
+    const { storage } = await import("./storage");
+    const campaign = await storage.getCampaign(campaignId);
+    
+    if (!campaign) {
+      return null;
+    }
+    
+    // Generate report data based on campaign
+    return generateReportData(campaignId, campaign.title);
+  } catch (error) {
+    console.error("Error generating campaign report:", error);
+    return null;
+  }
 }

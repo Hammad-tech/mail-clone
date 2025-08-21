@@ -248,12 +248,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/campaigns/:id/report", async (req, res) => {
     try {
       const { getCampaignReport } = await import("./campaign-report-api");
-      const report = getCampaignReport(req.params.id);
+      const report = await getCampaignReport(req.params.id);
       if (!report) {
         return res.status(404).json({ message: "Campaign report not found" });
       }
       res.json(report);
     } catch (error) {
+      console.error("Campaign report error:", error);
       res.status(500).json({ message: "Failed to fetch campaign report" });
     }
   });
