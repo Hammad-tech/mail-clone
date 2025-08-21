@@ -49,70 +49,72 @@ export default function CampaignsPage() {
 
   return (
     <div className="min-h-screen max-h-screen flex bg-gray-100">
-      <div className="fixed left-0 top-0 h-full">
+      <div className="hidden lg:block fixed left-0 top-0 h-full">
         <Sidebar />
       </div>
       
-      <div className="flex-1 ml-64 overflow-auto min-w-0">
+      <div className="flex-1 lg:ml-64 overflow-auto min-w-0">
         {/* Top header - exact MailerLite style */}
         <Header />
 
-        {/* Page title */}
-        <div className="px-8 py-6">
-          <h1 className="text-3xl font-medium text-gray-900">Campaigns</h1>
+        {/* Page title and tabs */}
+        <div className="px-4 sm:px-6 lg:px-8 py-6">
+          <h1 className="text-2xl sm:text-3xl font-medium text-gray-900 mb-6">Campaigns</h1>
+          
+          {/* Campaign tabs - directly below title */}
+          <div className="border-b border-gray-200">
+            <div className="flex space-x-0">
+              <Button
+                variant="ghost"
+                className={`px-4 sm:px-6 py-3 rounded-none border-b-2 font-medium text-sm sm:text-base ${
+                  activeTab === "sent"
+                    ? "border-green-500 text-green-600 bg-green-50"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+                }`}
+                onClick={() => setActiveTab("sent")}
+              >
+                Sent {sentCount}
+              </Button>
+              <Button
+                variant="ghost"
+                className={`px-4 sm:px-6 py-3 rounded-none border-b-2 font-medium text-sm sm:text-base ${
+                  activeTab === "drafts"
+                    ? "border-green-500 text-green-600 bg-green-50"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+                }`}
+                onClick={() => setActiveTab("drafts")}
+              >
+                Drafts {draftsCount}
+              </Button>
+              <Button
+                variant="ghost"
+                className={`px-4 sm:px-6 py-3 rounded-none border-b-2 font-medium text-sm sm:text-base ${
+                  activeTab === "outbox"
+                    ? "border-green-500 text-green-600 bg-green-50"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+                }`}
+                onClick={() => setActiveTab("outbox")}
+              >
+                Outbox {outboxCount}
+              </Button>
+            </div>
+          </div>
         </div>
 
         {/* Main content */}
-        <div className="px-8 pb-8">
-          {/* Campaign tabs */}
+        <div className="px-4 sm:px-6 lg:px-8 pb-8">
+          {/* Campaign content */}
           <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-            <div className="border-b border-gray-200">
-              <div className="flex space-x-0">
-                <Button
-                  variant="ghost"
-                  className={`px-6 py-3 rounded-none border-b-2 font-medium ${
-                    activeTab === "sent"
-                      ? "border-green-500 text-green-600 bg-green-50"
-                      : "border-transparent text-gray-500 hover:text-gray-700"
-                  }`}
-                  onClick={() => setActiveTab("sent")}
-                >
-                  Sent {sentCount}
-                </Button>
-                <Button
-                  variant="ghost"
-                  className={`px-6 py-3 rounded-none border-b-2 font-medium ${
-                    activeTab === "drafts"
-                      ? "border-green-500 text-green-600 bg-green-50"
-                      : "border-transparent text-gray-500 hover:text-gray-700"
-                  }`}
-                  onClick={() => setActiveTab("drafts")}
-                >
-                  Drafts {draftsCount}
-                </Button>
-                <Button
-                  variant="ghost"
-                  className={`px-6 py-3 rounded-none border-b-2 font-medium ${
-                    activeTab === "outbox"
-                      ? "border-green-500 text-green-600 bg-green-50"
-                      : "border-transparent text-gray-500 hover:text-gray-700"
-                  }`}
-                  onClick={() => setActiveTab("outbox")}
-                >
-                  Outbox {outboxCount}
-                </Button>
-              </div>
-            </div>
 
             {/* Campaign controls */}
-            <div className="p-6 border-b border-gray-200">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-4">
+            <div className="p-4 sm:p-6 border-b border-gray-200">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-4">
                   <Button variant="ghost" size="sm" className="text-gray-600">
                     Select all
                   </Button>
                   <Select value={selectedFilter} onValueChange={setSelectedFilter}>
-                    <SelectTrigger className="w-24">
+                    <SelectTrigger className="w-20 sm:w-24">
                       <SelectValue placeholder="All" />
                     </SelectTrigger>
                     <SelectContent>
@@ -123,13 +125,13 @@ export default function CampaignsPage() {
                   </Select>
                   <Button variant="outline" size="sm" className="flex items-center space-x-2">
                     <Filter className="w-4 h-4" />
-                    <span>Filter</span>
+                    <span className="hidden sm:inline">Filter</span>
                   </Button>
                 </div>
 
-                <div className="flex items-center space-x-4">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-4">
                   <Select defaultValue="name">
-                    <SelectTrigger className="w-40">
+                    <SelectTrigger className="w-32 sm:w-40">
                       <SelectValue placeholder="Campaign name" />
                     </SelectTrigger>
                     <SelectContent>
@@ -138,16 +140,16 @@ export default function CampaignsPage() {
                       <SelectItem value="status">Status</SelectItem>
                     </SelectContent>
                   </Select>
-                  <div className="relative">
+                  <div className="relative flex-1 min-w-0 sm:flex-none">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                     <Input
                       placeholder="Search campaigns"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10 w-64"
+                      className="pl-10 w-full sm:w-64"
                     />
                   </div>
-                  <Button className="w-4 h-4 bg-gray-100 hover:bg-gray-200 border-0 p-2">
+                  <Button className="w-8 h-8 bg-gray-100 hover:bg-gray-200 border-0 p-2 flex-shrink-0">
                     <Search className="w-4 h-4 text-gray-600" />
                   </Button>
                 </div>
@@ -155,7 +157,7 @@ export default function CampaignsPage() {
             </div>
 
             {/* Campaign list */}
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
               {isLoading ? (
                 <div className="text-center py-12">Loading campaigns...</div>
               ) : filteredCampaigns.length === 0 ? (
@@ -163,16 +165,16 @@ export default function CampaignsPage() {
                   No campaigns found
                 </div>
               ) : (
-                <div className="space-y-6">
+                <div className="space-y-4 sm:space-y-6">
                   {filteredCampaigns.map((campaign) => (
-                    <div key={campaign.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
-                      <div className="flex items-center space-x-4">
+                    <div key={campaign.id} className="flex flex-col lg:flex-row lg:items-center justify-between p-4 border border-gray-200 rounded-lg gap-4">
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
                         <img
                           src={campaign.imageUrl || "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=80"}
                           alt={campaign.title}
-                          className="w-[120px] h-[80px] object-cover rounded border border-gray-200"
+                          className="w-full sm:w-[120px] h-[80px] object-cover rounded border border-gray-200"
                         />
-                        <div>
+                        <div className="w-full sm:w-auto">
                           <h3 className="font-medium text-gray-900 text-lg mb-1">{campaign.title}</h3>
                           <div className="text-sm text-gray-500 mb-2">
                             <span className="capitalize">{campaign.type}</span>
@@ -185,35 +187,35 @@ export default function CampaignsPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-center space-x-8">
-                        <div className="text-center">
-                          <div className="text-sm text-gray-500 mb-1">Recipients</div>
-                          <div className="font-medium text-gray-900">
+                      <div className="flex flex-wrap items-center gap-4 sm:gap-6 lg:gap-8">
+                        <div className="text-center min-w-0">
+                          <div className="text-xs sm:text-sm text-gray-500 mb-1">Recipients</div>
+                          <div className="font-medium text-gray-900 text-sm sm:text-base">
                             {(campaign.recipientCount || 19123).toLocaleString()}
                           </div>
                         </div>
-                        <div className="border-l border-green-400 h-12 w-0.5"></div>
-                        <div className="text-center">
-                          <div className="text-sm text-gray-500 mb-1">Opened</div>
-                          <div className="font-medium text-gray-900">
+                        <div className="hidden sm:block border-l border-green-400 h-12 w-0.5"></div>
+                        <div className="text-center min-w-0">
+                          <div className="text-xs sm:text-sm text-gray-500 mb-1">Opened</div>
+                          <div className="font-medium text-gray-900 text-sm sm:text-base">
                             6.19%
                           </div>
                         </div>
-                        <div className="border-l border-blue-400 h-12 w-0.5"></div>
-                        <div className="text-center">
-                          <div className="text-sm text-gray-500 mb-1">Clicked</div>
-                          <div className="font-medium text-gray-900">
+                        <div className="hidden sm:block border-l border-blue-400 h-12 w-0.5"></div>
+                        <div className="text-center min-w-0">
+                          <div className="text-xs sm:text-sm text-gray-500 mb-1">Clicked</div>
+                          <div className="font-medium text-gray-900 text-sm sm:text-base">
                             0.2%
                           </div>
                         </div>
-                        <div className="border-l border-purple-400 h-12 w-0.5"></div>
-                        <div className="text-center">
-                          <div className="text-sm text-gray-500 mb-1">CTOR</div>
-                          <div className="font-medium text-gray-900">
+                        <div className="hidden sm:block border-l border-purple-400 h-12 w-0.5"></div>
+                        <div className="text-center min-w-0">
+                          <div className="text-xs sm:text-sm text-gray-500 mb-1">CTOR</div>
+                          <div className="font-medium text-gray-900 text-sm sm:text-base">
                             3.29%
                           </div>
                         </div>
-                        <Button variant="outline" size="sm" className="flex items-center space-x-1 ml-8">
+                        <Button variant="outline" size="sm" className="flex items-center space-x-1 ml-auto lg:ml-8">
                           <span>More</span>
                           <MoreHorizontal className="w-4 h-4" />
                         </Button>
@@ -224,8 +226,8 @@ export default function CampaignsPage() {
               )}
 
               {/* Pagination */}
-              <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-200">
-                <div className="text-sm text-gray-500">
+              <div className="flex flex-col sm:flex-row items-center justify-between mt-8 pt-6 border-t border-gray-200 gap-4">
+                <div className="text-xs sm:text-sm text-gray-500">
                   Showing 1 to 1 of 1 results
                 </div>
                 <div className="flex items-center space-x-4">

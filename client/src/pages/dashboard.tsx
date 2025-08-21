@@ -52,11 +52,11 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen flex bg-gray-50">
-      <div className="fixed left-0 top-0 h-full">
+      <div className="hidden lg:block fixed left-0 top-0 h-full">
         <Sidebar />
       </div>
       
-      <div className="flex-1 ml-64 overflow-auto min-w-0">
+      <div className="flex-1 lg:ml-64 overflow-auto min-w-0">
         {/* Top header warning banners - authentic MailerLite style */}
         
         
@@ -66,26 +66,26 @@ export default function Dashboard() {
         <Header />
 
         {/* Page title */}
-        <div className="px-8 py-6">
-          <h1 className="text-3xl font-medium text-gray-900">Dashboard</h1>
+        <div className="px-4 sm:px-6 lg:px-8 py-6">
+          <h1 className="text-2xl sm:text-3xl font-medium text-gray-900">Dashboard</h1>
         </div>
 
         {/* Main content */}
-        <div className="px-8 pb-8 space-y-6">
+        <div className="px-4 sm:px-6 lg:px-8 pb-8 space-y-6">
           
           {/* Last sent campaign - MailerLite style */}
           {latestCampaign && latestCampaign.id && (
             <div className="bg-white rounded-lg border border-gray-200 shadow-sm">
-              <div className="p-6">
+              <div className="p-4 sm:p-6">
                 <h3 className="text-sm text-gray-500 mb-4">Last sent campaign</h3>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-4">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
                     <img 
                       src={latestCampaign.imageUrl || "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=160&h=120"} 
                       alt={latestCampaign.title} 
-                      className="w-[120px] h-[80px] object-cover rounded border border-gray-200"
+                      className="w-full sm:w-[120px] h-[80px] object-cover rounded border border-gray-200"
                     />
-                    <div>
+                    <div className="w-full sm:w-auto">
                       <h4 className="font-medium text-gray-900 text-base mb-1">{latestCampaign.title}</h4>
                       <div className="text-sm text-gray-500 mb-2">
                         <span className="capitalize">{latestCampaign.type}</span>
@@ -99,17 +99,17 @@ export default function Dashboard() {
                     </div>
                   </div>
                   
-                  <div className="flex items-center space-x-8">
-                    <div className="text-center">
-                      <div className="text-sm text-gray-500 mb-1">Recipients</div>
-                      <div className="font-medium text-gray-900 text-lg">
+                  <div className="flex flex-wrap items-center gap-4 sm:gap-6 lg:gap-8">
+                    <div className="text-center min-w-0">
+                      <div className="text-xs sm:text-sm text-gray-500 mb-1">Recipients</div>
+                      <div className="font-medium text-gray-900 text-base sm:text-lg">
                         {(latestCampaign.recipientCount || 19123).toLocaleString()}
                       </div>
                     </div>
-                    <div className="border-l border-green-400 h-12 w-0.5"></div>
-                    <div className="text-center">
-                      <div className="text-sm text-gray-500 mb-1">Opened</div>
-                      <div className="font-medium text-gray-900 text-lg">
+                    <div className="hidden sm:block border-l border-green-400 h-12 w-0.5"></div>
+                    <div className="text-center min-w-0">
+                      <div className="text-xs sm:text-sm text-gray-500 mb-1">Opened</div>
+                      <div className="font-medium text-gray-900 text-base sm:text-lg">
                         6.19%
                       </div>
                     </div>

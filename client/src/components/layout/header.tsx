@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
+import { MobileMenu } from "./mobile-menu";
 import type { HeaderConfig } from "@shared/types";
 
 interface HeaderProps {
@@ -55,10 +56,11 @@ export function Header({ className = "" }: HeaderProps) {
   }
 
   return (
-    <div className={`bg-white border-b border-gray-200 px-8 py-3 ${className}`}>
+    <div className={`bg-white border-b border-gray-200 px-4 sm:px-6 lg:px-8 py-3 ${className}`}>
       <div className="flex items-center justify-between">
-        <div className="flex items-center space-x-4">
-          <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-2 sm:space-x-4">
+          <MobileMenu />
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <div className={`w-6 h-6 ${config.company.logoColor} rounded flex items-center justify-center text-white text-sm font-bold`}>
               {config.company.logo}
             </div>
