@@ -62,7 +62,7 @@ export default function Dashboard() {
         
 
         {/* Top header - exact MailerLite style */}
-        <div className="bg-white border-b border-gray-200 px-6 py-3">
+        <div className="bg-white border-b border-gray-200 px-8 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-3">
@@ -118,12 +118,12 @@ export default function Dashboard() {
         </div>
 
         {/* Page title */}
-        <div className="px-6 py-6">
+        <div className="px-8 py-6">
           <h1 className="text-3xl font-medium text-gray-900">Dashboard</h1>
         </div>
 
         {/* Main content */}
-        <div className="px-6 pb-8 space-y-6">
+        <div className="px-8 pb-8 space-y-6">
           
           {/* Last sent campaign - MailerLite style */}
           {latestCampaign && latestCampaign.id && (
