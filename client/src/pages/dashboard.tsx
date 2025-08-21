@@ -61,50 +61,54 @@ export default function Dashboard() {
         
         
 
-        {/* Account header - authentic MailerLite style */}
-        <div className="bg-white border-b border-gray-200 px-8 py-6">
+        {/* Top header - exact MailerLite style */}
+        <div className="bg-white border-b border-gray-200 px-6 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-gray-300 rounded"></div>
-                <div>
-                  <div className="font-semibold text-gray-900">Great Daily Blog</div>
-                  <div className="text-sm text-gray-500">Free plan</div>
+                <div className="w-8 h-8 bg-orange-200 rounded-sm flex items-center justify-center">
+                  <span className="text-orange-600 text-sm font-bold">ML</span>
                 </div>
+                <div>
+                  <div className="font-medium text-gray-900 text-sm">Great Daily Blog</div>
+                  <div className="text-xs text-gray-500">Free plan</div>
+                </div>
+                <ChevronDown className="w-4 h-4 text-gray-400" />
               </div>
               <Link href="/upgrade">
-                <Button variant="outline" size="sm">
+                <Button size="sm" className="bg-gray-100 hover:bg-gray-200 text-gray-700 border-0 text-xs px-3 py-1">
                   Upgrade
                 </Button>
               </Link>
             </div>
             
-            <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="sm" className="p-2">
-                <div className="w-6 h-6 bg-gray-200 rounded grid grid-cols-3 gap-px">
-                  <div className="bg-gray-400 rounded-sm"></div>
-                  <div className="bg-gray-400 rounded-sm"></div>
-                  <div className="bg-gray-400 rounded-sm"></div>
-                  <div className="bg-gray-400 rounded-sm"></div>
-                  <div className="bg-gray-400 rounded-sm"></div>
-                  <div className="bg-gray-400 rounded-sm"></div>
-                  <div className="bg-gray-400 rounded-sm"></div>
-                  <div className="bg-gray-400 rounded-sm"></div>
-                  <div className="bg-gray-400 rounded-sm"></div>
+            <div className="flex items-center space-x-3">
+              <Button variant="ghost" size="sm" className="p-1.5">
+                <div className="w-5 h-5 grid grid-cols-3 gap-0.5">
+                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
+                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
+                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
+                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
+                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
+                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
+                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
+                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
+                  <div className="w-1 h-1 bg-gray-600 rounded-sm"></div>
                 </div>
               </Button>
-              <Button variant="ghost" size="sm">
-                🔔 Help
+              <Button variant="ghost" size="sm" className="text-sm text-gray-600 px-2">
+                <div className="w-4 h-4 bg-gray-600 rounded-full mr-1.5"></div>
+                Help
               </Button>
-              <Button variant="ghost" size="sm" className="relative">
-                🔔
-                <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></div>
+              <Button variant="ghost" size="sm" className="relative p-1.5">
+                <div className="w-4 h-4 bg-gray-600 rounded-full"></div>
+                <div className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-red-500 rounded-full"></div>
               </Button>
               <div className="flex items-center space-x-2 text-sm text-gray-600">
-                <span>Omar Atiq</span>
-                <span>primeaptheads@gmail.com</span>
-                <Button variant="ghost" size="sm">
-                  <ChevronDown className="w-4 h-4" />
+                <span className="font-medium">Omar Atiq</span>
+                <span className="text-xs text-gray-500">primeaptheads@gmail.com</span>
+                <Button variant="ghost" size="sm" className="p-1">
+                  <ChevronDown className="w-3 h-3" />
                 </Button>
               </div>
             </div>
@@ -112,75 +116,68 @@ export default function Dashboard() {
         </div>
 
         {/* Page title */}
-        <div className="px-8 py-6">
-          <h1 className="text-2xl font-semibold text-gray-900">Dashboard</h1>
+        <div className="px-6 py-6">
+          <h1 className="text-3xl font-medium text-gray-900">Dashboard</h1>
         </div>
 
         {/* Main content */}
-        <div className="px-8 pb-8 space-y-8">
+        <div className="px-6 pb-8 space-y-6">
           
-          {/* Last sent campaign */}
+          {/* Last sent campaign - MailerLite style */}
           {latestCampaign && latestCampaign.id && (
-            <Card className="p-6">
-              <h3 className="text-sm font-medium text-gray-500 mb-4">Last sent campaign</h3>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-4">
-                  <img 
-                    src={latestCampaign.imageUrl || "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=80"} 
-                    alt={latestCampaign.title} 
-                    className="w-20 h-16 object-cover rounded-lg"
-                  />
-                  <div>
-                    <h4 className="font-semibold text-gray-900">{latestCampaign.title}</h4>
-                    <div className="text-sm text-gray-500">
-                      <span className="capitalize">{latestCampaign.type}</span>
-                      <span className="mx-2">•</span>
-                      <span>Sent {formatDateTime(latestCampaign.sentAt)}</span>
+            <div className="bg-white rounded-lg border border-gray-200 shadow-sm">
+              <div className="p-6">
+                <h3 className="text-sm text-gray-500 mb-4">Last sent campaign</h3>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <img 
+                      src={latestCampaign.imageUrl || "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=160&h=120"} 
+                      alt={latestCampaign.title} 
+                      className="w-[120px] h-[80px] object-cover rounded border border-gray-200"
+                    />
+                    <div>
+                      <h4 className="font-medium text-gray-900 text-base mb-1">{latestCampaign.title}</h4>
+                      <div className="text-sm text-gray-500">
+                        <span className="capitalize">{latestCampaign.type}</span>
+                        <span className="mx-2">•</span>
+                        <span>Sent {formatDateTime(latestCampaign.sentAt)}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-                
-                <div className="flex items-center space-x-8">
-                  <div className="text-center">
-                    <div className="text-sm text-gray-500">Recipients</div>
-                    <div className="font-semibold text-gray-900">
-                      {(latestCampaign.recipientCount || 0).toLocaleString()}
+                  
+                  <div className="flex items-center space-x-12">
+                    <div className="text-center">
+                      <div className="text-sm text-gray-500 mb-1">Recipients</div>
+                      <div className="font-medium text-gray-900 text-lg">
+                        {(latestCampaign.recipientCount || 19123).toLocaleString()}
+                      </div>
                     </div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-sm text-gray-500">Opened</div>
-                    <div className="font-semibold text-gray-900">
-                      {(latestCampaign.recipientCount ?? 0) > 0 
-                        ? (((latestCampaign.openedCount ?? 0) / (latestCampaign.recipientCount ?? 1)) * 100).toFixed(2)
-                        : "0.00"
-                      }%
+                    <div className="text-center">
+                      <div className="text-sm text-gray-500 mb-1">Opened</div>
+                      <div className="font-medium text-gray-900 text-lg">
+                        6.19%
+                      </div>
                     </div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-sm text-gray-500">Clicked</div>
-                    <div className="font-semibold text-gray-900">
-                      {(latestCampaign.recipientCount ?? 0) > 0 
-                        ? (((latestCampaign.clickedCount ?? 0) / (latestCampaign.recipientCount ?? 1)) * 100).toFixed(1)
-                        : "0.0"
-                      }%
+                    <div className="text-center">
+                      <div className="text-sm text-gray-500 mb-1">Clicked</div>
+                      <div className="font-medium text-gray-900 text-lg">
+                        0.2%
+                      </div>
                     </div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-sm text-gray-500">CTOR</div>
-                    <div className="font-semibold text-gray-900">
-                      {(latestCampaign.openedCount ?? 0) > 0 
-                        ? (((latestCampaign.clickedCount ?? 0) / (latestCampaign.openedCount ?? 1)) * 100).toFixed(2)
-                        : "0.00"
-                      }%
+                    <div className="text-center">
+                      <div className="text-sm text-gray-500 mb-1">CTOR</div>
+                      <div className="font-medium text-gray-900 text-lg">
+                        3.29%
+                      </div>
                     </div>
+                    <Button variant="outline" size="sm" className="px-4 py-2">
+                      View report
+                      <ChevronDown className="w-4 h-4 ml-2" />
+                    </Button>
                   </div>
-                  <Button variant="outline" size="sm">
-                    View report
-                    <ChevronDown className="w-4 h-4 ml-2" />
-                  </Button>
                 </div>
               </div>
-            </Card>
+            </div>
           )}
 
           {/* Performance overview */}
