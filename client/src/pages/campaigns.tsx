@@ -58,7 +58,7 @@ export default function CampaignsPage() {
         <Header />
 
         {/* Page title and tabs */}
-        <div className="px-4 sm:px-6 lg:px-8 py-6">
+        <div className="px-4 sm:px-6 lg:px-8 py-6 max-w-7xl mx-auto">
           <h1 className="text-2xl sm:text-3xl font-medium text-gray-900 mb-6">Campaigns</h1>
           
           {/* Campaign tabs - directly below title */}
@@ -101,8 +101,8 @@ export default function CampaignsPage() {
           </div>
         </div>
 
-        {/* Main content */}
-        <div className="px-4 sm:px-6 lg:px-8 pb-8">
+        {/* Main content - centered with equal margins */}
+        <div className="px-4 sm:px-6 lg:px-8 pb-8 max-w-7xl mx-auto">
           {/* Campaign content */}
           <div className="bg-white rounded-lg shadow-sm border border-gray-200">
 
@@ -167,7 +167,7 @@ export default function CampaignsPage() {
               ) : (
                 <div className="space-y-4 sm:space-y-6">
                   {filteredCampaigns.map((campaign) => (
-                    <div key={campaign.id} className="flex flex-col lg:flex-row lg:items-center justify-between p-4 border border-gray-200 rounded-lg gap-4">
+                    <div key={campaign.id} className="relative flex flex-col lg:flex-row lg:items-center justify-between p-4 border border-gray-200 rounded-lg gap-4">
                       <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
                         <img
                           src={campaign.imageUrl || "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=80"}
@@ -181,7 +181,7 @@ export default function CampaignsPage() {
                             <span className="mx-2">•</span>
                             <span>Sent {formatDate(campaign.sentAt || campaign.createdAt)}</span>
                           </div>
-                          <Button variant="outline" size="sm" className="px-3 py-1 text-xs">
+                          <Button variant="outline" size="sm" className="px-3 py-1 text-xs bg-gray-100 hover:bg-gray-200 border-gray-300">
                             View report
                           </Button>
                         </div>
@@ -215,9 +215,9 @@ export default function CampaignsPage() {
                             3.29%
                           </div>
                         </div>
-                        <Button variant="outline" size="sm" className="flex items-center space-x-1 ml-auto lg:ml-8">
+                        <Button variant="outline" size="sm" className="flex items-center space-x-1 bg-gray-100 hover:bg-gray-200 border-gray-300 absolute top-4 right-4">
                           <span>More</span>
-                          <MoreHorizontal className="w-4 h-4" />
+                          <ChevronDown className="w-4 h-4" />
                         </Button>
                       </div>
                     </div>
