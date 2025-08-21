@@ -64,21 +64,27 @@ export default function CampaignReportPage() {
               
               {/* Three metrics in horizontal row */}
               <div className="grid grid-cols-3 gap-8 mb-6">
-                <div>
-                  <div className="text-slate-500 text-sm">Opened</div>
-                  <div className="text-lg font-medium">👤 {t.opened.toLocaleString()}</div>
-                  <div className="text-2xl font-semibold">{t.openedPct}%</div>
+                <div className="border-r border-gray-200 pr-8">
+                  <div className="text-slate-500 text-sm mb-1">Opened</div>
+                  <div className="text-lg font-medium mb-1 flex items-center gap-1">
+                    <span>👤</span>
+                    <span>{t.opened.toLocaleString()}</span>
+                  </div>
+                  <div className="text-2xl font-semibold mb-2">{t.openedPct}%</div>
                   <Bar pct={t.openedPct} colorClass="bg-emerald-500" />
                 </div>
-                <div>
-                  <div className="text-slate-500 text-sm">Clicked</div>
-                  <div className="text-lg font-medium">👤 {t.clicked}</div>
-                  <div className="text-2xl font-semibold">{t.clickedPct}%</div>
+                <div className="border-r border-gray-200 pr-8">
+                  <div className="text-slate-500 text-sm mb-1">Clicked</div>
+                  <div className="text-lg font-medium mb-1 flex items-center gap-1">
+                    <span>👤</span>
+                    <span>{t.clicked}</span>
+                  </div>
+                  <div className="text-2xl font-semibold mb-2">{t.clickedPct}%</div>
                   <Bar pct={t.clickedPct} colorClass="bg-blue-500" />
                 </div>
                 <div>
-                  <div className="text-slate-500 text-sm">Click to open rate</div>
-                  <div className="text-2xl font-semibold">{t.ctorPct}%</div>
+                  <div className="text-slate-500 text-sm mb-1">Click to open rate</div>
+                  <div className="text-2xl font-semibold mb-2">{t.ctorPct}%</div>
                   <Bar pct={t.ctorPct} colorClass="bg-violet-500" />
                 </div>
               </div>
@@ -87,49 +93,55 @@ export default function CampaignReportPage() {
               <div className="border-t border-gray-200 my-6"></div>
               
               {/* Two columns, three rows for additional metrics */}
-              <div className="grid grid-cols-2 gap-x-8 gap-y-4 text-sm">
-                <div className="flex justify-between items-center">
+              <div className="grid grid-cols-2 gap-x-12 gap-y-4 text-sm">
+                <div className="flex justify-between items-center border-b border-gray-100 pb-2">
                   <span className="text-slate-500">Unsubscribed</span>
-                  <div className="text-right">
-                    <div className="font-medium">{t.unsubPct}%</div>
-                    <div className="text-xs text-slate-400">👤 {t.unsub}</div>
+                  <div className="text-right flex items-center gap-1">
+                    <span className="font-medium">{t.unsubPct}%</span>
+                    <span className="text-xs">👤</span>
+                    <span className="text-xs text-slate-400">{t.unsub}</span>
                   </div>
                 </div>
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-center border-b border-gray-100 pb-2">
                   <span className="text-slate-500">Hard bounce</span>
-                  <div className="text-right">
-                    <div className="font-medium">{t.hardBouncePct}%</div>
-                    <div className="text-xs text-slate-400">👤 {t.hardBounce.toLocaleString()}</div>
+                  <div className="text-right flex items-center gap-1">
+                    <span className="font-medium">{t.hardBouncePct}%</span>
+                    <span className="text-xs">👤</span>
+                    <span className="text-xs text-slate-400">{t.hardBounce.toLocaleString()}</span>
                   </div>
                 </div>
                 
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-center border-b border-gray-100 pb-2">
                   <span className="text-slate-500">Spam complaints</span>
-                  <div className="text-right">
-                    <div className="font-medium">0.01%</div>
-                    <div className="text-xs text-slate-400">👤 1</div>
+                  <div className="text-right flex items-center gap-1">
+                    <span className="font-medium">0.01%</span>
+                    <span className="text-xs">👤</span>
+                    <span className="text-xs text-slate-400">1</span>
                   </div>
                 </div>
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-center border-b border-gray-100 pb-2">
                   <span className="text-slate-500">Soft bounce</span>
-                  <div className="text-right">
-                    <div className="font-medium">{t.softBouncePct}%</div>
-                    <div className="text-xs text-slate-400">👤 {t.softBounce.toLocaleString()}</div>
+                  <div className="text-right flex items-center gap-1">
+                    <span className="font-medium">{t.softBouncePct}%</span>
+                    <span className="text-xs">👤</span>
+                    <span className="text-xs text-slate-400">{t.softBounce.toLocaleString()}</span>
                   </div>
                 </div>
                 
                 <div className="flex justify-between items-center">
                   <span className="text-slate-500">Forwarded</span>
-                  <div className="text-right">
-                    <div className="font-medium">0%</div>
-                    <div className="text-xs text-slate-400">👤 0</div>
+                  <div className="text-right flex items-center gap-1">
+                    <span className="font-medium">0%</span>
+                    <span className="text-xs">👤</span>
+                    <span className="text-xs text-slate-400">0</span>
                   </div>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-slate-500">Social interactions</span>
-                  <div className="text-right">
-                    <div className="font-medium">0%</div>
-                    <div className="text-xs text-slate-400">👤 0</div>
+                  <div className="text-right flex items-center gap-1">
+                    <span className="font-medium">0%</span>
+                    <span className="text-xs">👤</span>
+                    <span className="text-xs text-slate-400">0</span>
                   </div>
                 </div>
               </div>
@@ -266,7 +278,7 @@ export default function CampaignReportPage() {
           <Header />
 
           {/* Report content */}
-          <div className="px-6 py-6">
+          <div className="pl-8 pr-6 py-6">
             <div className="text-sm text-slate-500 mb-2">
               Campaigns <span className="mx-1">›</span> Report
             </div>
