@@ -3,6 +3,7 @@ import { useRoute, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
 import { Sidebar } from "@/components/layout/sidebar";
+import { Header } from "@/components/layout/header";
 import { useState } from "react";
 
 interface LinkActivityData {
@@ -59,37 +60,17 @@ export default function LinkActivityPage() {
   const currentEmails = linkActivity?.emailClicks.slice(startIndex, endIndex) || [];
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      <Sidebar />
+    <div className="min-h-screen max-h-screen flex bg-gray-50">
+      <div className="hidden lg:block fixed left-0 top-0 h-full">
+        <Sidebar />
+      </div>
       
-      <div className="flex-1 flex flex-col min-h-screen">
-        {/* Header with logo and user info */}
-        <div className="bg-white border-b px-6 py-3 flex-shrink-0">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-green-500 rounded flex items-center justify-center text-white text-sm font-semibold">
-                ML
-              </div>
-              <div className="flex items-center gap-1">
-                <span className="font-medium">Great Daily Blog</span>
-                <span className="text-slate-500 text-sm">Free plan</span>
-                <ChevronDown className="w-4 h-4 text-slate-400" />
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <Button variant="outline" size="sm">Upgrade</Button>
-              <div className="flex items-center gap-2">
-                <span className="text-sm">Omar Atig</span>
-                <span className="text-xs text-slate-500">prime@hhsaahs@gmail.com</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="flex-1 lg:ml-64 overflow-auto min-w-0">
+        {/* Top header - exact MailerLite style */}
+        <Header />
 
-        {/* Scrollable content area */}
-        <div className="flex-1 overflow-y-auto">
-          {/* Breadcrumb and campaign header */}
-          <div className="px-6 py-4">
+        {/* Breadcrumb and campaign header */}
+        <div className="px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex items-center gap-2 text-sm text-slate-600 mb-4">
           <Link href="/campaigns" className="hover:text-blue-600">Campaigns</Link>
           <span>›</span>
@@ -185,7 +166,6 @@ export default function LinkActivityPage() {
                 Next
               </Button>
             </div>
-          </div>
           </div>
         </div>
         </div>
