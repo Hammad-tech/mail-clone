@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Edit, Search, Filter, Settings } from "lucide-react";
+import { Header } from "@/components/layout/header";
+import { Sidebar } from "@/components/layout/sidebar";
 
 interface AutomationData {
   id: string;
@@ -54,13 +56,19 @@ export function Automations() {
   const currentData = activeTab === 'workflows' ? workflows : drafts;
 
   return (
-    <div className="max-w-7xl mx-auto p-6">
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Automations</h1>
-        <Button className="bg-green-600 hover:bg-green-700 text-white">
-          New automation
-        </Button>
-      </div>
+    <div className="flex h-screen bg-gray-50">
+      <Sidebar />
+      <div className="flex flex-col flex-1 min-h-0">
+        <Header />
+        <main className="flex-1 overflow-y-auto">
+          <div className="p-6">
+            <div className="max-w-7xl mx-auto">
+              <div className="flex items-center justify-between mb-8">
+                <h1 className="text-3xl font-bold text-gray-900">Automations</h1>
+                <Button className="bg-green-600 hover:bg-green-700 text-white">
+                  New automation
+                </Button>
+              </div>
 
       {/* Tabs */}
       <div className="border-b border-gray-200 mb-6">
@@ -219,6 +227,10 @@ export function Automations() {
             </div>
           ))
         )}
+              </div>
+            </div>
+          </div>
+        </main>
       </div>
     </div>
   );

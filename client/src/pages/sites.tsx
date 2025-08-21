@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ChevronLeft, ChevronRight, Edit } from "lucide-react";
+import { Header } from "@/components/layout/header";
+import { Sidebar } from "@/components/layout/sidebar";
 
 interface SiteData {
   id: string;
@@ -42,12 +44,18 @@ export function Sites() {
   ]);
 
   return (
-    <div className="max-w-7xl mx-auto p-6">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Sites</h1>
-      </div>
+    <div className="flex h-screen bg-gray-50">
+      <Sidebar />
+      <div className="flex flex-col flex-1 min-h-0">
+        <Header />
+        <main className="flex-1 overflow-y-auto">
+          <div className="p-6">
+            <div className="max-w-7xl mx-auto">
+              <div className="mb-8">
+                <h1 className="text-3xl font-bold text-gray-900 mb-2">Sites</h1>
+              </div>
 
-      <div className="space-y-6">
+              <div className="space-y-6">
         {sites.map((site, index) => (
           <div key={site.id} className="bg-white border border-gray-200 rounded-lg overflow-hidden">
             <div className="p-6">
@@ -120,23 +128,27 @@ export function Sites() {
             </div>
           </div>
         ))}
-      </div>
+              </div>
 
-      {/* Pagination */}
-      <div className="flex items-center justify-between mt-8">
-        <div className="text-sm text-gray-700">
-          Showing 1 to 1 of 1 results
-        </div>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" disabled>
-            <ChevronLeft className="h-4 w-4" />
-            Previous
-          </Button>
-          <Button variant="outline" size="sm" disabled>
-            Next
-            <ChevronRight className="h-4 w-4" />
-          </Button>
-        </div>
+              {/* Pagination */}
+              <div className="flex items-center justify-between mt-8">
+                <div className="text-sm text-gray-700">
+                  Showing 1 to 3 of 3 results
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button variant="outline" size="sm" disabled>
+                    <ChevronLeft className="h-4 w-4" />
+                    Previous
+                  </Button>
+                  <Button variant="outline" size="sm" disabled>
+                    Next
+                    <ChevronRight className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
       </div>
     </div>
   );

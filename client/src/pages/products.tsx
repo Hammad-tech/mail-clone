@@ -1,5 +1,7 @@
 import { ArrowRight, Download, DollarSign, Calendar, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Header } from "@/components/layout/header";
+import { Sidebar } from "@/components/layout/sidebar";
 
 interface ProductType {
   id: string;
@@ -52,10 +54,16 @@ export function Products() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto p-6">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Products</h1>
-      </div>
+    <div className="flex h-screen bg-gray-50">
+      <Sidebar />
+      <div className="flex flex-col flex-1 min-h-0">
+        <Header />
+        <main className="flex-1 overflow-y-auto">
+          <div className="p-6">
+            <div className="max-w-7xl mx-auto">
+              <div className="mb-8">
+                <h1 className="text-3xl font-bold text-gray-900 mb-2">Products</h1>
+              </div>
 
       {/* Product Type Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
@@ -110,6 +118,10 @@ export function Products() {
           <span className="text-sm text-gray-500">Coming soon</span>
           <ArrowRight className="h-4 w-4 text-gray-400" />
         </div>
+              </div>
+            </div>
+          </div>
+        </main>
       </div>
     </div>
   );

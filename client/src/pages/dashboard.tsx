@@ -51,8 +51,8 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen flex bg-gray-50">
-      <div className="hidden lg:block fixed left-0 top-0 h-full">
+    <div className="flex h-screen bg-gray-50">
+      <div className="hidden lg:block">
         <Sidebar />
       </div>
       
