@@ -92,10 +92,12 @@ export default function Dashboard() {
                         <span className="mx-2">•</span>
                         <span>Sent {formatDateTime(latestCampaign.sentAt)}</span>
                       </div>
-                      <Button variant="outline" size="sm" className="px-3 py-1 text-xs">
-                        View report
-                        <ChevronDown className="w-3 h-3 ml-1" />
-                      </Button>
+                      <Link href={`/campaign-report/${latestCampaign.id}`}>
+                        <Button variant="outline" size="sm" className="px-3 py-1 text-xs">
+                          View report
+                          <ChevronDown className="w-3 h-3 ml-1" />
+                        </Button>
+                      </Link>
                     </div>
                   </div>
                   

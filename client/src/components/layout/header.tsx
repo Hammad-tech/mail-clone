@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
+import { Link } from "wouter";
 import { MobileMenu } from "./mobile-menu";
 import type { HeaderConfig } from "@shared/types";
 
@@ -72,9 +73,11 @@ export function Header({ className = "" }: HeaderProps) {
               <ChevronDown className="w-4 h-4 text-gray-400" />
             </Button>
           </div>
-          <Button variant="outline" size="sm" className="px-4 py-2">
-            Upgrade
-          </Button>
+          <Link href="/upgrade">
+            <Button variant="outline" size="sm" className="px-4 py-2">
+              Upgrade
+            </Button>
+          </Link>
         </div>
         
         <div className="flex items-center space-x-4">
