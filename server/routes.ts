@@ -161,6 +161,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get("/api/campaigns/count/:status", async (req, res) => {
+    try {
+      const { status } = req.params;
+      const campaigns = await storage.getCampaigns();
+      const count = campaigns.filter(campaign => {
+        if (status === "sent") return campaign.status === "sent";
+        if (status === "drafts") return campaign.status === "draft";
+        if (status === "outbox") return campaign.status === "scheduled";
+        return false;
+      }).length;
+      res.json(count);
+    } catch (error) {
+      console.error("Error fetching campaign count:", error);
+      res.status(500).json({ message: "Failed to fetch campaign count" });
+    }
+  });
+
   app.post("/api/campaigns", async (req, res) => {
     try {
       const validatedData = insertCampaignSchema.parse(req.body);
