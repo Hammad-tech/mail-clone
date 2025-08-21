@@ -146,7 +146,7 @@ export default function Upgrade() {
           </div>
 
           {/* Pricing cards - Larger cards like original */}
-          <div className="flex flex-col md:flex-row mb-12 max-w-6xl mx-auto bg-white dark:bg-gray-900 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 min-h-[600px]">
+          <div className="flex flex-col md:flex-row mb-12 max-w-6xl mx-auto bg-white dark:bg-gray-900 rounded-lg overflow-visible border border-gray-200 dark:border-gray-700 min-h-[600px] mt-8">
             {/* Enterprise */}
             <div className="flex-1 p-6 relative border-r border-gray-200 dark:border-gray-700">
               <h3 className="text-lg font-semibold text-black dark:text-white mb-4">Enterprise</h3>
@@ -177,7 +177,7 @@ export default function Upgrade() {
 
             {/* Advanced - Elevated with Best Value */}
             <div className="flex-1 bg-green-50 dark:bg-green-900/20 p-6 relative border-r border-gray-200 dark:border-gray-700 -mx-px border-l-2 border-r-2 border-green-200 dark:border-green-700 shadow-lg z-10">
-              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-4 py-2 rounded text-sm font-medium">
+              <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-4 py-2 rounded text-sm font-medium whitespace-nowrap">
                 🎯 Best value
               </div>
               <div className="flex items-center justify-between mb-4 mt-4">
