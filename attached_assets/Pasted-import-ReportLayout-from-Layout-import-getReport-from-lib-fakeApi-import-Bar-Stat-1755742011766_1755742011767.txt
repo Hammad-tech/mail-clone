@@ -1,0 +1,95 @@
+import ReportLayout from "./Layout";
+import { getReport } from "@/lib/fakeApi";
+import { Bar, StatKPI } from "@/components/report/StatKPI";
+import OpensClicksChart from "@/components/report/OpensClicksChart";
+import ReadingEnvironment from "@/components/report/ReadingEnvironment";
+import TopEmailClientsTable from "@/components/report/TopEmailClientsTable";
+import LinkActivityTable from "@/components/report/LinkActivityTable";
+
+const Tab = ({ label, active=false }: { label: string; active?: boolean }) => (
+  <button className={`px-3 py-3 -mb-px border-b-2 ${active ? "border-emerald-600 text-emerald-700 font-medium" : "border-transparent text-slate-600 hover:text-slate-800"}`}>{label}</button>
+);
+
+export default function CampaignReportOverview() {
+  const r = getReport();
+  const t = r.totals;
+
+  return (
+    <ReportLayout
+      tab={<>
+        <Tab label="Overview" active />
+        <a href="./ViewEmail"><Tab label="View email" /></a>
+        <a href="./SubscriberActivity"><Tab label="Subscriber activity" /></a>
+        <a href="./LinkActivity"><Tab label="Link activity" /></a>
+        <a href="./LocationData"><Tab label="Location data" /></a>
+      </>}
+    >
+      {/* KPIs */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-slate-200 rounded-lg overflow-hidden">
+        <div className="bg-white">
+          <StatKPI title="Total emails sent" value={<span>{r.totals.sent.toLocaleString()}</span>} />
+        </div>
+        <div className="bg-white">
+          <StatKPI title="Opened" value={<span>{t.openedPct}%</span>} right={<Bar pct={t.openedPct} />} />
+        </div>
+        <div className="bg-white">
+          <StatKPI title="Clicked" value={<span>{t.clickedPct}%</span>} right={<Bar pct={t.clickedPct} colorClass="bg-blue-500" />} />
+        </div>
+        <div className="bg-white">
+          <StatKPI title="Click to open rate" value={<span>{t.ctorPct}%</span>} right={<Bar pct={t.ctorPct} colorClass="bg-violet-500" />} />
+        </div>
+      </div>
+
+      {/* second line metrics */}
+      <div className="mt-4 grid md:grid-cols-2 gap-4">
+        <div className="bg-white border rounded-lg p-4">
+          <div className="grid grid-cols-2 gap-4 text-sm">
+            <div>
+              <div className="text-slate-500">Unsubscribed</div>
+              <div className="font-medium">{t.unsub} <span className="text-slate-500">• {t.unsubPct}%</span></div>
+            </div>
+            <div>
+              <div className="text-slate-500">Hard bounce</div>
+              <div className="font-medium">{t.hardBounce.toLocaleString()} <span className="text-slate-500">• {t.hardBouncePct}%</span></div>
+            </div>
+            <div>
+              <div className="text-slate-500">Spam complaints</div>
+              <div className="font-medium">1 <span className="text-slate-500">• 0.01%</span></div>
+            </div>
+            <div>
+              <div className="text-slate-500">Soft bounce</div>
+              <div className="font-medium">{t.softBounce.toLocaleString()} <span className="text-slate-500">• {t.softBouncePct}%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* opens vs clicks */}
+      <div className="mt-6 bg-white border rounded-lg p-4">
+        <div className="flex items-center justify-between">
+          <h3 className="font-medium">Opens and clicks for the first 24 hours</h3>
+          <button className="px-3 py-1.5 rounded border text-sm">Export ▾</button>
+        </div>
+        <OpensClicksChart data={r.series24h} />
+      </div>
+
+      {/* env + top clients */}
+      <div className="mt-6 grid md:grid-cols-2 gap-6">
+        <div className="bg-white border rounded-lg p-4">
+          <h3 className="font-medium">Reading environment</h3>
+          <ReadingEnvironment env={r.env} />
+        </div>
+        <div className="bg-white border rounded-lg p-4">
+          <h3 className="font-medium">Top email clients</h3>
+          <TopEmailClientsTable rows={r.clients.slice(0,10)} />
+        </div>
+      </div>
+
+      {/* links */}
+      <div className="mt-6 bg-white border rounded-lg p-4">
+        <div className="flex items-center justify-between"><h3 className="font-medium">Link activity</h3><button className="px-3 py-1.5 rounded border text-sm">All activity</button></div>
+        <div className="mt-3"><LinkActivityTable rows={r.links} /></div>
+      </div>
+    </ReportLayout>
+  );
+}
