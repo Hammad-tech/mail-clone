@@ -1,8 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { useRoute } from "wouter";
+import { useRoute, Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
-import { Link } from "wouter";
+import { ChevronDown } from "lucide-react";
 
 interface LinkActivityData {
   campaignId: string;
@@ -36,107 +35,123 @@ export default function LinkActivityPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 p-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center py-8">Loading link activity...</div>
-        </div>
+      <div className="min-h-screen bg-gray-50">
+        <div className="text-center py-8">Loading...</div>
       </div>
     );
   }
 
-  if (error) {
+  if (error || !linkActivity) {
     return (
-      <div className="min-h-screen bg-gray-50 p-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center py-8">
-            <div className="text-red-600">Error loading link activity</div>
-            <div className="text-sm text-gray-500 mt-2">{error.message}</div>
-            <div className="text-sm text-gray-500 mt-1">Campaign: {params?.campaignId}</div>
-            <div className="text-sm text-gray-500">URL: {linkUrl}</div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (!linkActivity) {
-    return (
-      <div className="min-h-screen bg-gray-50 p-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center py-8">Link activity not found</div>
-        </div>
+      <div className="min-h-screen bg-gray-50">
+        <div className="text-center py-8 text-red-600">Error loading link activity</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center gap-4 mb-6">
-          <Link href={`/campaign-report/${params?.campaignId}`}>
-            <Button variant="ghost" size="sm" className="flex items-center gap-2">
-              <ArrowLeft className="w-4 h-4" />
-              Back to campaign
-            </Button>
-          </Link>
+    <div className="min-h-screen bg-gray-50">
+      {/* Header with logo and user info */}
+      <div className="bg-white border-b px-6 py-3">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-green-500 rounded flex items-center justify-center text-white text-sm font-semibold">
+              ML
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="font-medium">Great Daily Blog</span>
+              <span className="text-slate-500 text-sm">Free plan</span>
+              <ChevronDown className="w-4 h-4 text-slate-400" />
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            <Button variant="outline" size="sm">Upgrade</Button>
+            <div className="flex items-center gap-2">
+              <span className="text-sm">Omar Atig</span>
+              <span className="text-xs text-slate-500">prime@hhsaahs@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Breadcrumb and campaign header */}
+      <div className="px-6 py-4">
+        <div className="flex items-center gap-2 text-sm text-slate-600 mb-4">
+          <Link href="/campaigns" className="hover:text-blue-600">Campaigns</Link>
+          <span>›</span>
+          <span>Report</span>
+        </div>
+        
+        <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-semibold">Link Activity Details</h1>
-            <p className="text-slate-600">{linkActivity.linkLabel}</p>
+            <h1 className="text-2xl font-semibold text-slate-900">Home Renovation</h1>
+            <div className="flex items-center gap-2 text-sm text-slate-600 mt-1">
+              <span>📅</span>
+              <span>Sent on 2025-04-03 19:14:05</span>
+            </div>
+          </div>
+          <Button variant="outline" className="flex items-center gap-1">
+            Actions
+            <ChevronDown className="w-4 h-4" />
+          </Button>
+        </div>
+
+        {/* Tab navigation */}
+        <div className="flex gap-6 border-b mb-6">
+          <Link href={`/campaign-report/${params?.campaignId}`} className="pb-2 text-slate-600 hover:text-blue-600">
+            Overview
+          </Link>
+          <span className="pb-2 text-slate-600">View email</span>
+          <span className="pb-2 text-slate-600">Subscriber activity</span>
+          <span className="pb-2 text-blue-600 border-b-2 border-blue-600 font-medium">Link activity</span>
+          <span className="pb-2 text-slate-600">Location data</span>
+        </div>
+
+        {/* Warning message */}
+        <div className="bg-orange-50 border-l-4 border-orange-400 p-4 mb-6">
+          <div className="flex items-center">
+            <span className="text-orange-600 mr-2">⚠️</span>
+            <span className="text-sm text-orange-800">
+              Clicked on: {linkUrl || linkActivity.linkUrl}
+            </span>
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div className="bg-white p-4 rounded-lg border">
-            <div className="text-2xl font-semibold">{linkActivity.totalClicks}</div>
-            <div className="text-slate-500 text-sm">Total clicks</div>
-          </div>
-          <div className="bg-white p-4 rounded-lg border">
-            <div className="text-2xl font-semibold">{linkActivity.uniqueClicks}</div>
-            <div className="text-slate-500 text-sm">Unique clicks</div>
-          </div>
-          <div className="bg-white p-4 rounded-lg border">
-            <div className="text-2xl font-semibold">{linkActivity.emailClicks.length}</div>
-            <div className="text-slate-500 text-sm">Total emails</div>
-          </div>
+        {/* Actions dropdown */}
+        <div className="mb-6">
+          <Button variant="outline" className="flex items-center gap-1">
+            Actions
+            <ChevronDown className="w-4 h-4" />
+          </Button>
         </div>
 
-        {/* Email clicks table */}
-        <div className="bg-white rounded-lg border">
-          <div className="p-4 border-b">
-            <h3 className="font-medium">Email Clicks</h3>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-gray-200 bg-gray-50">
-                  <th className="text-left py-3 px-4 font-medium text-slate-700">Email</th>
-                  <th className="text-right py-3 px-4 font-medium text-slate-700">Clicks</th>
-                  <th className="text-right py-3 px-4 font-medium text-slate-700">Last clicked</th>
+        {/* Email table */}
+        <div className="bg-white rounded border">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b bg-gray-50">
+                <th className="text-left py-3 px-4 w-8">
+                  <input type="checkbox" className="rounded" />
+                </th>
+                <th className="text-left py-3 px-4 font-medium text-slate-700">Email</th>
+                <th className="text-right py-3 px-4 font-medium text-green-600">Clicks</th>
+              </tr>
+            </thead>
+            <tbody>
+              {linkActivity.emailClicks.map((emailClick, i) => (
+                <tr key={i} className="border-b hover:bg-gray-50">
+                  <td className="py-3 px-4">
+                    <input type="checkbox" className="rounded" />
+                  </td>
+                  <td className="py-3 px-4 text-green-600">{emailClick.email}</td>
+                  <td className="py-3 px-4 text-right">{emailClick.clicks}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {linkActivity.emailClicks.map((emailClick, i) => (
-                  <tr key={i} className={`${i % 2 === 1 ? 'bg-gray-50' : 'bg-white'} hover:bg-blue-50`}>
-                    <td className="py-3 px-4 text-green-600">{emailClick.email}</td>
-                    <td className="py-3 px-4 text-right font-medium">{emailClick.clicks}</td>
-                    <td className="py-3 px-4 text-right text-slate-600">
-                      {new Date(emailClick.lastClickedAt).toLocaleDateString('en-US', {
-                        month: 'short',
-                        day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit'
-                      })}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
           
-          {/* Pagination footer */}
-          <div className="flex items-center justify-between p-4 border-t text-sm text-slate-500">
+          {/* Pagination */}
+          <div className="flex items-center justify-between px-4 py-3 border-t text-sm text-slate-500">
             <span>Showing 1 to {linkActivity.emailClicks.length} of {linkActivity.emailClicks.length} results</span>
             <div className="flex gap-2">
               <Button variant="outline" size="sm" disabled>Previous</Button>
