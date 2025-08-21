@@ -2,6 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useRoute, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
+import { Sidebar } from "@/components/layout/sidebar";
+import { useState } from "react";
 
 interface LinkActivityData {
   campaignId: string;
@@ -19,6 +21,8 @@ interface LinkActivityData {
 export default function LinkActivityPage() {
   const [match, params] = useRoute("/campaign-report/:campaignId/link-activity");
   const linkUrl = new URLSearchParams(window.location.search).get('url');
+  const [currentPage, setCurrentPage] = useState(0);
+  const itemsPerPage = 30;
   
   const { data: linkActivity, isLoading, error } = useQuery<LinkActivityData>({
     queryKey: ['/api/campaigns', params?.campaignId, 'link-activity', linkUrl],
@@ -49,33 +53,41 @@ export default function LinkActivityPage() {
     );
   }
 
+  const totalPages = Math.ceil((linkActivity?.emailClicks.length || 0) / itemsPerPage);
+  const startIndex = currentPage * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const currentEmails = linkActivity?.emailClicks.slice(startIndex, endIndex) || [];
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header with logo and user info */}
-      <div className="bg-white border-b px-6 py-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-green-500 rounded flex items-center justify-center text-white text-sm font-semibold">
-              ML
-            </div>
-            <div className="flex items-center gap-1">
-              <span className="font-medium">Great Daily Blog</span>
-              <span className="text-slate-500 text-sm">Free plan</span>
-              <ChevronDown className="w-4 h-4 text-slate-400" />
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <Button variant="outline" size="sm">Upgrade</Button>
+    <div className="min-h-screen bg-gray-50 flex">
+      <Sidebar />
+      
+      <div className="flex-1">
+        {/* Header with logo and user info */}
+        <div className="bg-white border-b px-6 py-3">
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-sm">Omar Atig</span>
-              <span className="text-xs text-slate-500">prime@hhsaahs@gmail.com</span>
+              <div className="w-8 h-8 bg-green-500 rounded flex items-center justify-center text-white text-sm font-semibold">
+                ML
+              </div>
+              <div className="flex items-center gap-1">
+                <span className="font-medium">Great Daily Blog</span>
+                <span className="text-slate-500 text-sm">Free plan</span>
+                <ChevronDown className="w-4 h-4 text-slate-400" />
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <Button variant="outline" size="sm">Upgrade</Button>
+              <div className="flex items-center gap-2">
+                <span className="text-sm">Omar Atig</span>
+                <span className="text-xs text-slate-500">prime@hhsaahs@gmail.com</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Breadcrumb and campaign header */}
-      <div className="px-6 py-4">
+        {/* Breadcrumb and campaign header */}
+        <div className="px-6 py-4">
         <div className="flex items-center gap-2 text-sm text-slate-600 mb-4">
           <Link href="/campaigns" className="hover:text-blue-600">Campaigns</Link>
           <span>›</span>
@@ -138,7 +150,7 @@ export default function LinkActivityPage() {
               </tr>
             </thead>
             <tbody>
-              {linkActivity.emailClicks.map((emailClick, i) => (
+              {currentEmails.map((emailClick, i) => (
                 <tr key={i} className="border-b hover:bg-gray-50">
                   <td className="py-3 px-4">
                     <input type="checkbox" className="rounded" />
@@ -152,12 +164,27 @@ export default function LinkActivityPage() {
           
           {/* Pagination */}
           <div className="flex items-center justify-between px-4 py-3 border-t text-sm text-slate-500">
-            <span>Showing 1 to {linkActivity.emailClicks.length} of {linkActivity.emailClicks.length} results</span>
+            <span>Showing {startIndex + 1} to {Math.min(endIndex, linkActivity.emailClicks.length)} of {linkActivity.emailClicks.length} results</span>
             <div className="flex gap-2">
-              <Button variant="outline" size="sm" disabled>Previous</Button>
-              <Button variant="outline" size="sm" disabled>Next</Button>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                disabled={currentPage === 0}
+                onClick={() => setCurrentPage(Math.max(0, currentPage - 1))}
+              >
+                Previous
+              </Button>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                disabled={currentPage >= totalPages - 1}
+                onClick={() => setCurrentPage(Math.min(totalPages - 1, currentPage + 1))}
+              >
+                Next
+              </Button>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
