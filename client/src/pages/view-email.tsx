@@ -77,53 +77,9 @@ export default function ViewEmailPage() {
   }
 
   const rows = [
-    { label: "Subject", value: campaign.subject },
-    {
-      label: "Sender",
-      value: (
-        <span>
-          {campaign.senderName} <span className="text-gray-500">({campaign.senderEmail})</span>
-        </span>
-      ),
-    },
-    { label: "Language", value: campaign.language },
-    {
-      label: "",
-      value: (
-        <div className="flex items-center gap-2">
-          <input
-            readOnly
-            className="w-full md:w-auto truncate rounded border px-2 py-1 text-sm bg-gray-50"
-            value={campaign.previewUrl}
-          />
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              navigator.clipboard.writeText(campaign.previewUrl);
-            }}
-          >
-            Copy URL
-          </Button>
-          <span className="text-sm text-gray-600">Click map</span>
-          <label className="relative inline-flex cursor-pointer items-center">
-            <input
-              type="checkbox"
-              className="peer sr-only"
-              checked={clickMapOn}
-              onChange={(e) => setClickMapOn(e.target.checked)}
-              disabled={!campaign.clickMapSupported}
-            />
-            <div className="h-6 w-11 rounded-full bg-gray-200 peer-checked:bg-green-500 transition-colors"></div>
-            <div className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition-transform peer-checked:translate-x-5" />
-          </label>
-          <Button variant="outline" size="sm">
-            More
-            <ChevronDown className="w-4 h-4 ml-1" />
-          </Button>
-        </div>
-      ),
-    },
+    { label: "Subject", value: "🏠 Planning a Home Renovation? Don't Start Without This!" },
+    { label: "Sender", value: "Great daily Blog (newsletter@greatdailyblog.com)" },
+    { label: "Language", value: "English" },
   ];
 
   return (
@@ -180,29 +136,106 @@ export default function ViewEmailPage() {
           {/* Details Table */}
           <DetailsTable rows={rows} />
 
+          {/* URL and Controls Row */}
+          <div className="mt-4 flex items-center gap-3 bg-gray-50 p-3 rounded border">
+            <input
+              readOnly
+              className="flex-1 px-3 py-2 text-sm border rounded bg-white"
+              value="https://preview.mailerlite.io/preview/1396772/emails/150687983239486532"
+            />
+            <Button variant="outline" size="sm">
+              Copy URL
+            </Button>
+            <span className="text-sm text-gray-600">Click map</span>
+            <label className="relative inline-flex cursor-pointer items-center">
+              <input
+                type="checkbox"
+                className="peer sr-only"
+                checked={clickMapOn}
+                onChange={(e) => setClickMapOn(e.target.checked)}
+              />
+              <div className="h-6 w-11 rounded-full bg-gray-200 peer-checked:bg-green-500 transition-colors"></div>
+              <div className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition-transform peer-checked:translate-x-5" />
+            </label>
+            <Button variant="outline" size="sm">
+              More
+              <ChevronDown className="w-4 h-4 ml-1" />
+            </Button>
+          </div>
+
           {/* View in browser link */}
           <div className="mt-3 text-right">
-            {campaign.viewInBrowserUrl && (
-              <a
-                href={campaign.viewInBrowserUrl}
-                className="text-sm text-gray-600 hover:text-gray-900 underline"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View in browser
-              </a>
-            )}
+            <a
+              href="https://preview.mailerlite.io/preview/1396772/emails/150687983239486532"
+              className="text-sm text-gray-600 hover:text-gray-900 underline"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View in browser
+            </a>
           </div>
 
           {/* Email Preview */}
           <div className="mt-4 mb-8">
-            <div className="rounded-lg border border-gray-200 overflow-hidden bg-white">
-              <img 
-                src="/api/placeholder/600/800" 
-                alt="Email Template Preview" 
-                className="w-full h-auto max-w-full"
-                style={{ maxHeight: '1200px', objectFit: 'contain' }}
-              />
+            <div className="rounded-lg border border-gray-200 overflow-hidden bg-black">
+              <div className="w-full bg-black text-white p-8 min-h-[800px] flex flex-col items-center">
+                {/* Header */}
+                <div className="text-center mb-8">
+                  <div className="text-orange-500 text-2xl font-bold mb-2">Great Daily Blog</div>
+                  <div className="text-sm text-gray-400">HOME RENOVATION</div>
+                </div>
+
+                {/* Main Content */}
+                <div className="max-w-md text-center">
+                  <div className="mb-6">
+                    <div className="w-48 h-32 bg-gray-600 rounded mx-auto mb-4 flex items-center justify-center">
+                      <span className="text-gray-400">🔨 Construction Tools</span>
+                    </div>
+                  </div>
+                  
+                  <h1 className="text-xl font-bold mb-4">
+                    Renovating? Avoid costly mistakes with these expert tips! 🏠 ✨
+                  </h1>
+                  
+                  <p className="text-gray-300 text-sm mb-6">
+                    A successful home renovation isn't just about picking colors and materials—it's about careful planning and smart decision-making to avoid costly mistakes.
+                  </p>
+                  
+                  <div className="text-left text-sm text-gray-300 mb-6">
+                    <div className="mb-2">✅ In this blog, you'll discover:</div>
+                    <div className="mb-1">🟢 The most overlooked steps in home renovation</div>
+                    <div className="mb-1">🟢 How to budget wisely and avoid overspending</div>
+                    <div className="mb-1">🟢 Key tips for choosing the right contractor</div>
+                    <div className="mb-1">🟢 The top safety things for the job</div>
+                  </div>
+                  
+                  <p className="text-gray-300 text-sm mb-6">
+                    Whether you're upgrading elements or improving functionality, this step-by-step guide will help you steer clear of your dream home in a timely fashion.
+                  </p>
+                  
+                  <button className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-medium mb-8">
+                    Read Full Story
+                  </button>
+                </div>
+
+                {/* Footer */}
+                <div className="mt-auto">
+                  <div className="text-center text-gray-400 text-sm mb-4">
+                    <div className="mb-2">Latest stories</div>
+                    <div className="mb-2">Are you ready for a journey through the most captivating narratives of the week? Our "Latest Week Stories" section is here to satisfy your thirst for knowledge, inspiration, and creativity.</div>
+                    <div className="mb-4">
+                      <strong>Navigating the Maze: A Guide to Choosing the Right Mortgage</strong>
+                    </div>
+                    <div className="mb-4">Read more</div>
+                    <div className="mb-4">Great Daily Blog</div>
+                    <div className="flex justify-center space-x-3">
+                      <span>📧</span>
+                      <span>📱</span>
+                      <span>🌐</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
