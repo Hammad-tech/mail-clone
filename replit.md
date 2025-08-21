@@ -6,6 +6,15 @@ This is a full-stack email marketing dashboard application built as a MailerLite
 
 Preferred communication style: Simple, everyday language.
 
+## Layout Requirements
+- Minimal gap between left navigation and main content area
+- Pixel-perfect accuracy with iterative refinements based on screenshot comparisons
+- Use person symbols (👤) for subscriber/user counts
+- Top Email clients table displays maximum 10 entries with pagination
+- Reading environment and Top email clients components must have matching vertical heights
+- Proper dividers between data sections and correct vertical alignment
+- Campaign reports must show unique data per campaign, not hardcoded values
+
 # System Architecture
 
 ## Frontend Architecture

@@ -66,13 +66,13 @@ export default function CampaignReportPage() {
               <div className="grid grid-cols-3 gap-8 mb-6">
                 <div>
                   <div className="text-slate-500 text-sm">Opened</div>
-                  <div className="text-xl font-semibold">△ {t.opened.toLocaleString()}</div>
+                  <div className="text-lg font-medium">👤 {t.opened.toLocaleString()}</div>
                   <div className="text-2xl font-semibold">{t.openedPct}%</div>
                   <Bar pct={t.openedPct} colorClass="bg-emerald-500" />
                 </div>
                 <div>
                   <div className="text-slate-500 text-sm">Clicked</div>
-                  <div className="text-xl font-semibold">△ {t.clicked}</div>
+                  <div className="text-lg font-medium">👤 {t.clicked}</div>
                   <div className="text-2xl font-semibold">{t.clickedPct}%</div>
                   <Bar pct={t.clickedPct} colorClass="bg-blue-500" />
                 </div>
@@ -83,33 +83,54 @@ export default function CampaignReportPage() {
                 </div>
               </div>
               
+              {/* Divider */}
+              <div className="border-t border-gray-200 my-6"></div>
+              
               {/* Two columns, three rows for additional metrics */}
               <div className="grid grid-cols-2 gap-x-8 gap-y-4 text-sm">
-                <div className="flex justify-between">
+                <div className="flex justify-between items-center">
                   <span className="text-slate-500">Unsubscribed</span>
-                  <span className="font-medium">{t.unsubPct}%</span>
+                  <div className="text-right">
+                    <div className="font-medium">{t.unsubPct}%</div>
+                    <div className="text-xs text-slate-400">👤 {t.unsub}</div>
+                  </div>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between items-center">
                   <span className="text-slate-500">Hard bounce</span>
-                  <span className="font-medium">{t.hardBouncePct}%</span>
+                  <div className="text-right">
+                    <div className="font-medium">{t.hardBouncePct}%</div>
+                    <div className="text-xs text-slate-400">👤 {t.hardBounce.toLocaleString()}</div>
+                  </div>
                 </div>
                 
-                <div className="flex justify-between">
+                <div className="flex justify-between items-center">
                   <span className="text-slate-500">Spam complaints</span>
-                  <span className="font-medium">0.01%</span>
+                  <div className="text-right">
+                    <div className="font-medium">0.01%</div>
+                    <div className="text-xs text-slate-400">👤 1</div>
+                  </div>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between items-center">
                   <span className="text-slate-500">Soft bounce</span>
-                  <span className="font-medium">{t.softBouncePct}%</span>
+                  <div className="text-right">
+                    <div className="font-medium">{t.softBouncePct}%</div>
+                    <div className="text-xs text-slate-400">👤 {t.softBounce.toLocaleString()}</div>
+                  </div>
                 </div>
                 
-                <div className="flex justify-between">
+                <div className="flex justify-between items-center">
                   <span className="text-slate-500">Forwarded</span>
-                  <span className="font-medium">0%</span>
+                  <div className="text-right">
+                    <div className="font-medium">0%</div>
+                    <div className="text-xs text-slate-400">👤 0</div>
+                  </div>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between items-center">
                   <span className="text-slate-500">Social interactions</span>
-                  <span className="font-medium">0%</span>
+                  <div className="text-right">
+                    <div className="font-medium">0%</div>
+                    <div className="text-xs text-slate-400">👤 0</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -128,15 +149,19 @@ export default function CampaignReportPage() {
               <OpensClicksChart data={report.series24h} />
             </div>
 
-            {/* Environment + top clients */}
+            {/* Environment + top clients - matching heights */}
             <div className="mt-6 grid md:grid-cols-2 gap-6">
-              <div className="bg-white border rounded-lg p-4">
-                <h3 className="font-medium">Reading environment</h3>
-                <ReadingEnvironment env={report.env} />
+              <div className="bg-white border rounded-lg p-4 h-[400px] flex flex-col">
+                <h3 className="font-medium mb-4">Reading environment</h3>
+                <div className="flex-1 flex items-center justify-center">
+                  <ReadingEnvironment env={report.env} />
+                </div>
               </div>
-              <div className="bg-white border rounded-lg p-4">
-                <h3 className="font-medium">Top email clients</h3>
-                <TopEmailClientsTable rows={report.clients.slice(0, 10)} />
+              <div className="bg-white border rounded-lg p-4 h-[400px] flex flex-col">
+                <h3 className="font-medium mb-4">Top email clients</h3>
+                <div className="flex-1 overflow-auto">
+                  <TopEmailClientsTable rows={report.clients} />
+                </div>
               </div>
             </div>
 
@@ -241,7 +266,7 @@ export default function CampaignReportPage() {
           <Header />
 
           {/* Report content */}
-          <div className="px-4 sm:px-6 lg:px-8 py-6">
+          <div className="pl-0 pr-4 sm:pr-6 lg:pr-8 py-6">
             <div className="text-sm text-slate-500 mb-2">
               Campaigns <span className="mx-1">›</span> Report
             </div>
