@@ -65,18 +65,18 @@ export default function CampaignReportPage() {
               {/* Three metrics in horizontal row */}
               <div className="grid grid-cols-3 gap-8 mb-6">
                 <div className="border-r border-gray-200 pr-8">
-                  <div className="text-slate-500 text-sm mb-1">Opened</div>
-                  <div className="text-lg font-medium mb-1 flex items-center gap-1">
-                    <span>👤</span>
+                  <div className="text-slate-500 text-sm mb-1 flex items-center gap-1">
+                    <span>Opened</span>
+                    <span className="text-xs">👤</span>
                     <span>{t.opened.toLocaleString()}</span>
                   </div>
                   <div className="text-2xl font-semibold mb-2">{t.openedPct}%</div>
                   <Bar pct={t.openedPct} colorClass="bg-emerald-500" />
                 </div>
                 <div className="border-r border-gray-200 pr-8">
-                  <div className="text-slate-500 text-sm mb-1">Clicked</div>
-                  <div className="text-lg font-medium mb-1 flex items-center gap-1">
-                    <span>👤</span>
+                  <div className="text-slate-500 text-sm mb-1 flex items-center gap-1">
+                    <span>Clicked</span>
+                    <span className="text-xs">👤</span>
                     <span>{t.clicked}</span>
                   </div>
                   <div className="text-2xl font-semibold mb-2">{t.clickedPct}%</div>
@@ -95,54 +95,54 @@ export default function CampaignReportPage() {
               {/* Two columns, three rows for additional metrics */}
               <div className="grid grid-cols-2 gap-x-12 gap-y-4 text-sm">
                 <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                  <span className="text-slate-500">Unsubscribed</span>
-                  <div className="text-right flex items-center gap-1">
-                    <span className="font-medium">{t.unsubPct}%</span>
+                  <div className="text-slate-500 flex items-center gap-1">
+                    <span>Unsubscribed</span>
                     <span className="text-xs">👤</span>
-                    <span className="text-xs text-slate-400">{t.unsub}</span>
+                    <span>{t.unsub}</span>
                   </div>
+                  <span className="font-medium">{t.unsubPct}%</span>
                 </div>
                 <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                  <span className="text-slate-500">Hard bounce</span>
-                  <div className="text-right flex items-center gap-1">
-                    <span className="font-medium">{t.hardBouncePct}%</span>
+                  <div className="text-slate-500 flex items-center gap-1">
+                    <span>Hard bounce</span>
                     <span className="text-xs">👤</span>
-                    <span className="text-xs text-slate-400">{t.hardBounce.toLocaleString()}</span>
+                    <span>{t.hardBounce.toLocaleString()}</span>
                   </div>
+                  <span className="font-medium">{t.hardBouncePct}%</span>
                 </div>
                 
                 <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                  <span className="text-slate-500">Spam complaints</span>
-                  <div className="text-right flex items-center gap-1">
-                    <span className="font-medium">0.01%</span>
+                  <div className="text-slate-500 flex items-center gap-1">
+                    <span>Spam complaints</span>
                     <span className="text-xs">👤</span>
-                    <span className="text-xs text-slate-400">1</span>
+                    <span>1</span>
                   </div>
+                  <span className="font-medium">0.01%</span>
                 </div>
                 <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                  <span className="text-slate-500">Soft bounce</span>
-                  <div className="text-right flex items-center gap-1">
-                    <span className="font-medium">{t.softBouncePct}%</span>
+                  <div className="text-slate-500 flex items-center gap-1">
+                    <span>Soft bounce</span>
                     <span className="text-xs">👤</span>
-                    <span className="text-xs text-slate-400">{t.softBounce.toLocaleString()}</span>
+                    <span>{t.softBounce.toLocaleString()}</span>
                   </div>
+                  <span className="font-medium">{t.softBouncePct}%</span>
                 </div>
                 
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-500">Forwarded</span>
-                  <div className="text-right flex items-center gap-1">
-                    <span className="font-medium">0%</span>
+                  <div className="text-slate-500 flex items-center gap-1">
+                    <span>Forwarded</span>
                     <span className="text-xs">👤</span>
-                    <span className="text-xs text-slate-400">0</span>
+                    <span>0</span>
                   </div>
+                  <span className="font-medium">0%</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-500">Social interactions</span>
-                  <div className="text-right flex items-center gap-1">
-                    <span className="font-medium">0%</span>
+                  <div className="text-slate-500 flex items-center gap-1">
+                    <span>Social interactions</span>
                     <span className="text-xs">👤</span>
-                    <span className="text-xs text-slate-400">0</span>
+                    <span>0</span>
                   </div>
+                  <span className="font-medium">0%</span>
                 </div>
               </div>
             </div>
