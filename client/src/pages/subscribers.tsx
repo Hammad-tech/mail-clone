@@ -79,7 +79,7 @@ export default function SubscribersPage() {
 
   // Fetch subscriber data based on active tab
   const { data: subscribersData, isLoading: subscribersLoading } = useQuery({
-    queryKey: [`/api/subscribers/all/${showingFilter}/${currentPage}`],
+    queryKey: [`/api/subscribers?limit=50&offset=${(currentPage - 1) * 50}`],
     enabled: activeTab === "all",
   }) as { data: { data: SubscriberData[] } | undefined; isLoading: boolean };
 
@@ -165,7 +165,7 @@ export default function SubscribersPage() {
   };
 
   const renderAllSubscribers = () => {
-    console.log('Rendering subscribers:', { subscribersData, subscribersLoading });
+    console.log('Rendering subscribers:', { subscribersData, subscribersLoading, dataLength: subscribersData?.data?.length });
     
     return (
     <div className="space-y-6">
@@ -255,7 +255,7 @@ export default function SubscribersPage() {
         <div className="divide-y divide-gray-200">
           {subscribersLoading ? (
             <div className="px-4 py-8 text-center text-gray-500">Loading subscribers...</div>
-          ) : subscribersData?.data && subscribersData.data.length > 0 ? (
+          ) : (subscribersData && Array.isArray(subscribersData.data) && subscribersData.data.length > 0) ? (
             subscribersData.data.map((subscriber: SubscriberData) => (
               <div key={subscriber.id} className="px-4 py-3 hover:bg-gray-50">
                 <div className="grid grid-cols-12 items-center">
@@ -373,15 +373,15 @@ export default function SubscribersPage() {
                       <div className="flex items-center gap-8">
                         <div className="text-center px-6">
                           <div className="text-xs text-gray-500 mb-1">Subscribers</div>
-                          <div className="text-2xl font-bold text-gray-900">{group.subscriberCount}</div>
+                          <div className="text-lg font-bold text-gray-900">{group.subscriberCount}</div>
                         </div>
                         <div className="text-center px-6 border-l border-green-200">
                           <div className="text-xs text-gray-500 mb-1">Open rate</div>
-                          <div className="text-2xl font-bold text-gray-900">{Number(group.openRate).toFixed(0)}%</div>
+                          <div className="text-lg font-bold text-gray-900">{Number(group.openRate).toFixed(0)}%</div>
                         </div>
                         <div className="text-center px-6 border-l border-blue-200">
                           <div className="text-xs text-gray-500 mb-1">Click rate</div>
-                          <div className="text-2xl font-bold text-gray-900">{Number(group.clickRate).toFixed(0)}%</div>
+                          <div className="text-lg font-bold text-gray-900">{Number(group.clickRate).toFixed(0)}%</div>
                         </div>
                         <div className="flex items-center gap-2">
                           <Button variant="outline" size="sm">
