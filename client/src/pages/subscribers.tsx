@@ -79,7 +79,7 @@ export default function SubscribersPage() {
 
   // Fetch subscriber data based on active tab
   const { data: subscribersData, isLoading: subscribersLoading } = useQuery({
-    queryKey: ["/api/subscribers", activeTab, showingFilter, searchTerm, currentPage],
+    queryKey: [`/api/subscribers/all/${showingFilter}/${currentPage}`],
     enabled: activeTab === "all",
   }) as { data: { data: SubscriberData[] } | undefined; isLoading: boolean };
 
@@ -164,7 +164,10 @@ export default function SubscribersPage() {
     }
   };
 
-  const renderAllSubscribers = () => (
+  const renderAllSubscribers = () => {
+    console.log('Rendering subscribers:', { subscribersData, subscribersLoading });
+    
+    return (
     <div className="space-y-6">
       {/* Filter Controls */}
       <div className="flex items-center justify-between">
@@ -308,7 +311,8 @@ export default function SubscribersPage() {
         </div>
       </div>
     </div>
-  );
+    );
+  };
 
   const renderSegments = () => (
     <div className="flex flex-col items-center justify-center py-16">
@@ -351,47 +355,47 @@ export default function SubscribersPage() {
       </div>
 
       {/* Groups List */}
-      <div className="space-y-4">
+      <div className="bg-white border border-gray-200 rounded-lg divide-y divide-gray-200">
         {groupsLoading ? (
           <div className="text-center py-8 text-gray-500">Loading groups...</div>
         ) : groupsData && groupsData.length > 0 ? (
           groupsData.map((group: GroupData) => (
-            <div key={group.id} className="border border-gray-200 rounded-lg overflow-hidden">
-              <div className="p-6">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-start gap-3">
-                    <Checkbox />
-                    <div>
-                      <h3 className="font-semibold text-gray-900">{group.name}</h3>
-                      <p className="text-sm text-gray-500 mt-1">Created {group.description}</p>
+            <div key={group.id} className="bg-white">
+              <div className="flex items-start justify-between py-4">
+                <div className="flex items-start gap-3 flex-1">
+                  <Checkbox className="mt-1" />
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="font-semibold text-gray-900">{group.name}</h3>
+                        <p className="text-sm text-gray-500 mt-1">Created {group.description}</p>
+                      </div>
+                      <div className="flex items-center gap-8">
+                        <div className="text-center px-6">
+                          <div className="text-xs text-gray-500 mb-1">Subscribers</div>
+                          <div className="text-2xl font-bold text-gray-900">{group.subscriberCount}</div>
+                        </div>
+                        <div className="text-center px-6 border-l border-green-200">
+                          <div className="text-xs text-gray-500 mb-1">Open rate</div>
+                          <div className="text-2xl font-bold text-gray-900">{Number(group.openRate).toFixed(0)}%</div>
+                        </div>
+                        <div className="text-center px-6 border-l border-blue-200">
+                          <div className="text-xs text-gray-500 mb-1">Click rate</div>
+                          <div className="text-2xl font-bold text-gray-900">{Number(group.clickRate).toFixed(0)}%</div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button variant="outline" size="sm">
+                            More
+                            <ChevronDown className="h-4 w-4 ml-1" />
+                          </Button>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Button variant="outline" size="sm">
-                      View group
-                    </Button>
-                    <Button variant="outline" size="sm">
-                      More
-                      <ChevronDown className="h-4 w-4 ml-1" />
-                    </Button>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Stats section with colored dividers matching the screenshot */}
-              <div className="border-t border-gray-200 bg-gray-50">
-                <div className="grid grid-cols-3">
-                  <div className="px-6 py-4 text-center">
-                    <div className="text-sm text-gray-500 mb-1">Subscribers</div>
-                    <div className="text-2xl font-bold text-gray-900">{group.subscriberCount}</div>
-                  </div>
-                  <div className="px-6 py-4 text-center border-l border-green-200">
-                    <div className="text-sm text-gray-500 mb-1">Open rate</div>
-                    <div className="text-2xl font-bold text-gray-900">{Number(group.openRate).toFixed(0)}%</div>
-                  </div>
-                  <div className="px-6 py-4 text-center border-l border-blue-200">
-                    <div className="text-sm text-gray-500 mb-1">Click rate</div>
-                    <div className="text-2xl font-bold text-gray-900">{Number(group.clickRate).toFixed(0)}%</div>
+                    <div className="mt-3">
+                      <Button variant="outline" size="sm">
+                        View group
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -524,34 +528,39 @@ export default function SubscribersPage() {
       <div>
         <h3 className="text-lg font-semibold text-gray-900 mb-4">List growth</h3>
         <div className="bg-white border border-gray-200 rounded-lg p-6">
-          <div className="flex items-end justify-between h-80 gap-6 mb-4">
-            {["March", "April", "May", "June", "July", "August"].map((month, index) => {
-              const heights = ["240px", "240px", "240px", "240px", "220px", "230px"];
-              return (
-                <div key={month} className="flex flex-col items-center">
-                  <div className="relative">
-                    {index === 4 && (
-                      <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded whitespace-nowrap">
-                        Subscribers 15,524
-                      </div>
-                    )}
-                    <div 
-                      className="w-12 bg-green-500 rounded-t-sm" 
-                      style={{ height: heights[index] }} 
-                    />
+          <div className="flex h-80 gap-6 mb-4">
+            {/* Y-axis values displayed vertically on the left */}
+            <div className="flex flex-col justify-between h-64 w-8 text-xs text-gray-500 text-right pr-2">
+              <span>20k</span>
+              <span>15k</span>
+              <span>10k</span>
+              <span>5k</span>
+              <span>0</span>
+            </div>
+            
+            {/* Bar chart */}
+            <div className="flex items-end justify-between flex-1 h-64 gap-6">
+              {["March", "April", "May", "June", "July", "August"].map((month, index) => {
+                const heights = ["240px", "240px", "240px", "240px", "220px", "230px"];
+                return (
+                  <div key={month} className="flex flex-col items-center">
+                    <div className="relative">
+                      {index === 4 && (
+                        <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+                          Subscribers 15,524
+                        </div>
+                      )}
+                      <div 
+                        className="w-12 bg-green-500 rounded-t-sm" 
+                        style={{ height: heights[index] }} 
+                      />
+                    </div>
+                    <div className="text-xs text-gray-600 mt-2">{month}</div>
+                    <div className="text-xs text-gray-500">2025</div>
                   </div>
-                  <div className="text-xs text-gray-600 mt-2">{month}</div>
-                  <div className="text-xs text-gray-500">2025</div>
-                </div>
-              );
-            })}
-          </div>
-          <div className="flex justify-between text-xs text-gray-500 border-t pt-2">
-            <span>0</span>
-            <span>5k</span>
-            <span>10k</span>
-            <span>15k</span>
-            <span>20k</span>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
@@ -573,7 +582,7 @@ export default function SubscribersPage() {
                     ]}
                     cx="50%"
                     cy="50%"
-                    innerRadius={30}
+                    innerRadius={0}
                     outerRadius={60}
                     dataKey="value"
                   >
@@ -619,7 +628,7 @@ export default function SubscribersPage() {
                     ]}
                     cx="50%"
                     cy="50%"
-                    innerRadius={30}
+                    innerRadius={0}
                     outerRadius={60}
                     dataKey="value"
                   >
