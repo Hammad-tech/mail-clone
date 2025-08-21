@@ -34,14 +34,14 @@ export default function ViewEmailPage() {
 
   // Transform data to email details structure
   const campaign: CampaignEmailDetails | null = campaignData ? {
-    id: campaignData.id,
-    title: campaignData.name,
-    subject: campaignData.name.includes("Renovation") ? "🏠 Planning a Home Renovation? Don't Start Without This!" : campaignData.name,
+    id: (campaignData as any).id,
+    title: (campaignData as any).name,
+    subject: ((campaignData as any).name && (campaignData as any).name.includes("Renovation")) ? "🏠 Planning a Home Renovation? Don't Start Without This!" : (campaignData as any).name || "Campaign Email",
     senderName: "Great daily Blog",
     senderEmail: "newsletter@greatdailyblog.com", 
     language: "English",
     previewUrl: `https://preview.mailerlite.io/preview/1396772/emails/150687983239486532`,
-    sentAt: campaignData.sentAtISO,
+    sentAt: (campaignData as any).sentAtISO || new Date().toISOString(),
     emailHtml: "<html><body>Email content placeholder</body></html>",
     clickMapEnabled: true,
     clickMapSupported: true,

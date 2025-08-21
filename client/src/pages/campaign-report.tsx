@@ -200,33 +200,7 @@ export default function CampaignReportPage() {
           </>
         );
 
-      case "view-email":
-        return (
-          <div className="bg-white border rounded-lg p-4">
-            <div className="grid md:grid-cols-3 gap-4 text-sm">
-              <div>
-                <div className="text-slate-500">Subject</div>
-                <div>🧰 Planning a Home Renovation? Don't Start Without This!</div>
-              </div>
-              <div>
-                <div className="text-slate-500">Sender</div>
-                <div>Great daily Blog (newsletter@greatdailyblog.com)</div>
-              </div>
-              <div>
-                <div className="text-slate-500">Language</div>
-                <div>English</div>
-              </div>
-            </div>
 
-            <div className="mt-4 border rounded-lg overflow-hidden">
-              <iframe 
-                title="email" 
-                srcDoc={report.emailHtml} 
-                className="w-full h-[1200px] bg-black" 
-              />
-            </div>
-          </div>
-        );
 
       case "subscriber-activity":
         return <SubscriberTable rows={report.recipientsSample} />;
@@ -313,11 +287,11 @@ export default function CampaignReportPage() {
                   active={activeTab === "overview"} 
                   onClick={() => setActiveTab("overview")} 
                 />
-                <Tab 
-                  label="View email" 
-                  active={activeTab === "view-email"} 
-                  onClick={() => setActiveTab("view-email")} 
-                />
+                <Link href={`/campaign-report/${id}/view-email`}>
+                  <button className="px-3 py-3 -mb-px border-b-2 border-transparent text-slate-600 hover:text-slate-800">
+                    View email
+                  </button>
+                </Link>
                 <Tab 
                   label="Subscriber activity" 
                   active={activeTab === "subscriber-activity"} 
