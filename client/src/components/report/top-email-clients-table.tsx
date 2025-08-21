@@ -3,11 +3,10 @@ import { EmailClientShare } from "@shared/campaign-report-types";
 import { Button } from "@/components/ui/button";
 
 export default function TopEmailClientsTable({ rows }: { rows: EmailClientShare[] }) {
-  const safeRows = rows || [];
   const [currentPage, setCurrentPage] = useState(0);
   const itemsPerPage = 10;
-  const totalPages = Math.ceil(safeRows.length / itemsPerPage);
-  const currentItems = safeRows.slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage);
+  const totalPages = Math.ceil(rows.length / itemsPerPage);
+  const currentItems = rows.slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage);
 
   return (
     <div>
@@ -32,7 +31,7 @@ export default function TopEmailClientsTable({ rows }: { rows: EmailClientShare[
       {/* Pagination footer */}
       {totalPages > 1 && (
         <div className="flex items-center justify-between pt-3 border-t text-xs text-slate-500 mt-4">
-          <span>Showing {currentPage * itemsPerPage + 1} to {Math.min((currentPage + 1) * itemsPerPage, safeRows.length)} of {safeRows.length} results</span>
+          <span>Showing {currentPage * itemsPerPage + 1} to {Math.min((currentPage + 1) * itemsPerPage, rows.length)} of {rows.length} results</span>
           <div className="flex gap-1">
             <Button 
               variant="outline" 

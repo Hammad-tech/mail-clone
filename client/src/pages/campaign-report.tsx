@@ -10,9 +10,17 @@ import LinkActivityTable from "@/components/report/link-activity-table";
 import SubscriberTable from "@/components/report/subscriber-table";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Header } from "@/components/layout/header";
-import { CampaignHeader } from "@/components/campaign/campaign-header";
+import { Button } from "@/components/ui/button";
+import { ChevronDown } from "lucide-react";
 
-
+const Tab = ({ label, active = false, onClick }: { label: string; active?: boolean; onClick: () => void }) => (
+  <button 
+    onClick={onClick}
+    className={`px-3 py-3 -mb-px border-b-2 ${active ? "border-emerald-600 text-emerald-700 font-medium" : "border-transparent text-slate-600 hover:text-slate-800"}`}
+  >
+    {label}
+  </button>
+);
 
 export default function CampaignReportPage() {
   const { id } = useParams();
@@ -267,125 +275,72 @@ export default function CampaignReportPage() {
   };
 
   return (
-    <div className="min-h-screen max-h-screen flex bg-gray-50">
-      <div className="hidden lg:block fixed left-0 top-0 h-full">
-        <Sidebar />
-      </div>
+    <div className="min-h-screen bg-gray-50">
+      <div className="flex">
+        {/* Sidebar */}
+        <div className="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 lg:block hidden">
+          <Sidebar />
+        </div>
 
-      <div className="flex-1 lg:ml-64 overflow-auto min-w-0">
-        <Header />
+        {/* Main content */}
+        <div className="flex-1 lg:ml-64 overflow-auto min-w-0">
+          {/* Header */}
+          <Header />
 
-        <CampaignHeader 
-          campaignId={id || ''}
-          campaignName={report.name}
-          sentDate={sent.toLocaleDateString() + ' ' + sent.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-          activeTab="overview"
-        />
+          {/* Report content */}
+          <div className="pl-8 pr-6 py-6">
+            <div className="text-sm text-slate-500 mb-2">
+              Campaigns <span className="mx-1">›</span> Report
+            </div>
+            <h1 className="text-3xl font-semibold">{report.name}</h1>
+            <div className="mt-1 text-slate-600 flex items-center gap-3">
+              <span>Sent on {sent.toLocaleDateString()} {sent.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+            </div>
 
-        <div className="px-4 sm:px-6 lg:px-8">
-          {activeTab === "overview" && (
-            <>
-              {/* KPIs - Exact MailerLite layout */}
-              <div className="bg-white border rounded-lg p-6">
-                {/* Total emails sent - full width */}
-                <div className="mb-6">
-                  <div className="text-slate-500 text-sm">Total emails sent</div>
-                  <div className="text-4xl font-semibold tracking-tight">{report.totals.sent.toLocaleString()}</div>
-                </div>
-                
-                {/* Three metrics in horizontal row */}
-                <div className="grid grid-cols-3 gap-8 mb-6">
-                  <div className="border-r border-gray-200 pr-8">
-                    <div className="text-slate-500 text-sm mb-1 flex items-center gap-1">
-                      <span>Opened</span>
-                      <span className="text-[10px]">👤</span>
-                      <span>{report.totals.opened.toLocaleString()}</span>
-                    </div>
-                    <div className="text-2xl font-semibold mb-2">{report.totals.openedPct}%</div>
-                    <Bar pct={report.totals.openedPct} colorClass="bg-emerald-500" />
-                  </div>
-                  <div className="border-r border-gray-200 pr-8">
-                    <div className="text-slate-500 text-sm mb-1 flex items-center gap-1">
-                      <span>Clicked</span>
-                      <span className="text-[10px]">👤</span>
-                      <span>{report.totals.clicked}</span>
-                    </div>
-                    <div className="text-2xl font-semibold mb-2">{report.totals.clickedPct}%</div>
-                    <Bar pct={report.totals.clickedPct} colorClass="bg-blue-500" />
-                  </div>
-                  <div>
-                    <div className="text-slate-500 text-sm mb-1">Click to open rate</div>
-                    <div className="text-2xl font-semibold mb-2">{report.totals.ctorPct}%</div>
-                    <Bar pct={report.totals.ctorPct} colorClass="bg-violet-500" />
-                  </div>
-                </div>
-                
-                {/* Divider */}
-                <div className="border-t border-gray-200 my-6"></div>
-                
-                {/* Two columns, three rows for additional metrics */}
-                <div className="grid grid-cols-2 gap-x-12 gap-y-4 text-sm">
-                  <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                    <div className="text-slate-500 flex items-center gap-1">
-                      <span>Unsubscribed</span>
-                      <span className="text-[10px]">👤</span>
-                      <span>{report.totals.unsub}</span>
-                    </div>
-                    <span className="font-medium">{report.totals.unsubPct}%</span>
-                  </div>
-                  <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                    <div className="text-slate-500 flex items-center gap-1">
-                      <span>Hard bounce</span>
-                      <span className="text-[10px]">👤</span>
-                      <span>{report.totals.hardBounce.toLocaleString()}</span>
-                    </div>
-                    <span className="font-medium">{report.totals.hardBouncePct}%</span>
-                  </div>
-                  
-                  <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                    <div className="text-slate-500 flex items-center gap-1">
-                      <span>Spam</span>
-                      <span className="text-[10px]">👤</span>
-                      <span>{report.totals.spam}</span>
-                    </div>
-                    <span className="font-medium">{report.totals.spamPct}%</span>
-                  </div>
-                  <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                    <div className="text-slate-500 flex items-center gap-1">
-                      <span>Soft bounce</span>
-                      <span className="text-[10px]">👤</span>
-                      <span>{report.totals.softBounce}</span>
-                    </div>
-                    <span className="font-medium">{report.totals.softBouncePct}%</span>
-                  </div>
-                  
-                  <div className="flex justify-between items-center">
-                    <div className="text-slate-500">Forwards</div>
-                    <span className="font-medium">{report.totals.forwards}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div className="text-slate-500">Click to open rate</div>
-                    <span className="font-medium">{report.totals.ctorPct}%</span>
-                  </div>
-                </div>
+            {/* Action button */}
+            <div className="mt-4 flex justify-end">
+              <Button variant="outline" className="flex items-center space-x-1">
+                <span>Actions</span>
+                <ChevronDown className="w-4 h-4" />
+              </Button>
+            </div>
+
+            {/* Navigation tabs */}
+            <div className="mt-6 border-b">
+              <div className="flex gap-6 text-sm">
+                <Tab 
+                  label="Overview" 
+                  active={activeTab === "overview"} 
+                  onClick={() => setActiveTab("overview")} 
+                />
+                <Tab 
+                  label="View email" 
+                  active={activeTab === "view-email"} 
+                  onClick={() => setActiveTab("view-email")} 
+                />
+                <Tab 
+                  label="Subscriber activity" 
+                  active={activeTab === "subscriber-activity"} 
+                  onClick={() => setActiveTab("subscriber-activity")} 
+                />
+                <Tab 
+                  label="Link activity" 
+                  active={activeTab === "link-activity"} 
+                  onClick={() => setActiveTab("link-activity")} 
+                />
+                <Tab 
+                  label="Location data" 
+                  active={activeTab === "location-data"} 
+                  onClick={() => setActiveTab("location-data")} 
+                />
               </div>
+            </div>
 
-              {/* Charts and tables */}
-              <div className="grid lg:grid-cols-2 gap-6 mt-6">
-                <OpensClicksChart data={report.opens} />
-                <ReadingEnvironment env={report.readingEnvironment} />
-              </div>
-
-              <div className="grid lg:grid-cols-2 gap-6 mt-6">
-                <TopEmailClientsTable rows={report.emailClients} />
-                <LinkActivityTable rows={report.linkActivity} />
-              </div>
-
-              <div className="mt-6">
-                <SubscriberTable rows={report.subscriberActivity} />
-              </div>
-            </>
-          )}
+            {/* Tab content */}
+            <div className="mt-6">
+              {renderTabContent()}
+            </div>
+          </div>
         </div>
       </div>
     </div>

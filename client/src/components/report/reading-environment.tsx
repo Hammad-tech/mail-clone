@@ -4,14 +4,10 @@ import { EnvSplit } from "@shared/campaign-report-types";
 const COLORS = ["#065f46", "#10b981", "#a7f3d0"];
 
 export default function ReadingEnvironment({ env }: { env: EnvSplit }) {
-  if (!env) {
-    return <div className="flex items-center justify-center h-48 text-gray-500">No data available</div>;
-  }
-  
   const data = [
-    { name: "Desktop", value: env.desktop || 0 },
-    { name: "Mobile", value: env.mobile || 0 },
-    { name: "Webmail", value: env.webmail || 0 },
+    { name: "Desktop", value: env.desktop },
+    { name: "Mobile", value: env.mobile },
+    { name: "Webmail", value: env.webmail },
   ];
   return (
     <div className="flex flex-col items-center h-full">
