@@ -9,9 +9,11 @@ import CampaignReport from "@/pages/campaign-report";
 import LinkActivity from "@/pages/link-activity";
 import ViewEmail from "@/pages/view-email";
 import Subscribers from "@/pages/subscribers";
-import Forms from "@/pages/forms";
-import Sites from "@/pages/sites";
+import { Forms } from "@/pages/forms";
+import { Sites } from "@/pages/sites";
 import Automation from "@/pages/automation";
+import { Automations } from "@/pages/automations";
+import { Products } from "@/pages/products";
 import Admin from "@/pages/admin";
 import Upgrade from "@/pages/upgrade";
 import NotFound from "@/pages/not-found";
@@ -29,6 +31,8 @@ function Router() {
       <Route path="/forms" component={Forms} />
       <Route path="/sites" component={Sites} />
       <Route path="/automation" component={Automation} />
+      <Route path="/automations" component={Automations} />
+      <Route path="/products" component={Products} />
       <Route path="/admin" component={Admin} />
       <Route path="/upgrade" component={Upgrade} />
       <Route component={NotFound} />

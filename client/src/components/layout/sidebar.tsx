@@ -56,7 +56,7 @@ export function Sidebar() {
           <SidebarItem 
             title="Automation" 
             icon={<Zap className="w-5 h-5" />}
-            href="/automation"
+            href="/automations"
           />
           <SidebarItem 
             title="Products" 
