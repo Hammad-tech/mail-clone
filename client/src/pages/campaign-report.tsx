@@ -256,7 +256,7 @@ export default function CampaignReportPage() {
     <div className="min-h-screen bg-gray-50">
       <div className="flex">
         {/* Sidebar */}
-        <div className="hidden lg:block">
+        <div className="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 lg:block hidden">
           <Sidebar />
         </div>
 
@@ -266,7 +266,7 @@ export default function CampaignReportPage() {
           <Header />
 
           {/* Report content */}
-          <div className="pl-4 pr-4 sm:pr-6 lg:pr-8 py-6">
+          <div className="px-6 py-6">
             <div className="text-sm text-slate-500 mb-2">
               Campaigns <span className="mx-1">›</span> Report
             </div>
