@@ -5,7 +5,8 @@ export default function LinkActivityTable({ rows }: { rows: LinkRow[] }) {
   const handleUniqueClicksClick = (linkUrl: string) => {
     // Navigate to link details page
     const campaignId = window.location.pathname.split('/')[2];
-    window.location.href = `/campaign-report/${campaignId}/link-activity?url=${encodeURIComponent(linkUrl)}`;
+    const encodedUrl = encodeURIComponent(linkUrl);
+    window.location.href = `/campaign-report/${campaignId}/link-activity?url=${encodedUrl}`;
   };
 
   return (

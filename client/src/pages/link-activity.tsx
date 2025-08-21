@@ -21,8 +21,16 @@ export default function LinkActivityPage() {
   const [match, params] = useRoute("/campaign-report/:campaignId/link-activity");
   const linkUrl = new URLSearchParams(window.location.search).get('url');
   
-  const { data: linkActivity, isLoading } = useQuery<LinkActivityData>({
+  const { data: linkActivity, isLoading, error } = useQuery<LinkActivityData>({
     queryKey: ['/api/campaigns', params?.campaignId, 'link-activity', linkUrl],
+    queryFn: async () => {
+      if (!params?.campaignId || !linkUrl) throw new Error('Missing parameters');
+      const response = await fetch(`/api/campaigns/${params.campaignId}/link-activity?url=${encodeURIComponent(linkUrl)}`);
+      if (!response.ok) {
+        throw new Error(`Failed to fetch link activity: ${response.status}`);
+      }
+      return response.json();
+    },
     enabled: !!params?.campaignId && !!linkUrl
   });
 
@@ -31,6 +39,21 @@ export default function LinkActivityPage() {
       <div className="min-h-screen bg-gray-50 p-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center py-8">Loading link activity...</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-50 p-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center py-8">
+            <div className="text-red-600">Error loading link activity</div>
+            <div className="text-sm text-gray-500 mt-2">{error.message}</div>
+            <div className="text-sm text-gray-500 mt-1">Campaign: {params?.campaignId}</div>
+            <div className="text-sm text-gray-500">URL: {linkUrl}</div>
+          </div>
         </div>
       </div>
     );
