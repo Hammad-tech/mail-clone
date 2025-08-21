@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Dashboard from "@/pages/dashboard";
 import Campaigns from "@/pages/campaigns";
+import CampaignReport from "@/pages/campaign-report";
 import Subscribers from "@/pages/subscribers";
 import Forms from "@/pages/forms";
 import Sites from "@/pages/sites";
@@ -19,6 +20,7 @@ function Router() {
       <Route path="/" component={Dashboard} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/campaigns" component={Campaigns} />
+      <Route path="/campaign-report/:id" component={CampaignReport} />
       <Route path="/subscribers" component={Subscribers} />
       <Route path="/forms" component={Forms} />
       <Route path="/sites" component={Sites} />

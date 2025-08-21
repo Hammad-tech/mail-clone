@@ -181,7 +181,12 @@ export default function CampaignsPage() {
                             <span className="mx-2">•</span>
                             <span>Sent {formatDate(campaign.sentAt || campaign.createdAt)}</span>
                           </div>
-                          <Button variant="outline" size="sm" className="px-3 py-1 text-xs bg-gray-100 hover:bg-gray-200 border-gray-300">
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="px-3 py-1 text-xs bg-gray-100 hover:bg-gray-200 border-gray-300"
+                            onClick={() => window.location.href = `/campaign-report/${campaign.id}`}
+                          >
                             View report
                           </Button>
                         </div>
