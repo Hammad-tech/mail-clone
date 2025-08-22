@@ -21,7 +21,7 @@ const AccountSettings = () => {
     { id: 'account-settings', icon: Settings, label: 'Account settings', active: activeSection === 'account-settings' },
     { id: 'plan-billing', icon: CreditCard, label: 'Plan and billing', active: activeSection === 'plan-billing' },
     { id: 'users', icon: User, label: 'Users', active: activeSection === 'users' },
-    { id: 'domains', icon: Globe, label: 'Domains', active: activeSection === 'domains', spaceBefore: true },
+    { id: 'domains', icon: Globe, label: 'Domains', active: activeSection === 'account-settings' && activeTab === 'domains', spaceBefore: true },
     { id: 'subscribe-settings', icon: Mail, label: 'Subscribe settings', active: activeSection === 'subscribe-settings' },
     { id: 'unsubscribe-settings', icon: Shield, label: 'Unsubscribe settings', active: activeSection === 'unsubscribe-settings' },
     { id: 'preference-center', icon: Settings, label: 'Preference center', active: activeSection === 'preference-center' },
@@ -712,6 +712,210 @@ const AccountSettings = () => {
     </div>
   );
 
+  const renderPreferenceCenter = () => (
+    <div className="space-y-8">
+      <div className="grid grid-cols-2 gap-8">
+        <div className="bg-gray-100 p-8 rounded-lg flex items-center justify-center">
+          <div className="text-center">
+            <div className="bg-white p-6 rounded-lg shadow-sm border max-w-sm mx-auto">
+              <div className="bg-gray-800 text-white p-2 rounded-t text-xs mb-4">
+                <div className="flex items-center justify-between">
+                  <span>Categories</span>
+                  <span>Settings</span>
+                  <span className="bg-green-600 px-2 py-1 rounded text-xs">Subscribe</span>
+                </div>
+              </div>
+              <div className="space-y-3 text-left text-xs">
+                <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                  <span>News</span>
+                  <input type="checkbox" className="rounded" />
+                </div>
+                <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                  <span>Sales</span>
+                  <input type="checkbox" className="rounded" />
+                </div>
+                <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                  <span>Updates</span>
+                  <input type="checkbox" className="rounded" />
+                </div>
+                <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                  <span>Events</span>
+                  <input type="checkbox" className="rounded" />
+                </div>
+              </div>
+              <div className="mt-4">
+                <div className="bg-green-600 text-white p-2 rounded text-center text-xs font-medium">
+                  UPDATE PREFERENCES
+                </div>
+              </div>
+              <div className="mt-4 text-xs text-gray-500 text-center">
+                <span>Update preferences</span>
+              </div>
+              <div className="mt-2">
+                <div className="bg-gray-200 p-1 rounded text-center text-xs">
+                  Done!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <div className="bg-orange-100 border border-orange-300 rounded p-3 mb-6">
+            <span className="text-orange-800 text-sm font-medium">Advanced plan only</span>
+          </div>
+          
+          <h3 className="text-xl font-semibold text-gray-900 mb-4">Create your preference center</h3>
+          <p className="text-gray-600 mb-6">
+            Build a powerful preference center. Allow recipients update their subscription details and 
+            use interactive forms to gather recipients feedback.
+          </p>
+          
+          <ul className="space-y-3 text-gray-700">
+            <li className="flex items-start">
+              <span className="text-green-600 mr-2">•</span>
+              Let subscribers update their subscription details.
+            </li>
+            <li className="flex items-start">
+              <span className="text-green-600 mr-2">•</span>
+              Add interactive forms to gather recipients feedback.
+            </li>
+            <li className="flex items-start">
+              <span className="text-green-600 mr-2">•</span>
+              Improve your campaigns content with received feedback.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderEmailNotifications = () => {
+    const [activeNotificationTab, setActiveNotificationTab] = useState('subscriber-notifications');
+    
+    return (
+      <div className="space-y-8">
+        {/* Tabs */}
+        <div className="border-b border-gray-200">
+          <div className="flex space-x-8">
+            {[
+              { id: 'subscriber-notifications', label: 'Subscriber notifications' },
+              { id: 'activity-notifications', label: 'Activity notifications' },
+              { id: 'billing-notifications', label: 'Billing notifications' }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveNotificationTab(tab.id)}
+                className={`pb-3 px-1 text-sm font-medium border-b-2 ${
+                  activeNotificationTab === tab.id
+                    ? 'border-green-600 text-green-600'
+                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {activeNotificationTab === 'subscriber-notifications' && (
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Subscriber notifications one by one</h3>
+              <p className="text-sm text-gray-600 mb-6">
+                Get quick email alerts when subscribers join or unsubscribe. For adding multiple email addresses, separate them by a comma.
+              </p>
+              
+              <div className="grid grid-cols-2 gap-8">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Send subscribe notifications to</label>
+                  <Input className="mb-2" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Send unsubscribe notifications to</label>
+                  <Input className="mb-2" />
+                </div>
+              </div>
+              
+              <div className="mt-4">
+                <p className="text-sm text-gray-600">
+                  Send the notifications when subscribers join <button className="text-blue-600 underline">any group</button> <button className="text-blue-600">Change</button>
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Daily summary</h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Get an end-of-the-day summary of subscribe and unsubscribe activity.
+              </p>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Send daily summary to</label>
+                <Input className="mb-2" />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeNotificationTab === 'activity-notifications' && (
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Monthly account activity</h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Get monthly summary of new subscribers and account stats.
+              </p>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Send monthly summary to</label>
+                <Input className="mb-2" />
+                <p className="text-xs text-gray-500">Additional email addresses must be separated by a comma.</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Sent campaigns notifications</h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Get confirmation email when campaign is sent.
+              </p>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Send notifications to</label>
+                <Input className="mb-2" />
+                <p className="text-xs text-gray-500">Additional email addresses must be separated by a comma.</p>
+              </div>
+            </div>
+
+            <div className="flex justify-end">
+              <Button className="bg-green-600 hover:bg-green-700 text-white">Save changes</Button>
+            </div>
+          </div>
+        )}
+
+        {activeNotificationTab === 'billing-notifications' && (
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Billing notifications</h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Get emails about subscription updates.
+              </p>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Send billing notifications to</label>
+                <Input className="mb-2" />
+                <p className="text-xs text-gray-500">Additional email addresses must be separated by a comma.</p>
+              </div>
+            </div>
+
+            <div className="flex justify-end">
+              <Button className="bg-green-600 hover:bg-green-700 text-white">Save changes</Button>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
   const renderSectionContent = () => {
     switch (activeSection) {
       case 'account-settings':
@@ -751,6 +955,20 @@ const AccountSettings = () => {
           <div>
             <h1 className="text-3xl font-bold text-gray-900 mb-8">Users</h1>
             {renderUsers()}
+          </div>
+        );
+      case 'preference-center':
+        return (
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-8">Preference center</h1>
+            {renderPreferenceCenter()}
+          </div>
+        );
+      case 'email-notifications':
+        return (
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-8">Notifications</h1>
+            {renderEmailNotifications()}
           </div>
         );
       default:
@@ -802,7 +1020,14 @@ const AccountSettings = () => {
           {sidebarItems.map((item, index) => (
             <div key={item.id} className={`${item.spaceBefore ? 'mt-16' : index > 0 ? 'mt-1' : ''}`}>
               <div
-                onClick={() => setActiveSection(item.id)}
+                onClick={() => {
+                  if (item.id === 'domains') {
+                    setActiveSection('account-settings');
+                    setActiveTab('domains');
+                  } else {
+                    setActiveSection(item.id);
+                  }
+                }}
                 className={`flex items-center space-x-3 px-3 py-2 rounded-lg text-sm cursor-pointer ${
                   item.active 
                     ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-700' 
