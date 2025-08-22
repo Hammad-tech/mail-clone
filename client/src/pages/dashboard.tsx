@@ -857,7 +857,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
                       <div className="text-xl font-semibold text-black dark:text-white">
-                        {dashboardStats?.forms?.formConversionRate || "0"}%
+                        {(dashboardStats?.forms?.formConversionRate || 0).toString()}%
                       </div>
                     </div>
                     <div 
@@ -876,7 +876,7 @@ export default function Dashboard() {
                           const date = new Date(Date.now() - daysBack * 24 * 60 * 60 * 1000);
                           const dateStr = date.toISOString().split('T')[0];
                           
-                          const totalRate = parseFloat(dashboardStats?.forms?.formConversionRate || "0");
+                          const totalRate = dashboardStats?.forms?.formConversionRate || 0;
                           const dailyRateAvg = totalRate / 30;
                           const rateVariation = Math.sin(percentage * Math.PI * 2) * 0.3 + 0.7;
                           const rateValue = Math.max(0, parseFloat((dailyRateAvg * rateVariation).toFixed(1)));
@@ -897,7 +897,7 @@ export default function Dashboard() {
                     >
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
-                          const rate = parseFloat(dashboardStats?.forms?.formConversionRate || "0");
+                          const rate = dashboardStats?.forms?.formConversionRate || 0;
                           if (rate > 0) {
                             const height = Math.max(10, 58 - (rate * 2));
                             return <polyline points={`0,58 50,58 100,${height} 150,${height + 3} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
@@ -1013,7 +1013,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
                       <div className="text-xl font-semibold text-black dark:text-white">
-                        {dashboardStats?.sites?.siteConversionRate || "0"}%
+                        {dashboardStats?.sites?.siteConversionRate || 0}%
                       </div>
                     </div>
                     <div 
@@ -1032,7 +1032,7 @@ export default function Dashboard() {
                           const date = new Date(Date.now() - daysBack * 24 * 60 * 60 * 1000);
                           const dateStr = date.toISOString().split('T')[0];
                           
-                          const totalRate = parseFloat(dashboardStats?.sites?.siteConversionRate || "0");
+                          const totalRate = dashboardStats?.sites?.siteConversionRate || 0;
                           const dailyRateAvg = totalRate / 30;
                           const rateVariation = Math.sin(percentage * Math.PI * 2) * 0.3 + 0.7;
                           const rateValue = Math.max(0, parseFloat((dailyRateAvg * rateVariation).toFixed(1)));
@@ -1053,7 +1053,7 @@ export default function Dashboard() {
                     >
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
-                          const rate = parseFloat(dashboardStats?.sites?.siteConversionRate || "0");
+                          const rate = dashboardStats?.sites?.siteConversionRate || 0;
                           if (rate > 0) {
                             const height = Math.max(10, 58 - (rate * 2));
                             return <polyline points={`0,58 50,58 100,${height} 150,${height + 3} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;

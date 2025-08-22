@@ -239,7 +239,7 @@ export default function AdminPanel() {
 
   const renderDashboardConfig = () => (
     <Card className="p-6">
-      <h3 className="text-lg font-semibold mb-4">Dashboard Metrics</h3>
+      <h3 className="text-lg font-semibold mb-4">Subscribers Metrics</h3>
       {config && (
         <form onSubmit={(e) => {
           e.preventDefault();
@@ -275,7 +275,7 @@ export default function AdminPanel() {
           </div>
           <Button type="submit" className="bg-green-600 hover:bg-green-700 mt-4">
             <Save className="w-4 h-4 mr-2" />
-            Save Dashboard Config
+            Save Subscribers Config
           </Button>
         </form>
       )}
@@ -668,23 +668,35 @@ export default function AdminPanel() {
 
             <TabsContent value="dashboard" className="space-y-6">
               {renderDashboardConfig()}
+              {renderCampaignsConfig()}
+              {renderAutomationsConfig()}
+              {renderFormsConfig()}
+              {renderSitesConfig()}
             </TabsContent>
 
             <TabsContent value="campaigns" className="space-y-6">
-              {renderCampaignsConfig()}
               {renderCampaignsManagement()}
             </TabsContent>
 
             <TabsContent value="forms" className="space-y-6">
-              {renderFormsConfig()}
+              <Card className="p-6">
+                <h3 className="text-lg font-semibold mb-4">Forms Management</h3>
+                <p className="text-gray-600">Forms management page coming soon...</p>
+              </Card>
             </TabsContent>
 
             <TabsContent value="sites" className="space-y-6">
-              {renderSitesConfig()}
+              <Card className="p-6">
+                <h3 className="text-lg font-semibold mb-4">Sites Management</h3>
+                <p className="text-gray-600">Sites management page coming soon...</p>
+              </Card>
             </TabsContent>
 
             <TabsContent value="automations" className="space-y-6">
-              {renderAutomationsConfig()}
+              <Card className="p-6">
+                <h3 className="text-lg font-semibold mb-4">Automations Management</h3>
+                <p className="text-gray-600">Automations management page coming soon...</p>
+              </Card>
             </TabsContent>
           </Tabs>
         </div>
