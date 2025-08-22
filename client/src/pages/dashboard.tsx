@@ -21,6 +21,8 @@ export default function Dashboard() {
 
   const { data: campaignPerformance, isLoading: performanceLoading } = useQuery<CampaignPerformance[]>({
     queryKey: ["/api/dashboard/campaign-performance"],
+    refetchOnWindowFocus: false,
+    staleTime: 0, // Always fetch fresh data
   });
 
   const { data: dashboardStats, isLoading: statsLoading } = useQuery<{
@@ -30,6 +32,8 @@ export default function Dashboard() {
     sites: { publishedSites: number; siteSignups: number; siteConversionRate: number; };
   }>({
     queryKey: ["/api/dashboard/stats"],
+    refetchOnWindowFocus: false,
+    staleTime: 0, // Always fetch fresh data
   });
 
   if (metricsLoading || campaignLoading || performanceLoading || statsLoading) {
@@ -488,7 +492,7 @@ export default function Dashboard() {
                       <svg width="100%" height="100%" viewBox="0 0 400 80" preserveAspectRatio="none">
                         {(() => {
                           const emailCount = campaignPerformance && campaignPerformance.length > 0 
-                            ? campaignPerformance[0].emailCount || 0 
+                            ? campaignPerformance[0].emailsSent || 0 
                             : 0;
                           const openRate = campaignPerformance && campaignPerformance.length > 0 
                             ? parseFloat(campaignPerformance[0].openRate || "0")
@@ -575,105 +579,17 @@ export default function Dashboard() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100">
-                        <tr>
-                          <td className="py-3 px-4 text-sm text-gray-900">2025 August</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                        </tr>
-                        <tr>
-                          <td className="py-3 px-4 text-sm text-gray-900">2025 July</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                        </tr>
-                        <tr>
-                          <td className="py-3 px-4 text-sm text-gray-900">2025 June</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                        </tr>
-                        <tr>
-                          <td className="py-3 px-4 text-sm text-gray-900">2025 May</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                        </tr>
-                        <tr>
-                          <td className="py-3 px-4 text-sm text-gray-900">2025 April</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">1</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">19,123</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">6.20% (1,184)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0.20% (39)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0.30% (63)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (1)</td>
-                        </tr>
-                        <tr>
-                          <td className="py-3 px-4 text-sm text-gray-900">2025 March</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                        </tr>
-                        <tr>
-                          <td className="py-3 px-4 text-sm text-gray-900">2025 February</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                        </tr>
-                        <tr>
-                          <td className="py-3 px-4 text-sm text-gray-900">2025 January</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                        </tr>
-                        <tr>
-                          <td className="py-3 px-4 text-sm text-gray-900">2024 December</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                        </tr>
-                        <tr>
-                          <td className="py-3 px-4 text-sm text-gray-900">2024 November</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                        </tr>
-                        <tr>
-                          <td className="py-3 px-4 text-sm text-gray-900">2024 October</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                          <td className="py-3 px-4 text-sm text-gray-600">0% (0)</td>
-                        </tr>
+                        {campaignPerformance && campaignPerformance.map((perf) => (
+                          <tr key={perf.monthSent}>
+                            <td className="py-3 px-4 text-sm text-gray-900">{perf.monthSent}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.campaigns}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.emailsSent?.toLocaleString() || 0}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.openRate}% ({perf.opened?.toLocaleString() || 0})</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.clickRate}% ({perf.clicked?.toLocaleString() || 0})</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.unsubscribeRate}% ({perf.unsubscribed?.toLocaleString() || 0})</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.spamRate}% ({perf.spamComplaints?.toLocaleString() || 0})</td>
+                          </tr>
+                        ))}
                         <tr>
                           <td className="py-3 px-4 text-sm text-gray-900">2024 September</td>
                           <td className="py-3 px-4 text-sm text-gray-600">0</td>
