@@ -361,7 +361,7 @@ export default function SubscribersPage() {
         ) : groupsData && groupsData.length > 0 ? (
           groupsData.map((group: GroupData) => (
             <div key={group.id} className="bg-white relative">
-              <div className="flex items-start justify-between py-4 pr-16">
+              <div className="flex items-start justify-between py-4 pr-20">
                 <div className="flex items-start gap-3 flex-1">
                   <Checkbox className="mt-1" />
                   <div className="flex-1">
@@ -383,7 +383,7 @@ export default function SubscribersPage() {
                           <div className="text-xs text-gray-500 mb-1">Click rate</div>
                           <div className="text-lg font-bold text-gray-900">{Number(group.clickRate).toFixed(0)}%</div>
                         </div>
-                        <div className="absolute top-4 right-8">
+                        <div className="absolute top-8 right-12">
                           <Button variant="outline" size="sm" className="h-6 px-2 text-xs">
                             More
                           </Button>
