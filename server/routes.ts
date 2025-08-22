@@ -32,7 +32,37 @@ let adminConfig = {
     opens: 12500,
     clicks: 3200,
     ctor: 25.6
-  }
+  },
+  automations: {
+    activeAutomations: 23,
+    subscribersInQueue: 450,
+    completedAutomations: 189,
+    automationEmailsSent: 5670,
+    automationUnsubscribed: 89
+  },
+  forms: {
+    activeForms: 12,
+    formSignups: 890,
+    formConversionRate: 12.50
+  },
+  sites: {
+    publishedSites: 3,
+    siteSignups: 234,
+    siteConversionRate: 8.90
+  },
+  campaignPerformance: [
+    { month: "2025 August", campaigns: 0, emailsSent: 0, opened: 0, clicked: 0, unsubscribed: 0, spam: 0 },
+    { month: "2025 July", campaigns: 0, emailsSent: 0, opened: 0, clicked: 0, unsubscribed: 0, spam: 0 },
+    { month: "2025 June", campaigns: 0, emailsSent: 0, opened: 0, clicked: 0, unsubscribed: 0, spam: 0 },
+    { month: "2025 May", campaigns: 0, emailsSent: 0, opened: 0, clicked: 0, unsubscribed: 0, spam: 0 },
+    { month: "2025 April", campaigns: 1, emailsSent: 19123, opened: 1184, clicked: 39, unsubscribed: 63, spam: 1 },
+    { month: "2025 March", campaigns: 0, emailsSent: 0, opened: 0, clicked: 0, unsubscribed: 0, spam: 0 },
+    { month: "2025 February", campaigns: 0, emailsSent: 0, opened: 0, clicked: 0, unsubscribed: 0, spam: 0 },
+    { month: "2025 January", campaigns: 0, emailsSent: 0, opened: 0, clicked: 0, unsubscribed: 0, spam: 0 },
+    { month: "2024 December", campaigns: 0, emailsSent: 0, opened: 0, clicked: 0, unsubscribed: 0, spam: 0 },
+    { month: "2024 November", campaigns: 0, emailsSent: 0, opened: 0, clicked: 0, unsubscribed: 0, spam: 0 },
+    { month: "2024 October", campaigns: 0, emailsSent: 0, opened: 0, clicked: 0, unsubscribed: 0, spam: 0 }
+  ]
 };
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -92,7 +122,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Campaign performance data
   app.get("/api/dashboard/campaign-performance", async (req, res) => {
     try {
-      const performance = await storage.getCampaignPerformance();
+      // Use admin config data
+      const performance = adminConfig.campaignPerformance.map(item => ({
+        id: `perf-${item.month.replace(/\s+/g, '-').toLowerCase()}`,
+        monthSent: item.month,
+        campaigns: item.campaigns,
+        emailsSent: item.emailsSent,
+        opened: item.opened,
+        clicked: item.clicked,
+        unsubscribed: item.unsubscribed,
+        spamComplaints: item.spam,
+        openRate: item.emailsSent > 0 ? ((item.opened / item.emailsSent) * 100).toFixed(2) : "0.00",
+        clickRate: item.emailsSent > 0 ? ((item.clicked / item.emailsSent) * 100).toFixed(2) : "0.00",
+        unsubscribeRate: item.emailsSent > 0 ? ((item.unsubscribed / item.emailsSent) * 100).toFixed(2) : "0.00",
+        spamRate: item.emailsSent > 0 ? ((item.spam / item.emailsSent) * 100).toFixed(2) : "0.00"
+      }));
       res.json(performance);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch campaign performance data" });
