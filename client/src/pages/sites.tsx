@@ -92,22 +92,6 @@ export function Sites() {
                       <span>Last registration {site.lastRegistration}</span>
                     </div>
 
-                    {/* Metrics with dividers */}
-                    <div className="flex items-center gap-6 mt-4">
-                      <div className="text-center">
-                        <div className="text-xs text-gray-500 mb-1">Subscribed</div>
-                        <div className="text-lg font-bold text-gray-900">{site.subscribed}</div>
-                      </div>
-                      <div className="text-center border-l border-gray-200 pl-6">
-                        <div className="text-xs text-gray-500 mb-1">Views</div>
-                        <div className="text-lg font-bold text-gray-900">{site.views}</div>
-                      </div>
-                      <div className="text-center border-l border-gray-200 pl-6">
-                        <div className="text-xs text-gray-500 mb-1">Conversion</div>
-                        <div className="text-lg font-bold text-gray-900">{site.conversion}%</div>
-                      </div>
-                    </div>
-
                     {/* Overview Button */}
                     <div className="mt-4">
                       <Button variant="outline" size="sm">
@@ -117,11 +101,27 @@ export function Sites() {
                   </div>
                 </div>
 
-                {/* Edit Button */}
-                <div className="absolute top-4 right-4">
+                {/* Edit Button and Metrics */}
+                <div className="absolute top-4 right-4 flex flex-col items-end gap-4">
                   <Button variant="outline" size="sm" className="h-6 px-2 text-xs">
                     Edit
                   </Button>
+                  
+                  {/* Metrics with dividers */}
+                  <div className="flex items-center gap-6">
+                    <div className="text-center">
+                      <div className="text-xs text-gray-500 mb-1">Subscribed</div>
+                      <div className="text-lg font-bold text-gray-900">{site.subscribed}</div>
+                    </div>
+                    <div className="text-center border-l border-gray-200 pl-6">
+                      <div className="text-xs text-gray-500 mb-1">Views</div>
+                      <div className="text-lg font-bold text-gray-900">{site.views}</div>
+                    </div>
+                    <div className="text-center border-l border-gray-200 pl-6">
+                      <div className="text-xs text-gray-500 mb-1">Conversion</div>
+                      <div className="text-lg font-bold text-gray-900">{site.conversion}%</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
