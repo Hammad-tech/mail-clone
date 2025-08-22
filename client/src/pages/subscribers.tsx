@@ -370,7 +370,7 @@ export default function SubscribersPage() {
                         <h3 className="font-semibold text-gray-900">{group.name}</h3>
                         <p className="text-sm text-gray-500 mt-1">Created {group.description}</p>
                       </div>
-                      <div className="flex items-center gap-8">
+                      <div className="flex items-center gap-8 mt-4">
                         <div className="text-center px-6">
                           <div className="text-xs text-gray-500 mb-1">Subscribers</div>
                           <div className="text-lg font-bold text-gray-900">{group.subscriberCount}</div>
@@ -383,7 +383,7 @@ export default function SubscribersPage() {
                           <div className="text-xs text-gray-500 mb-1">Click rate</div>
                           <div className="text-lg font-bold text-gray-900">{Number(group.clickRate).toFixed(0)}%</div>
                         </div>
-                        <div className="absolute top-8 right-12">
+                        <div className="absolute top-4 right-12">
                           <Button variant="outline" size="sm" className="h-6 px-2 text-xs">
                             More
                           </Button>
