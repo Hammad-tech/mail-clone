@@ -52,26 +52,20 @@ export default function Dashboard() {
 
   return (
     <div className="flex h-screen bg-gray-50">
-      <div className="hidden lg:block">
-        <Sidebar />
-      </div>
-      
-      <div className="flex-1 lg:ml-64 overflow-auto min-w-0">
+      <Sidebar />
+      <div className="flex flex-col flex-1 min-h-0">
         {/* Top header warning banners - authentic MailerLite style */}
         
         
         
 
-        {/* Top header - exact MailerLite style */}
         <Header />
-
-        {/* Page title */}
-        <div className="px-4 sm:px-6 lg:px-8 py-6">
-          <h1 className="text-2xl sm:text-3xl font-medium text-gray-900">Dashboard</h1>
-        </div>
-
-        {/* Main content */}
-        <div className="px-4 sm:px-6 lg:px-8 pb-8 space-y-6">
+        <main className="flex-1 overflow-y-auto">
+          <div className="p-6">
+            <div className="max-w-7xl mx-auto">
+              <div className="mb-8">
+                <h1 className="text-2xl font-bold text-gray-900 mb-6">Dashboard</h1>
+              </div>
           
           {/* Last sent campaign - MailerLite style */}
           {latestCampaign && latestCampaign.id && (
@@ -1081,10 +1075,10 @@ export default function Dashboard() {
 
             </div>
           </Card>
-        </div>
+            </div>
+          </div>
+        </main>
       </div>
-      
-      <MobileNav />
     </div>
   );
 }

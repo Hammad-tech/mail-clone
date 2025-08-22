@@ -190,22 +190,6 @@ export function Automations() {
                         {automation.description}
                       </p>
 
-                      {/* Metrics */}
-                      <div className="flex items-center gap-8">
-                        <div className="text-center">
-                          <div className="text-xs text-gray-500 mb-1">Sent</div>
-                          <div className="text-lg font-bold text-gray-900">{automation.sent}</div>
-                        </div>
-                        <div className="text-center">
-                          <div className="text-xs text-gray-500 mb-1">Opened</div>
-                          <div className="text-lg font-bold text-gray-900">{automation.opened}</div>
-                        </div>
-                        <div className="text-center">
-                          <div className="text-xs text-gray-500 mb-1">Clicked</div>
-                          <div className="text-lg font-bold text-gray-900">{automation.clicked}</div>
-                        </div>
-                      </div>
-
                       {/* Overview Button */}
                       <div className="mt-4">
                         <Button variant="outline" size="sm">
@@ -215,12 +199,31 @@ export function Automations() {
                     </div>
                   </div>
 
-                  {/* Edit Button */}
-                  <div className="flex items-center gap-2">
-                    <Button variant="outline" size="sm">
-                      <Edit className="h-4 w-4 mr-1" />
-                      Edit
-                    </Button>
+                  {/* Metrics and Edit Button */}
+                  <div className="flex flex-col items-end gap-4">
+                    {/* Metrics */}
+                    <div className="flex items-center gap-8">
+                      <div className="text-center">
+                        <div className="text-xs text-gray-500 mb-1">Sent</div>
+                        <div className="text-lg font-bold text-gray-900">{automation.sent}</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-xs text-gray-500 mb-1">Opened</div>
+                        <div className="text-lg font-bold text-gray-900">{automation.opened}</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-xs text-gray-500 mb-1">Clicked</div>
+                        <div className="text-lg font-bold text-gray-900">{automation.clicked}</div>
+                      </div>
+                    </div>
+                    
+                    {/* Edit Button */}
+                    <div className="flex items-center gap-2">
+                      <Button variant="outline" size="sm">
+                        <Edit className="h-4 w-4 mr-1" />
+                        Edit
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </div>

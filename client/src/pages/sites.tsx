@@ -92,22 +92,6 @@ export function Sites() {
                       <span>Last registration {site.lastRegistration}</span>
                     </div>
 
-                    {/* Metrics */}
-                    <div className="flex items-center gap-8">
-                      <div className="text-center">
-                        <div className="text-xs text-gray-500 mb-1">Subscribed</div>
-                        <div className="text-lg font-bold text-gray-900">{site.subscribed}</div>
-                      </div>
-                      <div className="text-center">
-                        <div className="text-xs text-gray-500 mb-1">Views</div>
-                        <div className="text-lg font-bold text-gray-900">{site.views}</div>
-                      </div>
-                      <div className="text-center">
-                        <div className="text-xs text-gray-500 mb-1">Conversion</div>
-                        <div className="text-lg font-bold text-gray-900">{site.conversion}%</div>
-                      </div>
-                    </div>
-
                     {/* Overview Button */}
                     <div className="mt-4">
                       <Button variant="outline" size="sm">
@@ -117,12 +101,31 @@ export function Sites() {
                   </div>
                 </div>
 
-                {/* Edit Button */}
-                <div className="flex items-center gap-2">
-                  <Button variant="outline" size="sm">
-                    <Edit className="h-4 w-4 mr-1" />
-                    Edit
-                  </Button>
+                {/* Metrics and Edit Button */}
+                <div className="flex flex-col items-end gap-4">
+                  {/* Metrics */}
+                  <div className="flex items-center gap-8">
+                    <div className="text-center">
+                      <div className="text-xs text-gray-500 mb-1">Subscribed</div>
+                      <div className="text-lg font-bold text-gray-900">{site.subscribed}</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-xs text-gray-500 mb-1">Views</div>
+                      <div className="text-lg font-bold text-gray-900">{site.views}</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-xs text-gray-500 mb-1">Conversion</div>
+                      <div className="text-lg font-bold text-gray-900">{site.conversion}%</div>
+                    </div>
+                  </div>
+                  
+                  {/* Edit Button */}
+                  <div className="flex items-center gap-2">
+                    <Button variant="outline" size="sm">
+                      <Edit className="h-4 w-4 mr-1" />
+                      Edit
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>

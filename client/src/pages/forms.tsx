@@ -118,22 +118,6 @@ export function Forms() {
                       <span>Last registration {form.lastRegistration}</span>
                     </div>
 
-                    {/* Metrics */}
-                    <div className="flex items-center gap-8">
-                      <div className="text-center">
-                        <div className="text-xs text-gray-500 mb-1">Subscribers</div>
-                        <div className="text-lg font-bold text-gray-900">{form.subscribers}</div>
-                      </div>
-                      <div className="text-center">
-                        <div className="text-xs text-gray-500 mb-1">Pop-ups</div>
-                        <div className="text-lg font-bold text-gray-900">{form.popUps}</div>
-                      </div>
-                      <div className="text-center">
-                        <div className="text-xs text-gray-500 mb-1">Conversion</div>
-                        <div className="text-lg font-bold text-gray-900">{form.conversion}%</div>
-                      </div>
-                    </div>
-
                     {/* Overview Toggle */}
                     <div className="flex items-center gap-2 mt-4">
                       <Switch 
@@ -145,12 +129,31 @@ export function Forms() {
                   </div>
                 </div>
 
-                {/* Edit Button */}
-                <div className="flex items-center gap-2">
-                  <Button variant="outline" size="sm">
-                    <Edit className="h-4 w-4 mr-1" />
-                    Edit
-                  </Button>
+                {/* Metrics and Edit Button */}
+                <div className="flex flex-col items-end gap-4">
+                  {/* Metrics */}
+                  <div className="flex items-center gap-8">
+                    <div className="text-center">
+                      <div className="text-xs text-gray-500 mb-1">Subscribers</div>
+                      <div className="text-lg font-bold text-gray-900">{form.subscribers}</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-xs text-gray-500 mb-1">Pop-ups</div>
+                      <div className="text-lg font-bold text-gray-900">{form.popUps}</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-xs text-gray-500 mb-1">Conversion</div>
+                      <div className="text-lg font-bold text-gray-900">{form.conversion}%</div>
+                    </div>
+                  </div>
+                  
+                  {/* Edit Button */}
+                  <div className="flex items-center gap-2">
+                    <Button variant="outline" size="sm">
+                      <Edit className="h-4 w-4 mr-1" />
+                      Edit
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>
