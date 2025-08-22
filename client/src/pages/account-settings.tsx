@@ -16,6 +16,7 @@ const AccountSettings = () => {
   const [activeTab, setActiveTab] = useState('company-profile');
   const [activeBillingTab, setActiveBillingTab] = useState('plan');
   const [activeUsersTab, setActiveUsersTab] = useState('users');
+  const [activeNotificationTab, setActiveNotificationTab] = useState('subscriber-notifications');
   const [mailerliteBranding, setMailerliteBranding] = useState(true);
 
   const sidebarItems = [
@@ -755,8 +756,6 @@ const AccountSettings = () => {
   );
 
   const renderEmailNotifications = () => {
-    const [activeNotificationTab, setActiveNotificationTab] = useState('subscriber-notifications');
-    
     return (
       <div className="space-y-8">
         {/* Tabs */}
