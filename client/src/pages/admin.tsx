@@ -117,7 +117,13 @@ export default function AdminPanel() {
 
   // Update mutations
   const updateConfigMutation = useMutation({
-    mutationFn: (data: AdminConfig) => apiRequest('/api/admin/config', 'PUT', data),
+    mutationFn: (data: AdminConfig) => {
+      return fetch('/api/admin/config', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(res => res.json());
+    },
     onSuccess: () => {
       toast({ title: 'Configuration updated successfully!' });
       queryClient.invalidateQueries({ queryKey: ['/api/admin/config'] });
@@ -127,8 +133,13 @@ export default function AdminPanel() {
   });
 
   const updateCampaignMutation = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: Partial<Campaign> }) => 
-      apiRequest(`/api/campaigns/${id}`, 'PUT', data),
+    mutationFn: ({ id, data }: { id: string; data: Partial<Campaign> }) => {
+      return fetch(`/api/campaigns/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(res => res.json());
+    },
     onSuccess: () => {
       toast({ title: 'Campaign updated successfully!' });
       queryClient.invalidateQueries({ queryKey: ['/api/campaigns'] });
@@ -137,7 +148,13 @@ export default function AdminPanel() {
   });
 
   const createCampaignMutation = useMutation({
-    mutationFn: (data: Partial<Campaign>) => apiRequest('/api/campaigns', 'POST', data),
+    mutationFn: (data: Partial<Campaign>) => {
+      return fetch('/api/campaigns', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(res => res.json());
+    },
     onSuccess: () => {
       toast({ title: 'Campaign created successfully!' });
       queryClient.invalidateQueries({ queryKey: ['/api/campaigns'] });
@@ -146,7 +163,11 @@ export default function AdminPanel() {
   });
 
   const deleteCampaignMutation = useMutation({
-    mutationFn: (id: string) => apiRequest(`/api/campaigns/${id}`, 'DELETE'),
+    mutationFn: (id: string) => {
+      return fetch(`/api/campaigns/${id}`, {
+        method: 'DELETE'
+      }).then(res => res.ok ? res : Promise.reject('Delete failed'));
+    },
     onSuccess: () => {
       toast({ title: 'Campaign deleted successfully!' });
       queryClient.invalidateQueries({ queryKey: ['/api/campaigns'] });
