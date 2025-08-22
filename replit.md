@@ -9,7 +9,9 @@ Preferred communication style: Simple, everyday language.
 ## Recent Changes (August 22, 2025)
 - Completed comprehensive admin panel with consolidated dashboard metrics control
 - All dashboard metrics (Subscribers, Campaigns, Automations, Forms, Sites) now managed in single Dashboard section of admin panel
+- Added Campaign Performance by Month editable table with real-time updates
 - Updated dashboard to use admin-controlled data for all sections instead of hardcoded values
+- Charts and graphs dynamically respond to admin-controlled values in real-time
 - Forms and Sites tabs now reserved for individual page management, not dashboard metrics
 - Each admin section has dedicated save buttons with proper form validation and API integration
 

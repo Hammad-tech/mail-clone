@@ -327,6 +327,129 @@ export default function AdminPanel() {
     </Card>
   );
 
+  const renderCampaignPerformanceConfig = () => (
+    <Card className="p-6">
+      <h3 className="text-lg font-semibold mb-4">Campaign Performance by Month</h3>
+      {config && (
+        <div className="space-y-4">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-gray-200">
+              <thead>
+                <tr className="bg-gray-50">
+                  <th className="border border-gray-200 px-3 py-2 text-left text-sm font-medium">Month</th>
+                  <th className="border border-gray-200 px-3 py-2 text-left text-sm font-medium">Campaigns</th>
+                  <th className="border border-gray-200 px-3 py-2 text-left text-sm font-medium">Emails Sent</th>
+                  <th className="border border-gray-200 px-3 py-2 text-left text-sm font-medium">Opened</th>
+                  <th className="border border-gray-200 px-3 py-2 text-left text-sm font-medium">Clicked</th>
+                  <th className="border border-gray-200 px-3 py-2 text-left text-sm font-medium">Unsubscribed</th>
+                  <th className="border border-gray-200 px-3 py-2 text-left text-sm font-medium">Spam</th>
+                </tr>
+              </thead>
+              <tbody>
+                {config.campaignPerformance?.slice(0, 5).map((perf, index) => (
+                  <tr key={perf.month}>
+                    <td className="border border-gray-200 px-3 py-2 text-sm font-medium">{perf.month}</td>
+                    <td className="border border-gray-200 px-3 py-2">
+                      <Input 
+                        type="number" 
+                        className="w-20 h-8 text-sm"
+                        defaultValue={perf.campaigns}
+                        onChange={(e) => {
+                          const newPerf = [...(config.campaignPerformance || [])];
+                          newPerf[index] = { ...newPerf[index], campaigns: parseInt(e.target.value) || 0 };
+                          handleSaveConfig({
+                            ...config,
+                            campaignPerformance: newPerf
+                          });
+                        }}
+                      />
+                    </td>
+                    <td className="border border-gray-200 px-3 py-2">
+                      <Input 
+                        type="number" 
+                        className="w-24 h-8 text-sm"
+                        defaultValue={perf.emailsSent}
+                        onChange={(e) => {
+                          const newPerf = [...(config.campaignPerformance || [])];
+                          newPerf[index] = { ...newPerf[index], emailsSent: parseInt(e.target.value) || 0 };
+                          handleSaveConfig({
+                            ...config,
+                            campaignPerformance: newPerf
+                          });
+                        }}
+                      />
+                    </td>
+                    <td className="border border-gray-200 px-3 py-2">
+                      <Input 
+                        type="number" 
+                        className="w-20 h-8 text-sm"
+                        defaultValue={perf.opened}
+                        onChange={(e) => {
+                          const newPerf = [...(config.campaignPerformance || [])];
+                          newPerf[index] = { ...newPerf[index], opened: parseInt(e.target.value) || 0 };
+                          handleSaveConfig({
+                            ...config,
+                            campaignPerformance: newPerf
+                          });
+                        }}
+                      />
+                    </td>
+                    <td className="border border-gray-200 px-3 py-2">
+                      <Input 
+                        type="number" 
+                        className="w-20 h-8 text-sm"
+                        defaultValue={perf.clicked}
+                        onChange={(e) => {
+                          const newPerf = [...(config.campaignPerformance || [])];
+                          newPerf[index] = { ...newPerf[index], clicked: parseInt(e.target.value) || 0 };
+                          handleSaveConfig({
+                            ...config,
+                            campaignPerformance: newPerf
+                          });
+                        }}
+                      />
+                    </td>
+                    <td className="border border-gray-200 px-3 py-2">
+                      <Input 
+                        type="number" 
+                        className="w-20 h-8 text-sm"
+                        defaultValue={perf.unsubscribed}
+                        onChange={(e) => {
+                          const newPerf = [...(config.campaignPerformance || [])];
+                          newPerf[index] = { ...newPerf[index], unsubscribed: parseInt(e.target.value) || 0 };
+                          handleSaveConfig({
+                            ...config,
+                            campaignPerformance: newPerf
+                          });
+                        }}
+                      />
+                    </td>
+                    <td className="border border-gray-200 px-3 py-2">
+                      <Input 
+                        type="number" 
+                        className="w-20 h-8 text-sm"
+                        defaultValue={perf.spam}
+                        onChange={(e) => {
+                          const newPerf = [...(config.campaignPerformance || [])];
+                          newPerf[index] = { ...newPerf[index], spam: parseInt(e.target.value) || 0 };
+                          handleSaveConfig({
+                            ...config,
+                            campaignPerformance: newPerf
+                          });
+                        }}
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-gray-600">Values update automatically as you type. Showing last 5 months.</p>
+        </div>
+      )}
+    </Card>
+  );
+
   const renderAutomationsConfig = () => (
     <Card className="p-6">
       <h3 className="text-lg font-semibold mb-4">Automations Metrics</h3>
@@ -669,6 +792,7 @@ export default function AdminPanel() {
             <TabsContent value="dashboard" className="space-y-6">
               {renderDashboardConfig()}
               {renderCampaignsConfig()}
+              {renderCampaignPerformanceConfig()}
               {renderAutomationsConfig()}
               {renderFormsConfig()}
               {renderSitesConfig()}
