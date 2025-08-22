@@ -88,6 +88,11 @@ export function Sidebar() {
             icon={<FolderOpen className="w-5 h-5" />}
             href="/templates"
           />
+          <SidebarItem 
+            title="Admin Panel" 
+            icon={<Settings className="w-5 h-5" />}
+            href="/admin"
+          />
         </ul>
 
         {/* Bottom Links */}

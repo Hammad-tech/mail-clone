@@ -262,6 +262,49 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin configuration storage
+  let adminConfig = {
+    header: {
+      companyName: "Great Daily Blog",
+      contactName: "Omar Altis",
+      contactEmail: "omaraltis@gmail.com"
+    },
+    dashboard: {
+      totalActiveSubscribers: 15524,
+      newSubscribersToday: 42,
+      newSubscribersMonth: 1250,
+      unsubscribed: 89,
+      emailsSent: 28500,
+      opens: 12500,
+      clicks: 3200,
+      ctor: 25.6
+    }
+  };
+
+  // Get admin configuration
+  app.get("/api/admin/config", (req, res) => {
+    res.json(adminConfig);
+  });
+
+  // Update admin configuration  
+  app.put("/api/admin/config", (req, res) => {
+    adminConfig = { ...adminConfig, ...req.body };
+    res.json(adminConfig);
+  });
+
+  // Placeholder endpoints for admin management
+  app.get("/api/admin/forms", (req, res) => {
+    res.json([]);
+  });
+
+  app.get("/api/admin/sites", (req, res) => {
+    res.json([]);
+  });
+
+  app.get("/api/admin/automations", (req, res) => {
+    res.json([]);
+  });
+
   // Segments
   app.get("/api/segments", async (req, res) => {
     try {
