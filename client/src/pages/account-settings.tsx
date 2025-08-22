@@ -7,21 +7,26 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card } from '@/components/ui/card';
 import { ChevronLeft, Settings, User, Shield, Globe, Mail, Zap, Bell, CreditCard, Link } from 'lucide-react';
 import { Header } from '@/components/layout/header';
+import { useLocation } from 'wouter';
 
 const AccountSettings = () => {
+  const [, setLocation] = useLocation();
+  const [activeSection, setActiveSection] = useState('account-settings');
   const [activeTab, setActiveTab] = useState('company-profile');
+  const [activeBillingTab, setActiveBillingTab] = useState('plan');
+  const [activeUsersTab, setActiveUsersTab] = useState('users');
   const [mailerliteBranding, setMailerliteBranding] = useState(true);
 
   const sidebarItems = [
-    { id: 'account-settings', icon: Settings, label: 'Account settings', active: true },
-    { id: 'plan-billing', icon: CreditCard, label: 'Plan and billing' },
-    { id: 'users', icon: User, label: 'Users' },
-    { id: 'domains', icon: Globe, label: 'Domains' },
-    { id: 'subscribe-settings', icon: Mail, label: 'Subscribe settings' },
-    { id: 'unsubscribe-settings', icon: Shield, label: 'Unsubscribe settings' },
-    { id: 'preference-center', icon: Settings, label: 'Preference center' },
-    { id: 'email-notifications', icon: Bell, label: 'Email notifications' },
-    { id: 'transactional-email', icon: Zap, label: 'Transactional ema...', hasArrow: true }
+    { id: 'account-settings', icon: Settings, label: 'Account settings', active: activeSection === 'account-settings' },
+    { id: 'plan-billing', icon: CreditCard, label: 'Plan and billing', active: activeSection === 'plan-billing' },
+    { id: 'users', icon: User, label: 'Users', active: activeSection === 'users', spaceBefore: true },
+    { id: 'domains', icon: Globe, label: 'Domains', active: activeSection === 'domains' },
+    { id: 'subscribe-settings', icon: Mail, label: 'Subscribe settings', active: activeSection === 'subscribe-settings' },
+    { id: 'unsubscribe-settings', icon: Shield, label: 'Unsubscribe settings', active: activeSection === 'unsubscribe-settings' },
+    { id: 'preference-center', icon: Settings, label: 'Preference center', active: activeSection === 'preference-center' },
+    { id: 'email-notifications', icon: Bell, label: 'Email notifications', active: activeSection === 'email-notifications' },
+    { id: 'transactional-email', icon: Zap, label: 'Transactional ema...', hasArrow: true, active: activeSection === 'transactional-email' }
   ];
 
   const tabs = [
@@ -513,6 +518,243 @@ const AccountSettings = () => {
     </div>
   );
 
+  const renderPlanBilling = () => (
+    <div className="space-y-8">
+      {/* Plan and billing tabs */}
+      <div className="border-b border-gray-200">
+        <div className="flex space-x-8">
+          {['plan', 'billing-information', 'payment-methods', 'invoices'].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveBillingTab(tab)}
+              className={`pb-3 px-1 text-sm font-medium border-b-2 ${
+                activeBillingTab === tab
+                  ? 'border-green-600 text-green-600'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              {tab === 'plan' ? 'Plan' : 
+               tab === 'billing-information' ? 'Billing information' :
+               tab === 'payment-methods' ? 'Payment methods' : 'Invoices'}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {activeBillingTab === 'plan' && (
+        <div className="grid grid-cols-2 gap-8">
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">Plan</h3>
+            <div className="bg-white p-6 rounded-lg border">
+              <div className="mb-4">
+                <h4 className="text-2xl font-bold text-gray-900">Free</h4>
+                <p className="text-sm text-gray-600">Up to 1,000 subscribers, 12,000 emails.</p>
+              </div>
+              <Button className="bg-green-600 hover:bg-green-700 text-white">
+                Upgrade →
+              </Button>
+            </div>
+            
+            <div className="mt-6">
+              <Button variant="link" className="text-blue-600 p-0">
+                ← Usage details
+              </Button>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">Annual cost</h3>
+            <div className="bg-white p-6 rounded-lg border">
+              <div className="text-2xl font-bold text-gray-900">$0</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeBillingTab === 'invoices' && (
+        <div>
+          <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-4">
+            <div className="text-orange-800 text-sm">⚠️ Your account has been suspended and will be terminated.</div>
+          </div>
+          <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-6">
+            <div className="text-orange-800 text-sm">⚠️ You have exceeded your plan's subscriber limit.</div>
+          </div>
+          
+          <div className="bg-white border rounded-lg overflow-hidden">
+            <div className="grid grid-cols-5 gap-4 p-4 bg-gray-50 font-medium text-sm text-gray-700">
+              <div>Date</div>
+              <div>Description</div>
+              <div>Status</div>
+              <div>Payment</div>
+              <div>Amount</div>
+            </div>
+            <div className="p-4">
+              <div className="grid grid-cols-5 gap-4 items-center">
+                <div className="text-sm text-gray-900">2025-03-24</div>
+                <div className="text-sm text-gray-900">Advanced monthly plan (15,000 - 20,000 subscribers)</div>
+                <div><span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Paid</span></div>
+                <div className="text-sm text-gray-700">Credit Card</div>
+                <div className="text-sm text-gray-900 font-medium">195.53 USD ⬇</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Usage details chart placeholder */}
+      {activeBillingTab === 'plan' && (
+        <div className="grid grid-cols-2 gap-8 mt-8">
+          <div>
+            <h4 className="text-sm font-medium text-gray-700 mb-2">Subscribers used</h4>
+            <div className="text-2xl font-bold text-gray-900">15,524 <span className="text-sm font-normal text-gray-500">(155.2%)</span></div>
+            <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+              <div className="bg-green-600 h-2 rounded-full" style={{width: '100%'}}></div>
+            </div>
+            <div className="flex justify-between text-xs text-gray-500 mt-1">
+              <span>👤</span>
+              <span>1,000</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-medium text-gray-700 mb-2">Monthly emails</h4>
+            <div className="text-2xl font-bold text-gray-900">0 <span className="text-sm font-normal text-gray-500">(0%)</span></div>
+            <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+              <div className="bg-green-600 h-2 rounded-full" style={{width: '0%'}}></div>
+            </div>
+            <div className="flex justify-between text-xs text-gray-500 mt-1">
+              <span>✉️</span>
+              <span>12,000</span>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  const renderUsers = () => (
+    <div className="space-y-8">
+      {/* Users tabs */}
+      <div className="border-b border-gray-200">
+        <div className="flex space-x-8">
+          {['users', 'security'].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveUsersTab(tab)}
+              className={`pb-3 px-1 text-sm font-medium border-b-2 ${
+                activeUsersTab === tab
+                  ? 'border-green-600 text-green-600'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              {tab === 'users' ? 'Users' : 'Security'}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {activeUsersTab === 'users' && (
+        <div className="space-y-6">
+          <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
+            <div className="flex items-center justify-between">
+              <div className="text-orange-800 text-sm">⚠️ You can not add more users in your current plan.</div>
+              <Button variant="outline" size="sm">Upgrade your plan</Button>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Active users</h3>
+            
+            <div className="bg-white border rounded-lg p-6">
+              <div className="flex items-center space-x-4">
+                <div className="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">
+                  <User className="w-6 h-6 text-gray-500" />
+                </div>
+                <div className="flex-1">
+                  <div className="font-medium text-gray-900">Omar Altiq</div>
+                  <div className="text-sm text-gray-500">✉️ pimepatricads@gmail.com</div>
+                </div>
+                <div className="text-right">
+                  <div className="text-sm text-gray-700">👤 Administrator</div>
+                  <div className="text-sm text-gray-500">🔒 2FA disabled</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeUsersTab === 'security' && (
+        <div className="space-y-6">
+          <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
+            <div className="flex items-center justify-between">
+              <div className="text-orange-800 text-sm">⚠️ You can not add more users in your current plan.</div>
+              <Button variant="outline" size="sm">Upgrade your plan</Button>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">Two-factor authentication</h3>
+            <p className="text-sm text-gray-600 mb-4">
+              Two-factor authentication (2FA) is a security process that enhances MailerLite account safety with dual ID verification.
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  const renderSectionContent = () => {
+    switch (activeSection) {
+      case 'account-settings':
+        return (
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-8">Account settings</h1>
+            {/* Tabs */}
+            <div className="border-b border-gray-200 mb-8">
+              <div className="flex space-x-8">
+                {tabs.map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`pb-3 px-1 text-sm font-medium border-b-2 ${
+                      activeTab === tab.id
+                        ? 'border-green-600 text-green-600'
+                        : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {renderTabContent()}
+          </div>
+        );
+      case 'plan-billing':
+        return (
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-8">Plan and Billing</h1>
+            {renderPlanBilling()}
+          </div>
+        );
+      case 'users':
+        return (
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-8">Users</h1>
+            {renderUsers()}
+          </div>
+        );
+      default:
+        return (
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-8">Account settings</h1>
+            {renderTabContent()}
+          </div>
+        );
+    }
+  };
+
   const renderTabContent = () => {
     switch (activeTab) {
       case 'company-profile':
@@ -536,7 +778,12 @@ const AccountSettings = () => {
       <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
         {/* Back to Dashboard */}
         <div className="p-4 border-b border-gray-200">
-          <Button variant="ghost" size="sm" className="flex items-center space-x-2 text-gray-600">
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            onClick={() => setLocation('/dashboard')}
+            className="flex items-center space-x-2 text-gray-600"
+          >
             <ChevronLeft className="h-4 w-4" />
             <span>Back to Dashboard</span>
           </Button>
@@ -545,14 +792,19 @@ const AccountSettings = () => {
         {/* Navigation */}
         <nav className="flex-1 p-4 space-y-1">
           {sidebarItems.map((item) => (
-            <div key={item.id} className={`flex items-center space-x-3 px-3 py-2 rounded-lg text-sm ${
-              item.active 
-                ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-700' 
-                : 'text-gray-700 hover:bg-gray-100'
-            }`}>
-              <item.icon className="h-4 w-4" />
-              <span className="flex-1">{item.label}</span>
-              {item.hasArrow && <span className="text-gray-400">→</span>}
+            <div key={item.id} className={`${item.spaceBefore ? 'mt-8' : ''}`}>
+              <div
+                onClick={() => setActiveSection(item.id)}
+                className={`flex items-center space-x-3 px-3 py-2 rounded-lg text-sm cursor-pointer ${
+                  item.active 
+                    ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-700' 
+                    : 'text-gray-700 hover:bg-gray-100'
+                }`}
+              >
+                <item.icon className="h-4 w-4" />
+                <span className="flex-1">{item.label}</span>
+                {item.hasArrow && <span className="text-gray-400">→</span>}
+              </div>
             </div>
           ))}
         </nav>
@@ -576,30 +828,8 @@ const AccountSettings = () => {
         <main className="flex-1 overflow-y-auto">
           <div className="p-6">
             <div className="max-w-4xl mx-auto">
-              {/* Page Title */}
-              <h1 className="text-3xl font-bold text-gray-900 mb-8">Account settings</h1>
-              
-              {/* Tabs */}
-              <div className="border-b border-gray-200 mb-8">
-                <div className="flex space-x-8">
-                  {tabs.map((tab) => (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`pb-3 px-1 text-sm font-medium border-b-2 ${
-                        activeTab === tab.id
-                          ? 'border-green-600 text-green-600'
-                          : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              
-              {/* Tab Content */}
-              {renderTabContent()}
+              {/* Section Content */}
+              {renderSectionContent()}
             </div>
           </div>
         </main>
