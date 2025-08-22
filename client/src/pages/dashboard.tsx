@@ -291,8 +291,8 @@ export default function Dashboard() {
                     
                     {/* Dynamic data visualization based on actual values */}
                     {(() => {
-                      const subscriberGrowth = metrics?.newSubscribersThisMonth || 1240;
-                      const unsubscribeCount = metrics?.unsubscribedThisMonth || 156;
+                      const subscriberGrowth = metrics?.newSubscribersThisMonth || 0;
+                      const unsubscribeCount = metrics?.unsubscribedThisMonth || 0;
                       
                       // Generate realistic points for last 30 days contained within viewBox
                       const days = 30;
@@ -491,15 +491,9 @@ export default function Dashboard() {
                     >
                       <svg width="100%" height="100%" viewBox="0 0 400 80" preserveAspectRatio="none">
                         {(() => {
-                          const emailCount = campaignPerformance && campaignPerformance.length > 0 
-                            ? campaignPerformance[0].emailsSent || 0 
-                            : 0;
-                          const openRate = campaignPerformance && campaignPerformance.length > 0 
-                            ? parseFloat(campaignPerformance[0].openRate || "0")
-                            : 0;
-                          const clickRate = campaignPerformance && campaignPerformance.length > 0 
-                            ? parseFloat(campaignPerformance[0].clickRate || "0")
-                            : 0;
+                          const emailCount = dashboardStats?.campaigns?.emailsSent || 0;
+                          const openRate = dashboardStats?.campaigns?.opens || 0;
+                          const clickRate = dashboardStats?.campaigns?.clicks || 0;
                           
                           const openHeight = 75 - (openRate * 0.5);
                           const clickHeight = 75 - (clickRate * 0.3);
@@ -580,14 +574,14 @@ export default function Dashboard() {
                       </thead>
                       <tbody className="divide-y divide-gray-100">
                         {campaignPerformance && campaignPerformance.map((perf) => (
-                          <tr key={perf.monthSent}>
-                            <td className="py-3 px-4 text-sm text-gray-900">{perf.monthSent}</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.campaigns}</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.emailsSent?.toLocaleString() || 0}</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.openRate}% ({perf.opened?.toLocaleString() || 0})</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.clickRate}% ({perf.clicked?.toLocaleString() || 0})</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.unsubscribeRate}% ({perf.unsubscribed?.toLocaleString() || 0})</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.spamRate}% ({perf.spamComplaints?.toLocaleString() || 0})</td>
+                          <tr key={perf.period}>
+                            <td className="py-3 px-4 text-sm text-gray-900">{perf.period}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.campaignCount || 0}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.emailCount?.toLocaleString() || 0}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.openRate || '0%'}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.clickRate || '0%'}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.unsubscribeRate || '0%'}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.spamRate || '0%'}</td>
                           </tr>
                         ))}
                         <tr>
