@@ -27,11 +27,13 @@ let adminConfig = {
     totalActiveSubscribers: 15524,
     newSubscribersToday: 42,
     newSubscribersMonth: 1250,
-    unsubscribed: 89,
-    emailsSent: 28500,
-    opens: 12500,
-    clicks: 3200,
-    ctor: 25.6
+    unsubscribed: 89
+  },
+  campaigns: {
+    emailsSent: 0,
+    opens: 1,
+    clicks: 0,
+    ctor: 0.00
   },
   automations: {
     activeAutomations: 23,
@@ -75,11 +77,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         totalActiveSubscribers: adminConfig.dashboard.totalActiveSubscribers,
         newSubscribersToday: adminConfig.dashboard.newSubscribersToday,
         newSubscribersThisMonth: adminConfig.dashboard.newSubscribersMonth,
-        unsubscribed: adminConfig.dashboard.unsubscribed,
-        totalEmailsSent: adminConfig.dashboard.emailsSent,
-        totalOpens: adminConfig.dashboard.opens,
-        totalClicks: adminConfig.dashboard.clicks,
-        clickToOpenRate: adminConfig.dashboard.ctor
+        unsubscribed: adminConfig.dashboard.unsubscribed
       };
       res.json(metrics);
     } catch (error) {
@@ -381,10 +379,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
 
 
-  // Dashboard stats for automations, forms, sites
+  // Dashboard stats for campaigns, automations, forms, sites
   app.get("/api/dashboard/stats", (req, res) => {
     try {
       const stats = {
+        campaigns: {
+          emailsSent: adminConfig.campaigns?.emailsSent || 0,
+          opens: adminConfig.campaigns?.opens || 1,
+          clicks: adminConfig.campaigns?.clicks || 0,
+          ctor: adminConfig.campaigns?.ctor || 0.00
+        },
         automations: {
           activeAutomations: adminConfig.automations?.activeAutomations || 23,
           subscribersInQueue: adminConfig.automations?.subscribersInQueue || 450,

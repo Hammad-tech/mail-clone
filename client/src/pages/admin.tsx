@@ -24,10 +24,29 @@ interface AdminConfig {
     newSubscribersToday: number;
     newSubscribersMonth: number;
     unsubscribed: number;
+  };
+  campaigns: {
     emailsSent: number;
     opens: number;
     clicks: number;
     ctor: number;
+  };
+  automations: {
+    activeAutomations: number;
+    subscribersInQueue: number;
+    completedAutomations: number;
+    automationEmailsSent: number;
+    automationUnsubscribed: number;
+  };
+  forms: {
+    activeForms: number;
+    formSignups: number;
+    formConversionRate: number;
+  };
+  sites: {
+    publishedSites: number;
+    siteSignups: number;
+    siteConversionRate: number;
   };
 }
 
@@ -232,10 +251,6 @@ export default function AdminPanel() {
               newSubscribersToday: parseInt(formData.get('newSubscribersToday') as string),
               newSubscribersMonth: parseInt(formData.get('newSubscribersMonth') as string),
               unsubscribed: parseInt(formData.get('unsubscribed') as string),
-              emailsSent: parseInt(formData.get('emailsSent') as string),
-              opens: parseInt(formData.get('opens') as string),
-              clicks: parseInt(formData.get('clicks') as string),
-              ctor: parseFloat(formData.get('ctor') as string),
             }
           };
           handleSaveConfig(updatedConfig);
@@ -257,26 +272,185 @@ export default function AdminPanel() {
               <label className="block text-sm font-medium mb-1">Unsubscribed</label>
               <Input name="unsubscribed" type="number" defaultValue={config.dashboard.unsubscribed} />
             </div>
-            <div>
-              <label className="block text-sm font-medium mb-1">Emails Sent</label>
-              <Input name="emailsSent" type="number" defaultValue={config.dashboard.emailsSent} />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-1">Opens</label>
-              <Input name="opens" type="number" defaultValue={config.dashboard.opens} />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-1">Clicks</label>
-              <Input name="clicks" type="number" defaultValue={config.dashboard.clicks} />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-1">CTOR (%)</label>
-              <Input name="ctor" type="number" step="0.1" defaultValue={config.dashboard.ctor} />
-            </div>
           </div>
           <Button type="submit" className="bg-green-600 hover:bg-green-700 mt-4">
             <Save className="w-4 h-4 mr-2" />
             Save Dashboard Config
+          </Button>
+        </form>
+      )}
+    </Card>
+  );
+
+  const renderCampaignsConfig = () => (
+    <Card className="p-6">
+      <h3 className="text-lg font-semibold mb-4">Campaigns Metrics</h3>
+      {config && (
+        <form onSubmit={(e) => {
+          e.preventDefault();
+          const formData = new FormData(e.currentTarget);
+          const updatedConfig = {
+            ...config,
+            campaigns: {
+              emailsSent: parseInt(formData.get('emailsSent') as string),
+              opens: parseInt(formData.get('opens') as string),
+              clicks: parseInt(formData.get('clicks') as string),
+              ctor: parseFloat(formData.get('ctor') as string),
+            }
+          };
+          handleSaveConfig(updatedConfig);
+        }}>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium mb-1">Emails Sent</label>
+              <Input name="emailsSent" type="number" defaultValue={config.campaigns?.emailsSent || 0} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Opens</label>
+              <Input name="opens" type="number" defaultValue={config.campaigns?.opens || 1} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Clicks</label>
+              <Input name="clicks" type="number" defaultValue={config.campaigns?.clicks || 0} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">CTOR (%)</label>
+              <Input name="ctor" type="number" step="0.01" defaultValue={config.campaigns?.ctor || 0.00} />
+            </div>
+          </div>
+          <Button type="submit" className="bg-green-600 hover:bg-green-700 mt-4">
+            <Save className="w-4 h-4 mr-2" />
+            Save Campaigns Config
+          </Button>
+        </form>
+      )}
+    </Card>
+  );
+
+  const renderAutomationsConfig = () => (
+    <Card className="p-6">
+      <h3 className="text-lg font-semibold mb-4">Automations Metrics</h3>
+      {config && (
+        <form onSubmit={(e) => {
+          e.preventDefault();
+          const formData = new FormData(e.currentTarget);
+          const updatedConfig = {
+            ...config,
+            automations: {
+              activeAutomations: parseInt(formData.get('activeAutomations') as string),
+              subscribersInQueue: parseInt(formData.get('subscribersInQueue') as string),
+              completedAutomations: parseInt(formData.get('completedAutomations') as string),
+              automationEmailsSent: parseInt(formData.get('automationEmailsSent') as string),
+              automationUnsubscribed: parseInt(formData.get('automationUnsubscribed') as string),
+            }
+          };
+          handleSaveConfig(updatedConfig);
+        }}>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium mb-1">Active Automation Workflows</label>
+              <Input name="activeAutomations" type="number" defaultValue={config.automations?.activeAutomations || 23} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Subscribers in the Queue</label>
+              <Input name="subscribersInQueue" type="number" defaultValue={config.automations?.subscribersInQueue || 450} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Completed Subscribers</label>
+              <Input name="completedAutomations" type="number" defaultValue={config.automations?.completedAutomations || 189} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Emails Sent</label>
+              <Input name="automationEmailsSent" type="number" defaultValue={config.automations?.automationEmailsSent || 5670} />
+            </div>
+            <div className="col-span-2">
+              <label className="block text-sm font-medium mb-1">Unsubscribed</label>
+              <Input name="automationUnsubscribed" type="number" defaultValue={config.automations?.automationUnsubscribed || 89} />
+            </div>
+          </div>
+          <Button type="submit" className="bg-green-600 hover:bg-green-700 mt-4">
+            <Save className="w-4 h-4 mr-2" />
+            Save Automations Config
+          </Button>
+        </form>
+      )}
+    </Card>
+  );
+
+  const renderFormsConfig = () => (
+    <Card className="p-6">
+      <h3 className="text-lg font-semibold mb-4">Forms Metrics</h3>
+      {config && (
+        <form onSubmit={(e) => {
+          e.preventDefault();
+          const formData = new FormData(e.currentTarget);
+          const updatedConfig = {
+            ...config,
+            forms: {
+              activeForms: parseInt(formData.get('activeForms') as string),
+              formSignups: parseInt(formData.get('formSignups') as string),
+              formConversionRate: parseFloat(formData.get('formConversionRate') as string),
+            }
+          };
+          handleSaveConfig(updatedConfig);
+        }}>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium mb-1">All Active Forms</label>
+              <Input name="activeForms" type="number" defaultValue={config.forms?.activeForms || 12} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Signups</label>
+              <Input name="formSignups" type="number" defaultValue={config.forms?.formSignups || 890} />
+            </div>
+            <div className="col-span-2">
+              <label className="block text-sm font-medium mb-1">Avg. Conversion Rate (%)</label>
+              <Input name="formConversionRate" type="number" step="0.01" defaultValue={config.forms?.formConversionRate || 12.50} />
+            </div>
+          </div>
+          <Button type="submit" className="bg-green-600 hover:bg-green-700 mt-4">
+            <Save className="w-4 h-4 mr-2" />
+            Save Forms Config
+          </Button>
+        </form>
+      )}
+    </Card>
+  );
+
+  const renderSitesConfig = () => (
+    <Card className="p-6">
+      <h3 className="text-lg font-semibold mb-4">Sites Metrics</h3>
+      {config && (
+        <form onSubmit={(e) => {
+          e.preventDefault();
+          const formData = new FormData(e.currentTarget);
+          const updatedConfig = {
+            ...config,
+            sites: {
+              publishedSites: parseInt(formData.get('publishedSites') as string),
+              siteSignups: parseInt(formData.get('siteSignups') as string),
+              siteConversionRate: parseFloat(formData.get('siteConversionRate') as string),
+            }
+          };
+          handleSaveConfig(updatedConfig);
+        }}>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium mb-1">All Published Sites</label>
+              <Input name="publishedSites" type="number" defaultValue={config.sites?.publishedSites || 3} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Signups</label>
+              <Input name="siteSignups" type="number" defaultValue={config.sites?.siteSignups || 234} />
+            </div>
+            <div className="col-span-2">
+              <label className="block text-sm font-medium mb-1">Avg. Conversion Rate (%)</label>
+              <Input name="siteConversionRate" type="number" step="0.01" defaultValue={config.sites?.siteConversionRate || 8.90} />
+            </div>
+          </div>
+          <Button type="submit" className="bg-green-600 hover:bg-green-700 mt-4">
+            <Save className="w-4 h-4 mr-2" />
+            Save Sites Config
           </Button>
         </form>
       )}
@@ -497,28 +671,20 @@ export default function AdminPanel() {
             </TabsContent>
 
             <TabsContent value="campaigns" className="space-y-6">
+              {renderCampaignsConfig()}
               {renderCampaignsManagement()}
             </TabsContent>
 
             <TabsContent value="forms" className="space-y-6">
-              <Card className="p-6">
-                <h3 className="text-lg font-semibold mb-4">Forms Management</h3>
-                <p className="text-gray-600">Forms management coming soon...</p>
-              </Card>
+              {renderFormsConfig()}
             </TabsContent>
 
             <TabsContent value="sites" className="space-y-6">
-              <Card className="p-6">
-                <h3 className="text-lg font-semibold mb-4">Sites Management</h3>
-                <p className="text-gray-600">Sites management coming soon...</p>
-              </Card>
+              {renderSitesConfig()}
             </TabsContent>
 
             <TabsContent value="automations" className="space-y-6">
-              <Card className="p-6">
-                <h3 className="text-lg font-semibold mb-4">Automations Management</h3>
-                <p className="text-gray-600">Automations management coming soon...</p>
-              </Card>
+              {renderAutomationsConfig()}
             </TabsContent>
           </Tabs>
         </div>

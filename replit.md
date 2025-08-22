@@ -6,6 +6,13 @@ This is a full-stack email marketing dashboard application built as a MailerLite
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes (August 22, 2025)
+- Completed comprehensive admin panel with section-wise dashboard metrics control
+- Added admin config sections: Dashboard, Campaigns, Automations, Forms, Sites
+- Updated dashboard to use admin-controlled data for all sections instead of hardcoded values
+- Separated dashboard metrics from campaign performance data for better organization
+- Each admin section now has dedicated save buttons and proper form validation
+
 ## Layout Requirements
 - Minimal gap between left navigation and main content area
 - Pixel-perfect accuracy with iterative refinements based on screenshot comparisons

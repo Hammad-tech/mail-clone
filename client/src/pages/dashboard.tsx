@@ -23,7 +23,12 @@ export default function Dashboard() {
     queryKey: ["/api/dashboard/campaign-performance"],
   });
 
-  const { data: dashboardStats, isLoading: statsLoading } = useQuery({
+  const { data: dashboardStats, isLoading: statsLoading } = useQuery<{
+    campaigns: { emailsSent: number; opens: number; clicks: number; ctor: number; };
+    automations: { activeAutomations: number; subscribersInQueue: number; completedAutomations: number; automationEmailsSent: number; automationUnsubscribed: number; };
+    forms: { activeForms: number; formSignups: number; formConversionRate: number; };
+    sites: { publishedSites: number; siteSignups: number; siteConversionRate: number; };
+  }>({
     queryKey: ["/api/dashboard/stats"],
   });
 
@@ -164,7 +169,7 @@ export default function Dashboard() {
                   <div>
                     <div className="text-sm text-gray-500 mb-2">Total active subscribers</div>
                     <div className="text-4xl font-semibold text-black dark:text-white mb-4">
-                      {metrics?.totalActiveSubscribers?.toLocaleString() || "15,524"}
+                      {(metrics as any)?.totalActiveSubscribers?.toLocaleString() || "15,524"}
                     </div>
                     <div className="text-sm text-gray-500">
                       Want more subscribers?{" "}
@@ -213,7 +218,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
                       <div className="text-xl font-semibold text-black dark:text-white">
-                        {metrics?.unsubscribed || 0}
+                        {(metrics as any)?.unsubscribed || 0}
                       </div>
                     </div>
                   </div>
@@ -238,7 +243,7 @@ export default function Dashboard() {
                       
                       // Use the actual displayed values as totals
                       const totalNew = metrics?.newSubscribersThisMonth || 1240;
-                      const totalUnsubscribed = metrics?.unsubscribed || 156;
+                      const totalUnsubscribed = (metrics as any)?.unsubscribed || 156;
                       
                       // Calculate daily values that would sum to the monthly total
                       const dailyNewAvg = Math.floor(totalNew / 30);
@@ -369,9 +374,7 @@ export default function Dashboard() {
                   <div>
                     <div className="text-sm text-gray-500 mb-1">Emails sent</div>
                     <div className="text-4xl font-semibold text-black dark:text-white">
-                      {campaignPerformance && campaignPerformance.length > 0 
-                        ? campaignPerformance[0].emailCount || 0 
-                        : 0}
+                      {dashboardStats?.campaigns?.emailsSent || 0}
                     </div>
                     <div className="text-sm text-gray-400">Last 30 days</div>
                   </div>
@@ -384,9 +387,7 @@ export default function Dashboard() {
                       <div className="text-sm text-gray-400">Last 30 days</div>
                     </div>
                     <div className="text-xl font-semibold text-black dark:text-white">
-                      {campaignPerformance && campaignPerformance.length > 0 
-                        ? Math.floor(parseInt(campaignPerformance[0].openRate || "0") * parseInt(campaignPerformance[0].emailCount?.toString() || "0") / 100) || 1 
-                        : 1}
+                      {dashboardStats?.campaigns?.opens || 1}
                     </div>
                   </div>
                   <div className="flex items-center justify-between border-l border-gray-200 pl-6">
@@ -398,9 +399,7 @@ export default function Dashboard() {
                       <div className="text-sm text-gray-400">Last 30 days</div>
                     </div>
                     <div className="text-xl font-semibold text-black dark:text-white">
-                      {campaignPerformance && campaignPerformance.length > 0 
-                        ? Math.floor(parseInt(campaignPerformance[0].clickRate || "0") * parseInt(campaignPerformance[0].emailCount?.toString() || "0") / 100) || 0 
-                        : 0}
+                      {dashboardStats?.campaigns?.clicks || 0}
                     </div>
                   </div>
                   <div className="flex items-center justify-between border-l border-gray-200 pl-6">
@@ -413,9 +412,7 @@ export default function Dashboard() {
                       <div className="text-sm text-gray-400">Last 30 days</div>
                     </div>
                     <div className="text-xl font-semibold text-black dark:text-white">
-                      {campaignPerformance && campaignPerformance.length > 0 
-                        ? `${campaignPerformance[0].clickRate || "0"}%`
-                        : "0%"}
+                      {dashboardStats?.campaigns?.ctor || "0.00"}%
                     </div>
                   </div>
                 </div>
