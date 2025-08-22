@@ -20,8 +20,8 @@ const AccountSettings = () => {
   const sidebarItems = [
     { id: 'account-settings', icon: Settings, label: 'Account settings', active: activeSection === 'account-settings' },
     { id: 'plan-billing', icon: CreditCard, label: 'Plan and billing', active: activeSection === 'plan-billing' },
-    { id: 'users', icon: User, label: 'Users', active: activeSection === 'users', spaceBefore: true },
-    { id: 'domains', icon: Globe, label: 'Domains', active: activeSection === 'domains' },
+    { id: 'users', icon: User, label: 'Users', active: activeSection === 'users' },
+    { id: 'domains', icon: Globe, label: 'Domains', active: activeSection === 'domains', spaceBefore: true },
     { id: 'subscribe-settings', icon: Mail, label: 'Subscribe settings', active: activeSection === 'subscribe-settings' },
     { id: 'unsubscribe-settings', icon: Shield, label: 'Unsubscribe settings', active: activeSection === 'unsubscribe-settings' },
     { id: 'preference-center', icon: Settings, label: 'Preference center', active: activeSection === 'preference-center' },
