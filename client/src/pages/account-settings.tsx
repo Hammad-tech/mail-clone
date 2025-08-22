@@ -543,59 +543,63 @@ const AccountSettings = () => {
 
       {activeBillingTab === 'plan' && (
         <div className="space-y-8">
-          <div className="grid grid-cols-2 gap-8">
-            <div>
-              <div className="mb-6">
-                <h3 className="text-sm text-gray-600 mb-2">Plan</h3>
-                <h4 className="text-3xl font-bold text-gray-900 mb-2">Free</h4>
-                <p className="text-sm text-gray-600 mb-4">Up to 1,000 subscribers, 12,000 emails.</p>
-                <Button className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 text-sm rounded">
-                  Upgrade →
-                </Button>
+          <div className="bg-white rounded-lg p-8 border border-gray-200">
+            <div className="grid grid-cols-2 gap-8">
+              <div>
+                <div className="mb-6">
+                  <h3 className="text-sm text-gray-600 mb-2">Plan</h3>
+                  <h4 className="text-3xl font-bold text-gray-900 mb-2">Free</h4>
+                  <p className="text-sm text-gray-600 mb-4">Up to 1,000 subscribers, 12,000 emails.</p>
+                  <Button className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 text-sm rounded">
+                    Upgrade →
+                  </Button>
+                </div>
+                
+                <div className="mt-8">
+                  <Button variant="link" className="text-blue-600 p-0 text-sm hover:underline">
+                    ← Usage details
+                  </Button>
+                </div>
               </div>
-              
-              <div className="mt-8">
-                <Button variant="link" className="text-blue-600 p-0 text-sm hover:underline">
-                  ← Usage details
-                </Button>
-              </div>
-            </div>
 
-            <div>
-              <div className="mb-6">
-                <h3 className="text-sm text-gray-600 mb-2">Annual cost</h3>
-                <h4 className="text-3xl font-bold text-gray-900">$0</h4>
+              <div className="border-l border-gray-200 pl-8">
+                <div className="mb-6">
+                  <h3 className="text-sm text-gray-600 mb-2">Annual cost</h3>
+                  <h4 className="text-3xl font-bold text-gray-900">$0</h4>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Usage Statistics */}
-          <div className="grid grid-cols-2 gap-8 mt-12">
-            <div>
-              <h4 className="text-sm text-gray-600 mb-2">Subscribers used</h4>
-              <div className="text-2xl font-bold text-gray-900 mb-2">15,524 <span className="text-sm font-normal text-gray-500">(155.2%)</span></div>
-              <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
-                <div className="bg-green-600 h-2 rounded-full" style={{width: '100%'}}></div>
-              </div>
-              <div className="flex justify-between text-xs text-gray-500">
-                <div className="flex items-center">
-                  <span className="mr-1">👤</span>
+          <div className="bg-white rounded-lg p-8 border border-gray-200">
+            <div className="grid grid-cols-2 gap-8">
+              <div>
+                <h4 className="text-sm text-gray-600 mb-2">Subscribers used</h4>
+                <div className="text-2xl font-bold text-gray-900 mb-2">15,524 <span className="text-sm font-normal text-gray-500">(155.2%)</span></div>
+                <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                  <div className="bg-green-600 h-2 rounded-full" style={{width: '100%'}}></div>
                 </div>
-                <span>1,000</span>
+                <div className="flex justify-between text-xs text-gray-500">
+                  <div className="flex items-center">
+                    <span className="mr-1">👤</span>
+                  </div>
+                  <span>1,000</span>
+                </div>
               </div>
-            </div>
 
-            <div>
-              <h4 className="text-sm text-gray-600 mb-2">Monthly emails</h4>
-              <div className="text-2xl font-bold text-gray-900 mb-2">0 <span className="text-sm font-normal text-gray-500">(0%)</span></div>
-              <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
-                <div className="bg-green-600 h-2 rounded-full" style={{width: '0%'}}></div>
-              </div>
-              <div className="flex justify-between text-xs text-gray-500">
-                <div className="flex items-center">
-                  <span className="mr-1">✉️</span>
+              <div className="border-l border-gray-200 pl-8">
+                <h4 className="text-sm text-gray-600 mb-2">Monthly emails</h4>
+                <div className="text-2xl font-bold text-gray-900 mb-2">0 <span className="text-sm font-normal text-gray-500">(0%)</span></div>
+                <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                  <div className="bg-green-600 h-2 rounded-full" style={{width: '0%'}}></div>
                 </div>
-                <span>12,000</span>
+                <div className="flex justify-between text-xs text-gray-500">
+                  <div className="flex items-center">
+                    <span className="mr-1">✉️</span>
+                  </div>
+                  <span>12,000</span>
+                </div>
               </div>
             </div>
           </div>
@@ -794,9 +798,9 @@ const AccountSettings = () => {
         </div>
         
         {/* Navigation */}
-        <nav className="flex-1 p-4 space-y-1">
-          {sidebarItems.map((item) => (
-            <div key={item.id} className={`${item.spaceBefore ? 'mt-12' : ''}`}>
+        <nav className="flex-1 p-4">
+          {sidebarItems.map((item, index) => (
+            <div key={item.id} className={`${item.spaceBefore ? 'mt-16' : index > 0 ? 'mt-1' : ''}`}>
               <div
                 onClick={() => setActiveSection(item.id)}
                 className={`flex items-center space-x-3 px-3 py-2 rounded-lg text-sm cursor-pointer ${
