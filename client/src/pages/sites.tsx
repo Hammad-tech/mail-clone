@@ -102,7 +102,7 @@ export function Sites() {
                 </div>
 
                 {/* Edit Button and Metrics */}
-                <div className="absolute top-4 right-4 flex flex-col items-end gap-4">
+                <div className="absolute top-4 right-8 flex flex-col items-end gap-4">
                   <Button variant="outline" size="sm" className="h-6 px-2 text-xs">
                     Edit
                   </Button>

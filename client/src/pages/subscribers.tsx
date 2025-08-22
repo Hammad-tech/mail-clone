@@ -360,8 +360,8 @@ export default function SubscribersPage() {
           <div className="text-center py-8 text-gray-500">Loading groups...</div>
         ) : groupsData && groupsData.length > 0 ? (
           groupsData.map((group: GroupData) => (
-            <div key={group.id} className="bg-white">
-              <div className="flex items-start justify-between py-4">
+            <div key={group.id} className="bg-white relative">
+              <div className="flex items-start justify-between py-4 pr-16">
                 <div className="flex items-start gap-3 flex-1">
                   <Checkbox className="mt-1" />
                   <div className="flex-1">
@@ -383,10 +383,9 @@ export default function SubscribersPage() {
                           <div className="text-xs text-gray-500 mb-1">Click rate</div>
                           <div className="text-lg font-bold text-gray-900">{Number(group.clickRate).toFixed(0)}%</div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <Button variant="outline" size="sm">
+                        <div className="absolute top-4 right-8">
+                          <Button variant="outline" size="sm" className="h-6 px-2 text-xs">
                             More
-                            <ChevronDown className="h-4 w-4 ml-1" />
                           </Button>
                         </div>
                       </div>
