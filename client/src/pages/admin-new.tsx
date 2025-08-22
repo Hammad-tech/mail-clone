@@ -159,16 +159,17 @@ export default function AdminPanel() {
   }
 
   return (
-    <div className="min-h-screen flex bg-gray-50">
+    <div className="flex h-screen bg-gray-50">
       <Sidebar />
-      <div className="flex-1 ml-64">
+      <div className="flex flex-col flex-1 min-h-0">
         <Header />
-        <div className="p-6">
-          <div className="max-w-6xl mx-auto">
-            <div className="mb-8">
-              <h1 className="text-2xl font-bold text-gray-900 mb-2">Admin Panel</h1>
-              <p className="text-gray-600">Manage all platform settings and content</p>
-            </div>
+        <main className="flex-1 overflow-y-auto">
+          <div className="p-6">
+            <div className="max-w-6xl mx-auto">
+              <div className="mb-6">
+                <h1 className="text-2xl font-bold text-gray-900 mb-2">Admin Panel</h1>
+                <p className="text-gray-600">Manage all platform settings and content</p>
+              </div>
 
             <div className="bg-white rounded-lg shadow">
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -593,7 +594,7 @@ export default function AdminPanel() {
               </Tabs>
             </div>
           </div>
-        </div>
+        </main>
       </div>
     </div>
   );

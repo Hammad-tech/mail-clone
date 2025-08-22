@@ -381,6 +381,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
 
 
+  // Dashboard stats for automations, forms, sites
+  app.get("/api/dashboard/stats", (req, res) => {
+    try {
+      const stats = {
+        automations: {
+          activeAutomations: adminConfig.automations?.activeAutomations || 23,
+          subscribersInQueue: adminConfig.automations?.subscribersInQueue || 450,
+          completedAutomations: adminConfig.automations?.completedAutomations || 189,
+          automationEmailsSent: adminConfig.automations?.automationEmailsSent || 5670,
+          automationUnsubscribed: adminConfig.automations?.automationUnsubscribed || 89
+        },
+        forms: {
+          activeForms: adminConfig.forms?.activeForms || 12,
+          formSignups: adminConfig.forms?.formSignups || 890,
+          formConversionRate: adminConfig.forms?.formConversionRate || 12.50
+        },
+        sites: {
+          publishedSites: adminConfig.sites?.publishedSites || 3,
+          siteSignups: adminConfig.sites?.siteSignups || 234,
+          siteConversionRate: adminConfig.sites?.siteConversionRate || 8.90
+        }
+      };
+      res.json(stats);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch dashboard stats" });
+    }
+  });
+
   // Get admin configuration
   app.get("/api/admin/config", (req, res) => {
     res.json(adminConfig);

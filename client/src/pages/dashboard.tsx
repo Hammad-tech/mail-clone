@@ -23,7 +23,11 @@ export default function Dashboard() {
     queryKey: ["/api/dashboard/campaign-performance"],
   });
 
-  if (metricsLoading || campaignLoading || performanceLoading) {
+  const { data: dashboardStats, isLoading: statsLoading } = useQuery({
+    queryKey: ["/api/dashboard/stats"],
+  });
+
+  if (metricsLoading || campaignLoading || performanceLoading || statsLoading) {
     return (
       <div className="min-h-screen flex bg-gray-50">
         <div className="fixed left-0 top-0 h-full">
@@ -160,7 +164,7 @@ export default function Dashboard() {
                   <div>
                     <div className="text-sm text-gray-500 mb-2">Total active subscribers</div>
                     <div className="text-4xl font-semibold text-black dark:text-white mb-4">
-                      {metrics?.totalSubscribers?.toLocaleString() || "15,524"}
+                      {metrics?.totalActiveSubscribers?.toLocaleString() || "15,524"}
                     </div>
                     <div className="text-sm text-gray-500">
                       Want more subscribers?{" "}
@@ -209,7 +213,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
                       <div className="text-xl font-semibold text-black dark:text-white">
-                        {metrics?.unsubscribedThisMonth || 0}
+                        {metrics?.unsubscribed || 0}
                       </div>
                     </div>
                   </div>
@@ -234,7 +238,7 @@ export default function Dashboard() {
                       
                       // Use the actual displayed values as totals
                       const totalNew = metrics?.newSubscribersThisMonth || 1240;
-                      const totalUnsubscribed = metrics?.unsubscribedThisMonth || 156;
+                      const totalUnsubscribed = metrics?.unsubscribed || 156;
                       
                       // Calculate daily values that would sum to the monthly total
                       const dailyNewAvg = Math.floor(totalNew / 30);
@@ -700,7 +704,7 @@ export default function Dashboard() {
                   <div>
                     <div className="text-sm text-gray-500 mb-2">Active automation workflows</div>
                     <div className="text-4xl font-semibold text-black dark:text-white mb-4">
-                      {metrics?.activeAutomations || 0}
+                      {dashboardStats?.automations?.activeAutomations || 0}
                     </div>
                     <div className="text-sm text-gray-500">
                       Automatically send emails based on subscriber actions by using{" "}
@@ -720,7 +724,7 @@ export default function Dashboard() {
                           <div className="text-sm text-gray-400">Last 30 days</div>
                         </div>
                         <div className="text-xl font-semibold text-black dark:text-white">
-                          {metrics?.subscribersInQueue || 0}
+                          {dashboardStats?.automations?.subscribersInQueue || 0}
                         </div>
                       </div>
                     </div>
@@ -731,7 +735,7 @@ export default function Dashboard() {
                           <div className="text-sm text-gray-400">Last 30 days</div>
                         </div>
                         <div className="text-xl font-semibold text-black dark:text-white">
-                          {metrics?.completedAutomations || 0}
+                          {dashboardStats?.automations?.completedAutomations || 0}
                         </div>
                       </div>
                     </div>
@@ -742,7 +746,7 @@ export default function Dashboard() {
                           <div className="text-sm text-gray-400">Last 30 days</div>
                         </div>
                         <div className="text-xl font-semibold text-black dark:text-white">
-                          {metrics?.automationEmailsSent || 0}
+                          {dashboardStats?.automations?.automationEmailsSent || 0}
                         </div>
                       </div>
                     </div>
@@ -753,7 +757,7 @@ export default function Dashboard() {
                           <div className="text-sm text-gray-400">Last 30 days</div>
                         </div>
                         <div className="text-xl font-semibold text-black dark:text-white">
-                          {metrics?.automationUnsubscribed || 0}
+                          {dashboardStats?.automations?.automationUnsubscribed || 0}
                         </div>
                       </div>
                     </div>
@@ -775,7 +779,7 @@ export default function Dashboard() {
                       <ChevronDown className="w-4 h-4 text-gray-400" />
                     </div>
                     <div className="text-4xl font-semibold text-black dark:text-white mb-4">
-                      {metrics?.activeForms || 1}
+                      {dashboardStats?.forms?.activeForms || 1}
                     </div>
                     <div className="text-sm text-gray-500">
                       Make it easy for people to share their email with you by using{" "}
@@ -792,7 +796,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
                       <div className="text-xl font-semibold text-black dark:text-white">
-                        {metrics?.formSignups || 0}
+                        {dashboardStats?.forms?.formSignups || 0}
                       </div>
                     </div>
                     <div 
@@ -811,7 +815,7 @@ export default function Dashboard() {
                           const date = new Date(Date.now() - daysBack * 24 * 60 * 60 * 1000);
                           const dateStr = date.toISOString().split('T')[0];
                           
-                          const totalSignups = metrics?.formSignups || 0;
+                          const totalSignups = dashboardStats?.forms?.formSignups || 0;
                           const dailyAvg = Math.floor(totalSignups / 30);
                           const variation = Math.sin(percentage * Math.PI * 3) * 0.4 + 0.6;
                           const signupValue = Math.max(0, Math.floor(dailyAvg * variation));
@@ -832,7 +836,7 @@ export default function Dashboard() {
                     >
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
-                          const signups = metrics?.formSignups || 0;
+                          const signups = dashboardStats?.forms?.formSignups || 0;
                           if (signups > 0) {
                             const height = Math.max(10, 58 - (signups / 20));
                             return <polyline points={`0,58 50,58 100,${height} 150,${height + 5} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
@@ -856,7 +860,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
                       <div className="text-xl font-semibold text-black dark:text-white">
-                        {metrics?.formConversionRate || "0"}%
+                        {dashboardStats?.forms?.formConversionRate || "0"}%
                       </div>
                     </div>
                     <div 
@@ -875,7 +879,7 @@ export default function Dashboard() {
                           const date = new Date(Date.now() - daysBack * 24 * 60 * 60 * 1000);
                           const dateStr = date.toISOString().split('T')[0];
                           
-                          const totalRate = parseFloat(metrics?.formConversionRate || "0");
+                          const totalRate = parseFloat(dashboardStats?.forms?.formConversionRate || "0");
                           const dailyRateAvg = totalRate / 30;
                           const rateVariation = Math.sin(percentage * Math.PI * 2) * 0.3 + 0.7;
                           const rateValue = Math.max(0, parseFloat((dailyRateAvg * rateVariation).toFixed(1)));
@@ -896,7 +900,7 @@ export default function Dashboard() {
                     >
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
-                          const rate = parseFloat(metrics?.formConversionRate || "0");
+                          const rate = parseFloat(dashboardStats?.forms?.formConversionRate || "0");
                           if (rate > 0) {
                             const height = Math.max(10, 58 - (rate * 2));
                             return <polyline points={`0,58 50,58 100,${height} 150,${height + 3} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
@@ -930,7 +934,7 @@ export default function Dashboard() {
                       <ChevronDown className="w-4 h-4 text-gray-400" />
                     </div>
                     <div className="text-3xl font-bold text-gray-900 mb-4">
-                      {metrics?.publishedSites || 0}
+                      {dashboardStats?.sites?.publishedSites || 0}
                     </div>
                     <div className="text-sm text-gray-500">
                       Start building professional websites with{" "}
@@ -947,7 +951,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
                       <div className="text-xl font-semibold text-black dark:text-white">
-                        {metrics?.siteSignups || 0}
+                        {dashboardStats?.sites?.siteSignups || 0}
                       </div>
                     </div>
                     <div 
@@ -966,7 +970,7 @@ export default function Dashboard() {
                           const date = new Date(Date.now() - daysBack * 24 * 60 * 60 * 1000);
                           const dateStr = date.toISOString().split('T')[0];
                           
-                          const totalSignups = metrics?.siteSignups || 0;
+                          const totalSignups = dashboardStats?.sites?.siteSignups || 0;
                           const dailyAvg = Math.floor(totalSignups / 30);
                           const variation = Math.sin(percentage * Math.PI * 3) * 0.4 + 0.6;
                           const signupValue = Math.max(0, Math.floor(dailyAvg * variation));
@@ -987,7 +991,7 @@ export default function Dashboard() {
                     >
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
-                          const signups = metrics?.siteSignups || 0;
+                          const signups = dashboardStats?.sites?.siteSignups || 0;
                           if (signups > 0) {
                             const height = Math.max(10, 58 - (signups / 10));
                             return <polyline points={`0,58 50,58 100,${height} 150,${height + 5} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
@@ -1012,7 +1016,7 @@ export default function Dashboard() {
                         <div className="text-sm text-gray-400">Last 30 days</div>
                       </div>
                       <div className="text-xl font-semibold text-black dark:text-white">
-                        {metrics?.siteConversionRate || "0"}%
+                        {dashboardStats?.sites?.siteConversionRate || "0"}%
                       </div>
                     </div>
                     <div 
@@ -1031,7 +1035,7 @@ export default function Dashboard() {
                           const date = new Date(Date.now() - daysBack * 24 * 60 * 60 * 1000);
                           const dateStr = date.toISOString().split('T')[0];
                           
-                          const totalRate = parseFloat(metrics?.siteConversionRate || "0");
+                          const totalRate = parseFloat(dashboardStats?.sites?.siteConversionRate || "0");
                           const dailyRateAvg = totalRate / 30;
                           const rateVariation = Math.sin(percentage * Math.PI * 2) * 0.3 + 0.7;
                           const rateValue = Math.max(0, parseFloat((dailyRateAvg * rateVariation).toFixed(1)));
@@ -1052,7 +1056,7 @@ export default function Dashboard() {
                     >
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
-                          const rate = parseFloat(metrics?.siteConversionRate || "0");
+                          const rate = parseFloat(dashboardStats?.sites?.siteConversionRate || "0");
                           if (rate > 0) {
                             const height = Math.max(10, 58 - (rate * 2));
                             return <polyline points={`0,58 50,58 100,${height} 150,${height + 3} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;

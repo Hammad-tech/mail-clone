@@ -15,7 +15,7 @@ import Automation from "@/pages/automation";
 import { Automations } from "@/pages/automations";
 import { Products } from "@/pages/products";
 import AccountSettings from "@/pages/account-settings";
-import Admin from "@/pages/admin-new";
+import Admin from "@/pages/admin";
 import Upgrade from "@/pages/upgrade";
 import NotFound from "@/pages/not-found";
 
