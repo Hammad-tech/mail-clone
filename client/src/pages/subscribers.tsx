@@ -375,11 +375,11 @@ export default function SubscribersPage() {
                           <div className="text-xs text-gray-500 mb-1">Subscribers</div>
                           <div className="text-lg font-bold text-gray-900">{group.subscriberCount}</div>
                         </div>
-                        <div className="text-center px-6 border-l-8 border-green-500">
+                        <div className="text-center px-6 border-l border-gray-200">
                           <div className="text-xs text-gray-500 mb-1">Open rate</div>
                           <div className="text-lg font-bold text-gray-900">{Number(group.openRate).toFixed(0)}%</div>
                         </div>
-                        <div className="text-center px-6 border-l-8 border-blue-500">
+                        <div className="text-center px-6 border-l border-gray-200">
                           <div className="text-xs text-gray-500 mb-1">Click rate</div>
                           <div className="text-lg font-bold text-gray-900">{Number(group.clickRate).toFixed(0)}%</div>
                         </div>

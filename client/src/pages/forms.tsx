@@ -77,9 +77,9 @@ export function Forms() {
 
               <div className="space-y-6">
         {forms.map((form, index) => (
-          <div key={form.id} className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+          <div key={form.id} className="bg-white border border-gray-200 rounded-lg overflow-hidden relative">
             <div className="p-6">
-              <div className="flex items-start justify-between">
+              <div className="flex items-start justify-between pr-16">
                 <div className="flex gap-6">
                   {/* Form Preview */}
                   <div className="relative">
@@ -118,6 +118,22 @@ export function Forms() {
                       <span>Last registration {form.lastRegistration}</span>
                     </div>
 
+                    {/* Metrics with dividers */}
+                    <div className="flex items-center gap-6 mt-4">
+                      <div className="text-center">
+                        <div className="text-xs text-gray-500 mb-1">Subscribers</div>
+                        <div className="text-lg font-bold text-gray-900">{form.subscribers}</div>
+                      </div>
+                      <div className="text-center border-l border-gray-200 pl-6">
+                        <div className="text-xs text-gray-500 mb-1">Pop-ups</div>
+                        <div className="text-lg font-bold text-gray-900">{form.popUps}</div>
+                      </div>
+                      <div className="text-center border-l border-gray-200 pl-6">
+                        <div className="text-xs text-gray-500 mb-1">Conversion</div>
+                        <div className="text-lg font-bold text-gray-900">{form.conversion}%</div>
+                      </div>
+                    </div>
+
                     {/* Overview Toggle */}
                     <div className="flex items-center gap-2 mt-4">
                       <Switch 
@@ -129,31 +145,11 @@ export function Forms() {
                   </div>
                 </div>
 
-                {/* Metrics and Edit Button */}
-                <div className="flex flex-col items-end gap-4">
-                  {/* Metrics */}
-                  <div className="flex items-center gap-8">
-                    <div className="text-center">
-                      <div className="text-xs text-gray-500 mb-1">Subscribers</div>
-                      <div className="text-lg font-bold text-gray-900">{form.subscribers}</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-xs text-gray-500 mb-1">Pop-ups</div>
-                      <div className="text-lg font-bold text-gray-900">{form.popUps}</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-xs text-gray-500 mb-1">Conversion</div>
-                      <div className="text-lg font-bold text-gray-900">{form.conversion}%</div>
-                    </div>
-                  </div>
-                  
-                  {/* Edit Button */}
-                  <div className="flex items-center gap-2">
-                    <Button variant="outline" size="sm">
-                      <Edit className="h-4 w-4 mr-1" />
-                      Edit
-                    </Button>
-                  </div>
+                {/* Edit Button */}
+                <div className="absolute top-4 right-4">
+                  <Button variant="outline" size="sm" className="h-6 px-2 text-xs">
+                    Edit
+                  </Button>
                 </div>
               </div>
             </div>
