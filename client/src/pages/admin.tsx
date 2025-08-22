@@ -374,29 +374,19 @@ export default function AdminPanel() {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium mb-1">Type</label>
-                    <Select name="type" defaultValue={editingItem.data.type || 'regular'}>
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="regular">Regular</SelectItem>
-                        <SelectItem value="promotional">Promotional</SelectItem>
-                        <SelectItem value="newsletter">Newsletter</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <select name="type" defaultValue={editingItem.data.type || 'regular'} className="w-full px-3 py-2 border border-gray-300 rounded-md">
+                      <option value="regular">Regular</option>
+                      <option value="promotional">Promotional</option>
+                      <option value="newsletter">Newsletter</option>
+                    </select>
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-1">Status</label>
-                    <Select name="status" defaultValue={editingItem.data.status || 'draft'}>
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="draft">Draft</SelectItem>
-                        <SelectItem value="sent">Sent</SelectItem>
-                        <SelectItem value="scheduled">Scheduled</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <select name="status" defaultValue={editingItem.data.status || 'draft'} className="w-full px-3 py-2 border border-gray-300 rounded-md">
+                      <option value="draft">Draft</option>
+                      <option value="sent">Sent</option>
+                      <option value="scheduled">Scheduled</option>
+                    </select>
                   </div>
                 </div>
                 
