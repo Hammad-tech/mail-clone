@@ -114,6 +114,7 @@ interface Automation {
 export default function AdminPanel() {
   const [activeTab, setActiveTab] = useState('header');
   const [editingItem, setEditingItem] = useState<any>(null);
+  const [performanceData, setPerformanceData] = useState<any[]>([]);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -121,6 +122,13 @@ export default function AdminPanel() {
   const { data: config, isLoading: configLoading } = useQuery<AdminConfig>({
     queryKey: ['/api/admin/config'],
   });
+
+  // Update performance data when config changes
+  React.useEffect(() => {
+    if (config?.campaignPerformance) {
+      setPerformanceData(config.campaignPerformance);
+    }
+  }, [config?.campaignPerformance]);
 
   // Fetch data for each section
   const { data: campaigns = [] } = useQuery<Campaign[]>({
@@ -338,29 +346,22 @@ export default function AdminPanel() {
     </Card>
   );
 
+  const handlePerformanceChange = (index: number, field: string, value: string | number) => {
+    const newData = [...performanceData];
+    newData[index] = { ...newData[index], [field]: value };
+    setPerformanceData(newData);
+  };
+
+  const savePerformanceData = () => {
+    if (config) {
+      handleSaveConfig({
+        ...config,
+        campaignPerformance: performanceData
+      });
+    }
+  };
+
   const renderCampaignPerformanceConfig = () => {
-    const [performanceData, setPerformanceData] = React.useState(config?.campaignPerformance || []);
-
-    React.useEffect(() => {
-      if (config?.campaignPerformance) {
-        setPerformanceData(config.campaignPerformance);
-      }
-    }, [config?.campaignPerformance]);
-
-    const handlePerformanceChange = (index: number, field: string, value: string | number) => {
-      const newData = [...performanceData];
-      newData[index] = { ...newData[index], [field]: value };
-      setPerformanceData(newData);
-    };
-
-    const savePerformanceData = () => {
-      if (config) {
-        handleSaveConfig({
-          ...config,
-          campaignPerformance: performanceData
-        });
-      }
-    };
 
     return (
       <Card className="p-6">
