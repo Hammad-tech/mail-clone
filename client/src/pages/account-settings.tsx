@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { ChevronLeft, Settings, User, Shield, Globe, Mail, Zap, Bell, CreditCard, Link } from 'lucide-react';
 import { Header } from '@/components/layout/header';
 import { useLocation } from 'wouter';
+import preferenceCenterImage from '@assets/generated_images/preference_center_mockup_interface_264fc65b.png';
 
 const AccountSettings = () => {
   const [, setLocation] = useLocation();
@@ -716,48 +717,11 @@ const AccountSettings = () => {
     <div className="space-y-8">
       <div className="grid grid-cols-2 gap-8">
         <div className="bg-gray-100 p-8 rounded-lg flex items-center justify-center">
-          <div className="text-center">
-            <div className="bg-white p-6 rounded-lg shadow-sm border max-w-sm mx-auto">
-              <div className="bg-gray-800 text-white p-2 rounded-t text-xs mb-4">
-                <div className="flex items-center justify-between">
-                  <span>Categories</span>
-                  <span>Settings</span>
-                  <span className="bg-green-600 px-2 py-1 rounded text-xs">Subscribe</span>
-                </div>
-              </div>
-              <div className="space-y-3 text-left text-xs">
-                <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
-                  <span>News</span>
-                  <input type="checkbox" className="rounded" />
-                </div>
-                <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
-                  <span>Sales</span>
-                  <input type="checkbox" className="rounded" />
-                </div>
-                <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
-                  <span>Updates</span>
-                  <input type="checkbox" className="rounded" />
-                </div>
-                <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
-                  <span>Events</span>
-                  <input type="checkbox" className="rounded" />
-                </div>
-              </div>
-              <div className="mt-4">
-                <div className="bg-green-600 text-white p-2 rounded text-center text-xs font-medium">
-                  UPDATE PREFERENCES
-                </div>
-              </div>
-              <div className="mt-4 text-xs text-gray-500 text-center">
-                <span>Update preferences</span>
-              </div>
-              <div className="mt-2">
-                <div className="bg-gray-200 p-1 rounded text-center text-xs">
-                  Done!
-                </div>
-              </div>
-            </div>
-          </div>
+          <img 
+            src={preferenceCenterImage} 
+            alt="Preference center interface mockup" 
+            className="max-w-full h-auto rounded-lg shadow-sm"
+          />
         </div>
         
         <div>
