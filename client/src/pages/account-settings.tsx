@@ -1,0 +1,611 @@
+import React, { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
+import { Textarea } from '@/components/ui/textarea';
+import { Card } from '@/components/ui/card';
+import { ChevronLeft, Settings, User, Shield, Globe, Mail, Zap, Bell, CreditCard, Link } from 'lucide-react';
+import { Header } from '@/components/layout/header';
+
+const AccountSettings = () => {
+  const [activeTab, setActiveTab] = useState('company-profile');
+  const [mailerliteBranding, setMailerliteBranding] = useState(true);
+
+  const sidebarItems = [
+    { id: 'account-settings', icon: Settings, label: 'Account settings', active: true },
+    { id: 'plan-billing', icon: CreditCard, label: 'Plan and billing' },
+    { id: 'users', icon: User, label: 'Users' },
+    { id: 'domains', icon: Globe, label: 'Domains' },
+    { id: 'subscribe-settings', icon: Mail, label: 'Subscribe settings' },
+    { id: 'unsubscribe-settings', icon: Shield, label: 'Unsubscribe settings' },
+    { id: 'preference-center', icon: Settings, label: 'Preference center' },
+    { id: 'email-notifications', icon: Bell, label: 'Email notifications' },
+    { id: 'transactional-email', icon: Zap, label: 'Transactional ema...', hasArrow: true }
+  ];
+
+  const tabs = [
+    { id: 'company-profile', label: 'Company profile' },
+    { id: 'default-settings', label: 'Default settings' },
+    { id: 'domains', label: 'Domains' },
+    { id: 'ecommerce-integration', label: 'E-commerce integration' },
+    { id: 'link-tracking', label: 'Link tracking' }
+  ];
+
+  const renderCompanyProfile = () => (
+    <div className="space-y-8">
+      {/* Organization information */}
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">Organization information</h3>
+        <p className="text-sm text-gray-600 mb-6">
+          The following information will help us automatically build your email footers to comply with the CAN-SPAM act and international anti-spam laws.
+        </p>
+        
+        <div className="space-y-6">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Company/organization name</label>
+            <Input defaultValue="Great Daily Blog" />
+          </div>
+          
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Website URL</label>
+            <Input defaultValue="https://greatdailyblogs.com/" />
+          </div>
+          
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Address</label>
+            <Input defaultValue="9 Saint Andrews Ct" />
+          </div>
+          
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">City</label>
+              <Input defaultValue="Old Westbury" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Country</label>
+              <Select defaultValue="usa">
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="usa">United States of America</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Zip / Postal Code</label>
+              <Input defaultValue="11568" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">State</label>
+              <Select defaultValue="ny">
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="ny">New York</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Time */}
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">Time</h3>
+        <p className="text-sm text-gray-600 mb-4">Current time in time zone: 2025-08-22 03:03:49</p>
+        
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Time zone</label>
+            <Select defaultValue="utc">
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="utc">UTC (+00:00)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Time format</label>
+            <Select defaultValue="24h">
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="24h">2025-08-22 08:03:18</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+      </div>
+
+      {/* MailerLite branding */}
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">MailerLite branding</h3>
+        <p className="text-sm text-gray-600 mb-4">Appears at the bottom of your emails, forms and landing pages.</p>
+        
+        <div className="flex items-center space-x-3">
+          <Switch 
+            checked={mailerliteBranding}
+            onCheckedChange={setMailerliteBranding}
+            className="data-[state=checked]:bg-green-600"
+          />
+          <span className="text-sm text-gray-700">Enable MailerLite branding</span>
+        </div>
+      </div>
+
+      <div className="flex justify-end">
+        <Button className="bg-green-600 hover:bg-green-700 text-white">Save changes</Button>
+      </div>
+    </div>
+  );
+
+  const renderDefaultSettings = () => (
+    <div className="space-y-8">
+      {/* Default sender */}
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">Default sender</h3>
+        <p className="text-sm text-gray-600 mb-6">
+          This will be displayed in the "From" field of your recipient's email client. We recommend using your own email and name.
+        </p>
+        
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Sender name</label>
+            <Input defaultValue="Great Daily Blog" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Sender email</label>
+            <Input defaultValue="newsletter@greatdailyblog.com" />
+          </div>
+        </div>
+      </div>
+
+      {/* Add recipient's name */}
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">Add recipient's name</h3>
+        <p className="text-sm text-gray-600 mb-4">
+          If enabled, the recipient's name will be displayed in the "To" field of their email client.
+        </p>
+      </div>
+
+      {/* Default logo */}
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">Default logo</h3>
+        <p className="text-sm text-gray-600 mb-4">
+          This logo will be displayed anywhere you have a logo placeholder in campaigns or landing pages.
+        </p>
+        
+        <div className="bg-gray-50 p-4 rounded-lg mb-4">
+          <div className="flex items-center justify-between">
+            <div className="text-orange-500 text-2xl font-bold">GDB</div>
+            <Button variant="outline" size="sm">Remove image</Button>
+          </div>
+        </div>
+        
+        <p className="text-sm text-gray-600 mb-4">
+          Force-update logo in drafts, ongoing automation emails and published landing pages.
+        </p>
+      </div>
+
+      {/* Brand settings */}
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">Brand settings</h3>
+        <p className="text-sm text-gray-600 mb-6">
+          Provided settings will be applied on elements used in campaigns created with a new drag&drop email builder.
+        </p>
+        
+        <div className="space-y-6">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Font family</label>
+            <Select defaultValue="inter">
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="inter">Inter</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Primary color</label>
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-green-500 rounded"></div>
+                <Input defaultValue="#2CB191" className="flex-1" />
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Secondary color</label>
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-black rounded"></div>
+                <Input defaultValue="#000000" className="flex-1" />
+              </div>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Heading color</label>
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-black rounded"></div>
+                <Input defaultValue="#000000" className="flex-1" />
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Text color</label>
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-gray-500 rounded"></div>
+                <Input defaultValue="#515856" className="flex-1" />
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Border color</label>
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gray-300 rounded"></div>
+              <Input defaultValue="#EAECED" className="flex-1" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Tracking options */}
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">Tracking options</h3>
+        <p className="text-sm text-gray-600 mb-4">
+          Choose which metrics you would like to track in future campaigns. <a href="#" className="text-blue-600">Learn more about tracking options.</a>
+        </p>
+        
+        <div className="border-b border-gray-200 mb-4">
+          <div className="flex space-x-8">
+            <button className="pb-3 px-1 border-b-2 border-green-600 text-green-600 font-medium text-sm">Campaigns</button>
+            <button className="pb-3 px-1 text-gray-500 text-sm">Automations</button>
+          </div>
+        </div>
+        
+        <div className="space-y-4">
+          <div className="flex items-center space-x-3">
+            <div className="w-4 h-4 bg-green-500 rounded-sm flex items-center justify-center">
+              <div className="w-2 h-2 bg-white rounded-sm"></div>
+            </div>
+            <div>
+              <div className="font-medium text-sm">Track opens</div>
+              <div className="text-sm text-gray-500">Track opens with an invisible beacon embedded in your emails.</div>
+            </div>
+          </div>
+          
+          <div className="ml-7 space-y-2">
+            <div className="font-medium text-sm">Google Analytics tracking</div>
+            <div className="text-sm text-gray-500">Track the links clicked in your campaign with Google Analytics.</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Social links */}
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">Social links</h3>
+        <p className="text-sm text-gray-600 mb-4">
+          These links will be automatically used when you add social link blocks in emails and landing pages.
+        </p>
+        
+        <Button className="bg-green-600 hover:bg-green-700 text-white mb-4">Add a social link</Button>
+        
+        <p className="text-sm text-gray-600">
+          Force-update social links in drafts, ongoing automation emails, templates and published landing pages.
+        </p>
+      </div>
+
+      {/* Company details and unsubscribe disclaimer */}
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">Company details and unsubscribe disclaimer</h3>
+        <p className="text-sm text-gray-600 mb-4">
+          This information will be automatically embedded in your email and landing page footers.
+        </p>
+        
+        <div className="space-y-6">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Company details</label>
+            <div className="border rounded-lg p-4">
+              <div className="flex items-center space-x-2 mb-2">
+                <Button variant="ghost" size="sm" className="p-1"><strong>B</strong></Button>
+                <Button variant="ghost" size="sm" className="p-1"><em>I</em></Button>
+                <Button variant="ghost" size="sm" className="p-1"><u>U</u></Button>
+                <Button variant="ghost" size="sm" className="p-1">S</Button>
+                <Button variant="ghost" size="sm" className="p-1">≡</Button>
+                <Button variant="ghost" size="sm" className="p-1">🔗</Button>
+              </div>
+              <div className="text-sm">
+                <div>9 Saint Andrews Ct, Old Westbury</div>
+                <div>United States of America</div>
+              </div>
+            </div>
+            <p className="text-sm text-gray-600 mt-2">Add your company profile information.</p>
+            <div className="flex items-center space-x-2 mt-2">
+              <input type="checkbox" className="rounded" />
+              <span className="text-sm">Automatically generate a footer from the company details.</span>
+            </div>
+            <div className="flex items-center space-x-2 mt-2">
+              <input type="checkbox" className="rounded" />
+              <span className="text-sm">Force-update company details in drafts, ongoing automation emails, templates and published landing pages.</span>
+            </div>
+          </div>
+          
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Email unsubscribe disclaimer</label>
+            <div className="border rounded-lg p-4">
+              <div className="flex items-center space-x-2 mb-2">
+                <Button variant="ghost" size="sm" className="p-1"><strong>B</strong></Button>
+                <Button variant="ghost" size="sm" className="p-1"><em>I</em></Button>
+                <Button variant="ghost" size="sm" className="p-1"><u>U</u></Button>
+                <Button variant="ghost" size="sm" className="p-1">S</Button>
+                <Button variant="ghost" size="sm" className="p-1">≡</Button>
+                <Button variant="ghost" size="sm" className="p-1">🔗</Button>
+              </div>
+            </div>
+            <p className="text-sm text-gray-600 mt-2">Inform subscribers about your opt-out process.</p>
+            
+            <div className="mt-4">
+              <label className="block text-sm font-medium text-gray-700 mb-2">Email unsubscribe link text</label>
+              <Input placeholder="Add a call to action text that links to the unsubscribe page." />
+            </div>
+            
+            <p className="text-sm text-gray-600 mt-2">
+              Force-update the unsubscribe disclaimer and link text in drafts, ongoing automation emails and templates.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex justify-end">
+        <Button className="bg-green-600 hover:bg-green-700 text-white">Save changes</Button>
+      </div>
+    </div>
+  );
+
+  const renderDomains = () => (
+    <div className="space-y-8">
+      {/* Sending domains */}
+      <div>
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-semibold text-gray-900">Sending domains</h3>
+          <Button className="bg-green-600 hover:bg-green-700 text-white">Add domain</Button>
+        </div>
+        <p className="text-sm text-gray-600 mb-6">
+          Manage your sending domains. Need help? Learn more about <a href="#" className="text-blue-600">verification and authentication</a> or <a href="#" className="text-blue-600">custom domains</a>.
+        </p>
+        
+        <div className="bg-white border rounded-lg overflow-hidden">
+          <div className="grid grid-cols-2 gap-4 p-4 bg-gray-50 font-medium text-sm text-gray-700">
+            <div>Domain</div>
+            <div>Status</div>
+          </div>
+          <div className="p-4 text-center text-gray-500">
+            No sending domains.
+          </div>
+        </div>
+        
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <div className="text-blue-600">ℹ️</div>
+              <span className="text-sm">Learn how a dedicated sending domain can protect your brand's reputation.</span>
+            </div>
+            <Button variant="outline" size="sm">Buy a new domain</Button>
+          </div>
+        </div>
+        
+        <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mt-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <div className="text-orange-600">⚠️</div>
+              <span className="text-sm">Custom domains are included in Paid plans.</span>
+            </div>
+            <Button variant="outline" size="sm">Upgrade your plan</Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Sites */}
+      <div>
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-semibold text-gray-900">Sites</h3>
+          <Button className="bg-green-600 hover:bg-green-700 text-white">Add domain</Button>
+        </div>
+        <p className="text-sm text-gray-600 mb-6">
+          Create websites or landing pages using your own domain. Learn <a href="#" className="text-blue-600">how to add custom domains</a>.
+        </p>
+        
+        <div className="bg-white border rounded-lg overflow-hidden">
+          <div className="grid grid-cols-4 gap-4 p-4 bg-gray-50 font-medium text-sm text-gray-700">
+            <div>Domain</div>
+            <div>Status</div>
+            <div>SSL 🛈</div>
+            <div>Site</div>
+          </div>
+          <div className="p-4 text-center text-gray-500">
+            No custom domains.
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderEcommerceIntegration = () => (
+    <div className="py-16 text-center">
+      <h3 className="text-xl font-semibold text-gray-900 mb-4">No integrations to show</h3>
+      <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
+        To learn more about our integration providers, how each one works, and how to connect them, visit the integration page in the main menu or click below.
+      </p>
+      <Button className="bg-green-600 hover:bg-green-700 text-white">Visit integrations page</Button>
+    </div>
+  );
+
+  const renderLinkTracking = () => (
+    <div className="space-y-8">
+      {/* Add UTM tags */}
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">Add UTM tags</h3>
+        <p className="text-sm text-gray-600 mb-6">
+          Enable tracking newsletter traffic on analytics platforms by configuring URL tracking parameters to all links in emails.
+        </p>
+        
+        <div className="space-y-6">
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label className="block text-sm font-medium text-gray-700">Campaign source</label>
+              <Button variant="outline" size="sm">Insert personalization</Button>
+            </div>
+            <Input defaultValue="newsletter" />
+            <p className="text-sm text-gray-500 mt-1">Added to your links as utm_source</p>
+          </div>
+          
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label className="block text-sm font-medium text-gray-700">Campaign medium</label>
+              <Button variant="outline" size="sm">Insert personalization</Button>
+            </div>
+            <Input defaultValue="email" />
+            <p className="text-sm text-gray-500 mt-1">Added to your links as utm_medium</p>
+          </div>
+          
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label className="block text-sm font-medium text-gray-700">Campaign name</label>
+              <Button variant="outline" size="sm">Insert personalization</Button>
+            </div>
+            <Input defaultValue="{$campaign_subject}" />
+            <p className="text-sm text-gray-500 mt-1">Added to your links as utm_campaign</p>
+          </div>
+          
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label className="block text-sm font-medium text-gray-700">Campaign term</label>
+              <Button variant="outline" size="sm">Insert personalization</Button>
+            </div>
+            <Input defaultValue="{$campaign_date}" />
+            <p className="text-sm text-gray-500 mt-1">Added to your links as utm_term</p>
+          </div>
+          
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label className="block text-sm font-medium text-gray-700">Campaign content</label>
+              <Button variant="outline" size="sm">Insert personalization</Button>
+            </div>
+            <Input />
+            <p className="text-sm text-gray-500 mt-1">Added to your links as utm_content</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex justify-end">
+        <Button className="bg-green-600 hover:bg-green-700 text-white">Save changes</Button>
+      </div>
+    </div>
+  );
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case 'company-profile':
+        return renderCompanyProfile();
+      case 'default-settings':
+        return renderDefaultSettings();
+      case 'domains':
+        return renderDomains();
+      case 'ecommerce-integration':
+        return renderEcommerceIntegration();
+      case 'link-tracking':
+        return renderLinkTracking();
+      default:
+        return renderCompanyProfile();
+    }
+  };
+
+  return (
+    <div className="flex h-screen bg-gray-50">
+      {/* Settings Sidebar */}
+      <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
+        {/* Back to Dashboard */}
+        <div className="p-4 border-b border-gray-200">
+          <Button variant="ghost" size="sm" className="flex items-center space-x-2 text-gray-600">
+            <ChevronLeft className="h-4 w-4" />
+            <span>Back to Dashboard</span>
+          </Button>
+        </div>
+        
+        {/* Navigation */}
+        <nav className="flex-1 p-4 space-y-1">
+          {sidebarItems.map((item) => (
+            <div key={item.id} className={`flex items-center space-x-3 px-3 py-2 rounded-lg text-sm ${
+              item.active 
+                ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-700' 
+                : 'text-gray-700 hover:bg-gray-100'
+            }`}>
+              <item.icon className="h-4 w-4" />
+              <span className="flex-1">{item.label}</span>
+              {item.hasArrow && <span className="text-gray-400">→</span>}
+            </div>
+          ))}
+        </nav>
+        
+        {/* Partner offers */}
+        <div className="p-4 border-t border-gray-200">
+          <div className="text-sm text-gray-600">
+            <div className="flex items-center space-x-2">
+              <Zap className="h-4 w-4 text-blue-500" />
+              <span>Partner offers</span>
+            </div>
+            <div className="mt-1 text-xs">Refer a friend ↓</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex flex-col flex-1 min-h-0">
+        <Header />
+        
+        <main className="flex-1 overflow-y-auto">
+          <div className="p-6">
+            <div className="max-w-4xl mx-auto">
+              {/* Page Title */}
+              <h1 className="text-3xl font-bold text-gray-900 mb-8">Account settings</h1>
+              
+              {/* Tabs */}
+              <div className="border-b border-gray-200 mb-8">
+                <div className="flex space-x-8">
+                  {tabs.map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`pb-4 px-1 text-sm font-medium border-b-2 ${
+                        activeTab === tab.id
+                          ? 'border-blue-600 text-blue-600'
+                          : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              
+              {/* Tab Content */}
+              {renderTabContent()}
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+};
+
+export default AccountSettings;

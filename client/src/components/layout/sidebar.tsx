@@ -71,7 +71,7 @@ export function Sidebar() {
           <SidebarItem 
             title="Account settings" 
             icon={<Settings className="w-5 h-5" />}
-            href="/settings"
+            href="/account-settings"
           />
           <SidebarItem 
             title="Integrations" 

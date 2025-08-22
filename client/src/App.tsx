@@ -14,6 +14,7 @@ import { Sites } from "@/pages/sites";
 import Automation from "@/pages/automation";
 import { Automations } from "@/pages/automations";
 import { Products } from "@/pages/products";
+import AccountSettings from "@/pages/account-settings";
 import Admin from "@/pages/admin";
 import Upgrade from "@/pages/upgrade";
 import NotFound from "@/pages/not-found";
@@ -33,6 +34,7 @@ function Router() {
       <Route path="/automation" component={Automation} />
       <Route path="/automations" component={Automations} />
       <Route path="/products" component={Products} />
+      <Route path="/account-settings" component={AccountSettings} />
       <Route path="/admin" component={Admin} />
       <Route path="/upgrade" component={Upgrade} />
       <Route component={NotFound} />
