@@ -123,17 +123,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Use admin config data
       const performance = adminConfig.campaignPerformance.map(item => ({
         id: `perf-${item.month.replace(/\s+/g, '-').toLowerCase()}`,
-        monthSent: item.month,
-        campaigns: item.campaigns,
-        emailsSent: item.emailsSent,
-        opened: item.opened,
-        clicked: item.clicked,
-        unsubscribed: item.unsubscribed,
-        spamComplaints: item.spam,
-        openRate: item.emailsSent > 0 ? ((item.opened / item.emailsSent) * 100).toFixed(2) : "0.00",
-        clickRate: item.emailsSent > 0 ? ((item.clicked / item.emailsSent) * 100).toFixed(2) : "0.00",
-        unsubscribeRate: item.emailsSent > 0 ? ((item.unsubscribed / item.emailsSent) * 100).toFixed(2) : "0.00",
-        spamRate: item.emailsSent > 0 ? ((item.spam / item.emailsSent) * 100).toFixed(2) : "0.00"
+        period: item.month,
+        campaignCount: item.campaigns,
+        emailCount: item.emailsSent,
+        openRate: item.emailsSent > 0 ? ((item.opened / item.emailsSent) * 100).toFixed(2) + "%" : "0.00%",
+        clickRate: item.emailsSent > 0 ? ((item.clicked / item.emailsSent) * 100).toFixed(2) + "%" : "0.00%", 
+        unsubscribeRate: item.emailsSent > 0 ? ((item.unsubscribed / item.emailsSent) * 100).toFixed(2) + "%" : "0.00%",
+        spamRate: item.emailsSent > 0 ? ((item.spam / item.emailsSent) * 100).toFixed(2) + "%" : "0.00%"
       }));
       res.json(performance);
     } catch (error) {

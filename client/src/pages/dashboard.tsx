@@ -246,14 +246,14 @@ export default function Dashboard() {
                       const dateStr = date.toISOString().split('T')[0];
                       
                       // Use the actual displayed values as totals
-                      const totalNew = metrics?.newSubscribersThisMonth || 1240;
-                      const totalUnsubscribed = (metrics as any)?.unsubscribed || 156;
+                      const totalNew = metrics?.newSubscribersThisMonth || 0;
+                      const totalUnsubscribed = (metrics as any)?.unsubscribed || 0;
                       
                       // Calculate daily values that would sum to the monthly total
-                      const dailyNewAvg = Math.floor(totalNew / 30);
-                      const dailyUnsubAvg = Math.floor(totalUnsubscribed / 30);
+                      const dailyNewAvg = Math.max(0, Math.floor(totalNew / 30));
+                      const dailyUnsubAvg = Math.max(0, Math.floor(totalUnsubscribed / 30));
                       
-                      // Add variation based on cursor position
+                      // Add variation based on cursor position  
                       const variation = Math.sin(percentage * Math.PI * 2) * 0.6 + 0.8;
                       const subscribesValue = Math.max(0, Math.floor(dailyNewAvg * variation));
                       const unsubscribesValue = Math.max(0, Math.floor(dailyUnsubAvg * variation));
@@ -291,8 +291,17 @@ export default function Dashboard() {
                     
                     {/* Dynamic data visualization based on actual values */}
                     {(() => {
-                      const subscriberGrowth = metrics?.newSubscribersThisMonth || 1240;
-                      const unsubscribeCount = metrics?.unsubscribedThisMonth || 156;
+                      const subscriberGrowth = metrics?.newSubscribersThisMonth || 0;
+                      const unsubscribeCount = (metrics as any)?.unsubscribed || 0;
+                      
+                      if (subscriberGrowth === 0 && unsubscribeCount === 0) {
+                        return (
+                          <>
+                            <line x1="50" y1="100" x2="750" y2="100" stroke="#10b981" strokeWidth="2"/>
+                            <line x1="50" y1="100" x2="750" y2="100" stroke="#ef4444" strokeWidth="2"/>
+                          </>
+                        );
+                      }
                       
                       // Generate realistic points for last 30 days contained within viewBox
                       const days = 30;
@@ -301,20 +310,40 @@ export default function Dashboard() {
                       
                       for (let i = 0; i < days; i++) {
                         const x = (i / (days - 1)) * 700 + 50; // Keep within viewBox bounds
+                        const progress = i / (days - 1);
                         
-                        // Create realistic daily variation that stays within bounds
-                        const dailyNewBase = subscriberGrowth / 30;
-                        const dailyUnsubBase = unsubscribeCount / 30;
+                        // Create realistic daily variation based on total monthly values
+                        let growthFactor;
+                        if (progress < 0.2) {
+                          growthFactor = progress * 3;
+                        } else if (progress < 0.7) {
+                          growthFactor = 0.6 + (progress - 0.2) * 0.8;
+                        } else {
+                          growthFactor = 1 - (progress - 0.7) * 0.5;
+                        }
                         
-                        const growthVariation = Math.sin(i * 0.2) * 0.3 + 0.7;
-                        const unsubVariation = Math.cos(i * 0.15) * 0.4 + 0.6;
+                        let unsubFactor;
+                        if (progress < 0.3) {
+                          unsubFactor = progress * 1.5;
+                        } else if (progress < 0.8) {
+                          unsubFactor = 0.45 + (progress - 0.3) * 0.9;
+                        } else {
+                          unsubFactor = 0.9 + (progress - 0.8) * 0.5;
+                        }
                         
-                        // Keep Y values within reasonable bounds (50-150 out of 200 height)
-                        const growthHeight = Math.max(50, Math.min(150, 160 - (dailyNewBase * growthVariation * 0.5)));
-                        const unsubHeight = Math.max(50, Math.min(150, 160 - (dailyUnsubBase * unsubVariation * 0.3)));
+                        // Add realistic variation
+                        const growthVariation = Math.sin(i * 0.3) * 0.3 + Math.cos(i * 0.2) * 0.2;
+                        const unsubVariation = Math.cos(i * 0.25) * 0.4 + Math.sin(i * 0.35) * 0.15;
                         
-                        points.push(`${x},${growthHeight}`);
-                        unsubPoints.push(`${x},${unsubHeight}`);
+                        growthFactor = Math.max(0.1, growthFactor + growthVariation);
+                        unsubFactor = Math.max(0.1, unsubFactor + unsubVariation);
+                        
+                        // Scale appropriately based on actual values
+                        const growthHeight = 150 - (subscriberGrowth * growthFactor * 0.008);
+                        const unsubHeight = 150 - (unsubscribeCount * unsubFactor * 0.05);
+                        
+                        points.push(`${x},${Math.max(50, Math.min(150, growthHeight))}`);
+                        unsubPoints.push(`${x},${Math.max(50, Math.min(150, unsubHeight))}`);
                       }
                       
                       return (
