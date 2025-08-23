@@ -126,10 +126,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
         period: item.month,
         campaignCount: item.campaigns,
         emailCount: item.emailsSent,
-        openRate: item.emailsSent > 0 ? ((item.opened / item.emailsSent) * 100).toFixed(2) + "%" : "0.00%",
-        clickRate: item.emailsSent > 0 ? ((item.clicked / item.emailsSent) * 100).toFixed(2) + "%" : "0.00%", 
-        unsubscribeRate: item.emailsSent > 0 ? ((item.unsubscribed / item.emailsSent) * 100).toFixed(2) + "%" : "0.00%",
-        spamRate: item.emailsSent > 0 ? ((item.spam / item.emailsSent) * 100).toFixed(2) + "%" : "0.00%"
+        openRate: item.emailsSent > 0 ? 
+          `${((item.opened / item.emailsSent) * 100).toFixed(2)}% (${item.opened.toLocaleString()})` : 
+          "0% (0)",
+        clickRate: item.emailsSent > 0 ? 
+          `${((item.clicked / item.emailsSent) * 100).toFixed(2)}% (${item.clicked.toLocaleString()})` : 
+          "0% (0)", 
+        unsubscribeRate: item.emailsSent > 0 ? 
+          `${((item.unsubscribed / item.emailsSent) * 100).toFixed(2)}% (${item.unsubscribed.toLocaleString()})` : 
+          "0% (0)",
+        spamRate: item.emailsSent > 0 ? 
+          `${((item.spam / item.emailsSent) * 100).toFixed(2)}% (${item.spam.toLocaleString()})` : 
+          "0% (0)"
       }));
       res.json(performance);
     } catch (error) {
