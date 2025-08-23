@@ -184,10 +184,10 @@ export default function CampaignsPage() {
                           <Button 
                             variant="outline" 
                             size="sm" 
-                            className="px-4 py-2 text-sm bg-blue-50 hover:bg-blue-100 border-blue-300 text-blue-700 font-medium"
+                            className="px-3 py-1 text-xs bg-gray-100 hover:bg-gray-200 border-gray-300"
                             onClick={() => window.location.href = `/campaign-report/${campaign.id}`}
                           >
-                            📊 View Report
+                            View report
                           </Button>
                         </div>
                       </div>
