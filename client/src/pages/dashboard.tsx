@@ -479,7 +479,7 @@ export default function Dashboard() {
                         }
                       }}
                     >
-                      <svg width="100%" height="100%" viewBox="0 0 400 80" preserveAspectRatio="none">
+                      <svg width="100%" height="100%" viewBox="0 0 500 80" preserveAspectRatio="none">
                         {(() => {
                           const opens = dashboardStats?.campaigns?.opens || 0;
                           const clicks = dashboardStats?.campaigns?.clicks || 0;
@@ -487,9 +487,9 @@ export default function Dashboard() {
                           if (opens === 0 && clicks === 0 && emailsSent === 0) {
                             return (
                               <>
-                                <line x1="0" y1="75" x2="400" y2="75" stroke="#10b981" strokeWidth="2"/>
-                                <line x1="0" y1="75" x2="400" y2="75" stroke="#3b82f6" strokeWidth="2"/>
-                                <line x1="0" y1="75" x2="400" y2="75" stroke="#8b5cf6" strokeWidth="2"/>
+                                <line x1="0" y1="75" x2="500" y2="75" stroke="#10b981" strokeWidth="2"/>
+                                <line x1="0" y1="75" x2="500" y2="75" stroke="#3b82f6" strokeWidth="2"/>
+                                <line x1="0" y1="75" x2="500" y2="75" stroke="#8b5cf6" strokeWidth="2"/>
                               </>
                             );
                           }
@@ -501,7 +501,7 @@ export default function Dashboard() {
                           const ctorPoints: string[] = [];
                           
                           for (let i = 0; i < points; i++) {
-                            const x = (i / (points - 1)) * 400;
+                            const x = (i / (points - 1)) * 500;
                             const progress = i / (points - 1);
                             
                             // Realistic distribution - slow start, peak in middle, taper off
@@ -592,15 +592,15 @@ export default function Dashboard() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100">
-                        {campaignPerformance && campaignPerformance.map((perf) => (
-                          <tr key={perf.period}>
+                        {campaignPerformance && campaignPerformance.map((perf, index) => (
+                          <tr key={`${perf.period}-${index}`}>
                             <td className="py-3 px-4 text-sm text-gray-900">{perf.period}</td>
                             <td className="py-3 px-4 text-sm text-gray-600">{perf.campaignCount || 0}</td>
                             <td className="py-3 px-4 text-sm text-gray-600">{perf.emailCount?.toLocaleString() || 0}</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.openRate || '0'}% ({Math.floor((perf.emailCount || 0) * parseFloat(perf.openRate || '0') / 100)})</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.clickRate || '0'}% ({Math.floor((perf.emailCount || 0) * parseFloat(perf.clickRate || '0') / 100)})</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.unsubscribeRate || '0'}% ({Math.floor((perf.emailCount || 0) * parseFloat(perf.unsubscribeRate || '0') / 100)})</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.spamRate || '0'}% ({Math.floor((perf.emailCount || 0) * parseFloat(perf.spamRate || '0') / 100)})</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.openRate || '0.00%'}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.clickRate || '0.00%'}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.unsubscribeRate || '0.00%'}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.spamRate || '0.00%'}</td>
                           </tr>
                         ))}
                         <tr>
