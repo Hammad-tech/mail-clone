@@ -159,6 +159,7 @@ export default function AdminPanel() {
   const [activeTab, setActiveTab] = useState('header');
   const [editingItem, setEditingItem] = useState<any>(null);
   const [performanceData, setPerformanceData] = useState<any[]>([]);
+  const [activeReportSection, setActiveReportSection] = useState("overview");
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -631,8 +632,6 @@ export default function AdminPanel() {
   );
 
   const renderCampaignReportsConfig = () => {
-    const [activeReportSection, setActiveReportSection] = useState("overview");
-
     return (
       <div className="space-y-6">
         <Card className="p-6">
