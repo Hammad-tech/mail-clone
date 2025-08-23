@@ -8,8 +8,6 @@ import Campaigns from "@/pages/campaigns";
 import CampaignReport from "@/pages/campaign-report";
 import LinkActivity from "@/pages/link-activity";
 import ViewEmail from "@/pages/view-email";
-import SubscriberActivity from "@/pages/subscriber-activity";
-import LocationData from "@/pages/location-data";
 import Subscribers from "@/pages/subscribers";
 import { Forms } from "@/pages/forms";
 import { Sites } from "@/pages/sites";
@@ -30,8 +28,8 @@ function Router() {
       <Route path="/campaign-report/:id" component={CampaignReport} />
       <Route path="/campaign-report/:campaignId/link-activity" component={LinkActivity} />
       <Route path="/campaign-report/:campaignId/view-email" component={ViewEmail} />
-      <Route path="/campaign-report/:campaignId/subscriber-activity" component={SubscriberActivity} />
-      <Route path="/campaign-report/:campaignId/location-data" component={LocationData} />
+      <Route path="/campaign-report/:campaignId/subscriber-activity" component={Subscribers} />
+      <Route path="/campaign-report/:campaignId/location-data" component={Dashboard} />
 
       <Route path="/subscribers" component={Subscribers} />
       <Route path="/forms" component={Forms} />
