@@ -825,10 +825,11 @@ export default function AdminPanel() {
           </div>
 
           <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="grid w-full grid-cols-6">
+            <TabsList className="grid w-full grid-cols-7">
               <TabsTrigger value="header">Header</TabsTrigger>
               <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
               <TabsTrigger value="campaigns">Campaigns</TabsTrigger>
+              <TabsTrigger value="campaign-reports">Campaign Reports</TabsTrigger>
               <TabsTrigger value="forms">Forms</TabsTrigger>
               <TabsTrigger value="sites">Sites</TabsTrigger>
               <TabsTrigger value="automations">Automations</TabsTrigger>
@@ -849,6 +850,29 @@ export default function AdminPanel() {
 
             <TabsContent value="campaigns" className="space-y-6">
               {renderCampaignsManagement()}
+            </TabsContent>
+
+            <TabsContent value="campaign-reports" className="space-y-6">
+              <Card className="p-6">
+                <h3 className="text-lg font-semibold mb-4">Campaign Reports Configuration</h3>
+                <p className="text-sm text-gray-600 mb-6">
+                  Manage individual campaign report data. Each campaign has its own analytics that can be viewed in their specific report pages.
+                </p>
+                <div className="space-y-4">
+                  <p className="text-sm text-blue-600">
+                    Campaign reports are now managed individually per campaign. Visit each campaign's report page to view and edit its specific analytics data.
+                  </p>
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <h4 className="font-medium mb-2">How to manage campaign reports:</h4>
+                    <ul className="text-sm text-gray-600 space-y-1">
+                      <li>• Go to Campaigns page</li>
+                      <li>• Click on any campaign to view its report</li>
+                      <li>• Each campaign has unique analytics data</li>
+                      <li>• Pie charts automatically sum to 100% for accuracy</li>
+                    </ul>
+                  </div>
+                </div>
+              </Card>
             </TabsContent>
 
             <TabsContent value="forms" className="space-y-6">
