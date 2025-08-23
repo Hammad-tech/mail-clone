@@ -57,6 +57,17 @@ interface AdminConfig {
     siteSignups: number;
     siteConversionRate: number;
   };
+  campaignReports?: {
+    totalEmailsSent: number;
+    opened: number;
+    clicked: number;
+    unsubscribed: number;
+    hardBounce: number;
+    softBounce: number;
+    spamComplaints: number;
+    forwarded: number;
+    socialInteractions: number;
+  };
 }
 
 interface Campaign {
@@ -586,6 +597,77 @@ export default function AdminPanel() {
     </Card>
   );
 
+  const renderCampaignReportsConfig = () => (
+    <Card className="p-6">
+      <h3 className="text-lg font-semibold mb-4">Campaign Reports Analytics</h3>
+      <p className="text-sm text-gray-600 mb-6">Configure campaign report metrics displayed in campaign analytics pages</p>
+      {config && (
+        <form onSubmit={(e) => {
+          e.preventDefault();
+          const formData = new FormData(e.currentTarget);
+          const updatedConfig = {
+            ...config,
+            campaignReports: {
+              totalEmailsSent: parseInt(formData.get('totalEmailsSent') as string),
+              opened: parseInt(formData.get('opened') as string),
+              clicked: parseInt(formData.get('clicked') as string),
+              unsubscribed: parseInt(formData.get('unsubscribed') as string),
+              hardBounce: parseInt(formData.get('hardBounce') as string),
+              softBounce: parseInt(formData.get('softBounce') as string),
+              spamComplaints: parseInt(formData.get('spamComplaints') as string),
+              forwarded: parseInt(formData.get('forwarded') as string),
+              socialInteractions: parseInt(formData.get('socialInteractions') as string),
+            }
+          };
+          handleSaveConfig(updatedConfig);
+        }}>
+          <div className="grid grid-cols-3 gap-4">
+            <div>
+              <label className="block text-sm font-medium mb-1">Total Emails Sent</label>
+              <Input name="totalEmailsSent" type="number" defaultValue={config.campaignReports?.totalEmailsSent || 17530} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Opened 👤</label>
+              <Input name="opened" type="number" defaultValue={config.campaignReports?.opened || 1402} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Clicked 👤</label>
+              <Input name="clicked" type="number" defaultValue={config.campaignReports?.clicked || 294} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Unsubscribed 👤</label>
+              <Input name="unsubscribed" type="number" defaultValue={config.campaignReports?.unsubscribed || 52} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Hard Bounce 👤</label>
+              <Input name="hardBounce" type="number" defaultValue={config.campaignReports?.hardBounce || 2629} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Soft Bounce 👤</label>
+              <Input name="softBounce" type="number" defaultValue={config.campaignReports?.softBounce || 1402} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Spam Complaints 👤</label>
+              <Input name="spamComplaints" type="number" defaultValue={config.campaignReports?.spamComplaints || 1} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Forwarded 👤</label>
+              <Input name="forwarded" type="number" defaultValue={config.campaignReports?.forwarded || 0} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Social Interactions 👤</label>
+              <Input name="socialInteractions" type="number" defaultValue={config.campaignReports?.socialInteractions || 0} />
+            </div>
+          </div>
+          <Button type="submit" className="bg-green-600 hover:bg-green-700 mt-4">
+            <Save className="w-4 h-4 mr-2" />
+            Save Campaign Reports Config
+          </Button>
+        </form>
+      )}
+    </Card>
+  );
+
   const renderCampaignsManagement = () => (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
@@ -782,10 +864,11 @@ export default function AdminPanel() {
           </div>
 
           <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="grid w-full grid-cols-6">
+            <TabsList className="grid w-full grid-cols-7">
               <TabsTrigger value="header">Header</TabsTrigger>
               <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
               <TabsTrigger value="campaigns">Campaigns</TabsTrigger>
+              <TabsTrigger value="campaign-reports">Campaign Reports</TabsTrigger>
               <TabsTrigger value="forms">Forms</TabsTrigger>
               <TabsTrigger value="sites">Sites</TabsTrigger>
               <TabsTrigger value="automations">Automations</TabsTrigger>
@@ -806,6 +889,10 @@ export default function AdminPanel() {
 
             <TabsContent value="campaigns" className="space-y-6">
               {renderCampaignsManagement()}
+            </TabsContent>
+
+            <TabsContent value="campaign-reports" className="space-y-6">
+              {renderCampaignReportsConfig()}
             </TabsContent>
 
             <TabsContent value="forms" className="space-y-6">

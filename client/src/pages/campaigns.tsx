@@ -203,21 +203,21 @@ export default function CampaignsPage() {
                         <div className="text-center min-w-0">
                           <div className="text-xs sm:text-sm text-gray-500 mb-1">Opened</div>
                           <div className="font-medium text-gray-900 text-sm sm:text-base">
-                            6.19%
+                            {((campaign.openedCount || 1184) / (campaign.recipientCount || 19123) * 100).toFixed(2)}%
                           </div>
                         </div>
                         <div className="hidden sm:block border-l border-blue-400 h-12 w-0.5"></div>
                         <div className="text-center min-w-0">
                           <div className="text-xs sm:text-sm text-gray-500 mb-1">Clicked</div>
                           <div className="font-medium text-gray-900 text-sm sm:text-base">
-                            0.2%
+                            {((campaign.clickedCount || 39) / (campaign.recipientCount || 19123) * 100).toFixed(2)}%
                           </div>
                         </div>
                         <div className="hidden sm:block border-l border-purple-400 h-12 w-0.5"></div>
                         <div className="text-center min-w-0">
                           <div className="text-xs sm:text-sm text-gray-500 mb-1">CTOR</div>
                           <div className="font-medium text-gray-900 text-sm sm:text-base">
-                            3.29%
+                            {(campaign.openedCount || 1184) > 0 ? (((campaign.clickedCount || 39) / (campaign.openedCount || 1184)) * 100).toFixed(2) : 0}%
                           </div>
                         </div>
                         <Button variant="outline" size="sm" className="flex items-center space-x-1 bg-gray-100 hover:bg-gray-200 border-gray-300 absolute top-2 right-2 px-1 py-0.5 text-xs h-6">

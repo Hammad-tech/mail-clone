@@ -1,5 +1,10 @@
 import { CampaignReport } from "@shared/campaign-report-types";
 
+// Function to update admin config from main routes
+export function updateAdminConfig(config: any) {
+  adminConfig = config;
+}
+
 export interface LinkActivityData {
   campaignId: string;
   linkUrl: string;
@@ -13,18 +18,35 @@ export interface LinkActivityData {
   }>;
 }
 
-// Generate report data based on campaign ID
+// Import admin config to use real data from admin panel
+let adminConfig: any = {
+  campaignReports: {
+    totalEmailsSent: 17530,
+    opened: 1402,
+    clicked: 294,
+    unsubscribed: 52,
+    hardBounce: 2629,
+    softBounce: 1402,
+    spamComplaints: 1,
+    forwarded: 0,
+    socialInteractions: 0
+  }
+};
+
+// Generate report data based on campaign ID and admin config
 function generateReportData(campaignId: string, campaignName: string): CampaignReport {
-  // Use campaign ID to generate consistent but varied data
+  // Use admin config data for authentic results
+  const adminData = adminConfig.campaignReports || {};
+  const sent = adminData.totalEmailsSent || 17530;
+  const opened = adminData.opened || 1402;
+  const clicked = adminData.clicked || 294;
+  
+  // Generate consistent hash for this campaign ID
   const hash = campaignId.split('').reduce((a, b) => {
     a = ((a << 5) - a) + b.charCodeAt(0);
     return a & a;
   }, 0);
-  
   const baseData = Math.abs(hash) % 1000;
-  const sent = 15000 + (baseData * 10);
-  const opened = Math.floor(sent * (0.05 + (baseData % 10) / 100));
-  const clicked = Math.floor(opened * (0.15 + (baseData % 5) / 50));
   
   return {
     id: campaignId,
@@ -37,14 +59,14 @@ function generateReportData(campaignId: string, campaignName: string): CampaignR
       clicked,
       clickedPct: parseFloat(((clicked / sent) * 100).toFixed(2)),
       ctorPct: parseFloat(((clicked / opened) * 100).toFixed(2)),
-      unsub: Math.floor(sent * 0.003),
-      unsubPct: 0.3,
-      hardBounce: Math.floor(sent * 0.15),
-      hardBouncePct: 15.0,
-      softBounce: Math.floor(sent * 0.08),
-      softBouncePct: 8.0,
-      socialPct: 0,
-      forwardedPct: 0,
+      unsub: adminData.unsubscribed || 52,
+      unsubPct: parseFloat(((adminData.unsubscribed || 52) / sent * 100).toFixed(2)),
+      hardBounce: adminData.hardBounce || 2629,
+      hardBouncePct: parseFloat(((adminData.hardBounce || 2629) / sent * 100).toFixed(2)),
+      softBounce: adminData.softBounce || 1402,
+      softBouncePct: parseFloat(((adminData.softBounce || 1402) / sent * 100).toFixed(2)),
+      socialPct: parseFloat(((adminData.socialInteractions || 0) / sent * 100).toFixed(2)),
+      forwardedPct: parseFloat(((adminData.forwarded || 0) / sent * 100).toFixed(2)),
     },
     series24h: Array.from({ length: 15 }, (_, i) => ({
       ts: new Date(2025, 3, 3, 19 + i, 0, 0).toISOString(),
