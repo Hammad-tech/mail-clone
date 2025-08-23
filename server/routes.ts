@@ -582,6 +582,122 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Campaign Reports endpoints (individual per campaign)
+  app.get("/api/campaigns/:campaignId/reports", async (req, res) => {
+    try {
+      const { campaignId } = req.params;
+      const { db } = await import("./db");
+      const { campaignReports } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+      
+      // Get or create campaign report
+      let [report] = await db.select().from(campaignReports).where(eq(campaignReports.campaignId, campaignId));
+      
+      if (!report) {
+        // Create default report for campaign
+        [report] = await db.insert(campaignReports).values({
+          campaignId,
+          totalEmailsSent: 17530,
+          opened: 1402,
+          clicked: 294,
+          unsubscribed: 52,
+          hardBounce: 2629,
+          softBounce: 1402,
+          spamComplaints: 1,
+          forwarded: 0,
+          socialInteractions: 0,
+          desktopPercentage: 33,
+          mobilePercentage: 34,
+          webmailPercentage: 33,
+          emailSubject: "🏠 Planning a Home Renovation? Don't Start Without This!",
+          emailSender: "Great daily Blog (newsletter@greatdailyblog.com)",
+          emailLanguage: "English"
+        }).returning();
+      }
+      
+      res.json(report);
+    } catch (error) {
+      console.error("Error fetching campaign report:", error);
+      res.status(500).json({ error: "Failed to fetch campaign report" });
+    }
+  });
+
+  app.put("/api/campaigns/:campaignId/reports", async (req, res) => {
+    try {
+      const { campaignId } = req.params;
+      const { db } = await import("./db");
+      const { campaignReports } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+      
+      // Ensure percentages sum to 100 for pie chart
+      const { desktopPercentage, mobilePercentage, webmailPercentage } = req.body;
+      if (desktopPercentage !== undefined && mobilePercentage !== undefined && webmailPercentage !== undefined) {
+        if (desktopPercentage + mobilePercentage + webmailPercentage !== 100) {
+          return res.status(400).json({ error: "Environment percentages must sum to 100" });
+        }
+      }
+      
+      const [updatedReport] = await db.update(campaignReports)
+        .set({ ...req.body, updatedAt: new Date() })
+        .where(eq(campaignReports.campaignId, campaignId))
+        .returning();
+      
+      res.json(updatedReport);
+    } catch (error) {
+      console.error("Error updating campaign report:", error);
+      res.status(500).json({ error: "Failed to update campaign report" });
+    }
+  });
+
+  // Object storage endpoints for template uploads
+  app.post("/api/objects/upload", async (req, res) => {
+    try {
+      const { ObjectStorageService } = await import("./objectStorage");
+      const objectStorageService = new ObjectStorageService();
+      const uploadURL = await objectStorageService.getObjectEntityUploadURL();
+      res.json({ uploadURL });
+    } catch (error) {
+      console.error("Error generating upload URL:", error);
+      res.status(500).json({ error: "Failed to generate upload URL" });
+    }
+  });
+
+  app.put("/api/campaigns/:campaignId/template", async (req, res) => {
+    try {
+      const { campaignId } = req.params;
+      const { templateURL } = req.body;
+      const { db } = await import("./db");
+      const { campaigns } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+      const { ObjectStorageService } = await import("./objectStorage");
+      
+      const objectStorageService = new ObjectStorageService();
+      const normalizedPath = objectStorageService.normalizeObjectEntityPath(templateURL);
+      
+      const [updatedCampaign] = await db.update(campaigns)
+        .set({ emailTemplateUrl: normalizedPath })
+        .where(eq(campaigns.id, campaignId))
+        .returning();
+      
+      res.json({ templatePath: normalizedPath });
+    } catch (error) {
+      console.error("Error updating campaign template:", error);
+      res.status(500).json({ error: "Failed to update campaign template" });
+    }
+  });
+
+  app.get("/objects/:objectPath(*)", async (req, res) => {
+    try {
+      const { ObjectStorageService } = await import("./objectStorage");
+      const objectStorageService = new ObjectStorageService();
+      const objectFile = await objectStorageService.getObjectEntityFile(req.path);
+      objectStorageService.downloadObject(objectFile, res);
+    } catch (error) {
+      console.error("Error serving object:", error);
+      res.status(404).json({ error: "Object not found" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

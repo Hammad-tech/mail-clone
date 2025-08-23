@@ -33,6 +33,11 @@ export default function CampaignReportPage() {
     queryKey: ["/api/campaigns", id, "report"],
   });
 
+  // Fetch campaign-specific reports data for pie chart
+  const { data: campaignReportData } = useQuery({
+    queryKey: [`/api/campaigns/${id}/reports`],
+  });
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -168,7 +173,11 @@ export default function CampaignReportPage() {
             <div className="mt-6 grid md:grid-cols-2 gap-6">
               <div className="bg-white border rounded-lg p-4">
                 <h3 className="font-medium mb-4">Reading environment</h3>
-                <ReadingEnvironment env={report.env} />
+                <ReadingEnvironment 
+                  desktopPercentage={campaignReportData?.desktopPercentage || 33}
+                  mobilePercentage={campaignReportData?.mobilePercentage || 34}
+                  webmailPercentage={campaignReportData?.webmailPercentage || 33}
+                />
               </div>
               <div className="bg-white border rounded-lg p-4">
                 <h3 className="font-medium mb-4">Top email clients</h3>

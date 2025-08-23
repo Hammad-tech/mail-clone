@@ -12,6 +12,7 @@ import { Sidebar } from '@/components/layout/sidebar';
 import { Settings, Save, Plus, Edit2, Trash2, Upload, Eye } from 'lucide-react';
 import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
+import { ObjectUploader } from '@/components/ObjectUploader';
 
 interface AdminConfig {
   header: {
@@ -57,50 +58,7 @@ interface AdminConfig {
     siteSignups: number;
     siteConversionRate: number;
   };
-  campaignReports?: {
-    // Overview metrics
-    totalEmailsSent: number;
-    opened: number;
-    clicked: number;
-    unsubscribed: number;
-    hardBounce: number;
-    softBounce: number;
-    spamComplaints: number;
-    forwarded: number;
-    socialInteractions: number;
-    // Reading environment data
-    desktopPercentage: number;
-    mobilePercentage: number;
-    webmailPercentage: number;
-    // Email client data
-    emailClients: Array<{
-      client: string;
-      percentage: number;
-    }>;
-    // Geographic data
-    countries: Array<{
-      name: string;
-      code: string;
-      recipients: number;
-    }>;
-    // Link activity data
-    linkActivity: Array<{
-      label: string;
-      url: string;
-      uniqueClicks: number;
-      totalClicks: number;
-    }>;
-    // Subscriber activity sample
-    subscriberActivity: Array<{
-      email: string;
-      opens: number;
-      clicks: number;
-    }>;
-    // Email details
-    emailSubject: string;
-    emailSender: string;
-    emailLanguage: string;
-  };
+
 }
 
 interface Campaign {
@@ -111,6 +69,7 @@ interface Campaign {
   status: string;
   type: string;
   imageUrl?: string;
+  emailTemplateUrl?: string;
   recipientCount: number;
   deliveredCount: number;
   openedCount: number;
@@ -631,312 +590,7 @@ export default function AdminPanel() {
     </Card>
   );
 
-  const renderCampaignReportsConfig = () => {
-    return (
-      <div className="space-y-6">
-        <Card className="p-6">
-          <h3 className="text-lg font-semibold mb-4">Campaign Reports Analytics</h3>
-          <p className="text-sm text-gray-600 mb-6">Configure all campaign report metrics displayed across 5 analytics pages</p>
-          
-          {/* Sub-tabs for different report sections */}
-          <div className="mb-6">
-            <div className="flex space-x-4 border-b">
-              {['overview', 'environment', 'clients', 'geography', 'links', 'activity', 'email-details'].map((section) => (
-                <button
-                  key={section}
-                  onClick={() => setActiveReportSection(section)}
-                  className={`pb-2 px-1 border-b-2 text-sm font-medium ${
-                    activeReportSection === section
-                      ? 'border-green-500 text-green-600'
-                      : 'border-transparent text-gray-500 hover:text-gray-700'
-                  }`}
-                >
-                  {section.charAt(0).toUpperCase() + section.slice(1).replace('-', ' ')}
-                </button>
-              ))}
-            </div>
-          </div>
 
-          {config && (
-            <>
-              {/* Overview Metrics */}
-              {activeReportSection === "overview" && (
-                <form onSubmit={(e) => {
-                  e.preventDefault();
-                  const formData = new FormData(e.currentTarget);
-                  const updatedConfig = {
-                    ...config,
-                    campaignReports: {
-                      ...config.campaignReports,
-                      totalEmailsSent: parseInt(formData.get('totalEmailsSent') as string),
-                      opened: parseInt(formData.get('opened') as string),
-                      clicked: parseInt(formData.get('clicked') as string),
-                      unsubscribed: parseInt(formData.get('unsubscribed') as string),
-                      hardBounce: parseInt(formData.get('hardBounce') as string),
-                      softBounce: parseInt(formData.get('softBounce') as string),
-                      spamComplaints: parseInt(formData.get('spamComplaints') as string),
-                      forwarded: parseInt(formData.get('forwarded') as string),
-                      socialInteractions: parseInt(formData.get('socialInteractions') as string),
-                    }
-                  };
-                  handleSaveConfig(updatedConfig);
-                }}>
-                  <div className="grid grid-cols-3 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Total Emails Sent</label>
-                      <Input name="totalEmailsSent" type="number" defaultValue={config.campaignReports?.totalEmailsSent || 17530} />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Opened 👤</label>
-                      <Input name="opened" type="number" defaultValue={config.campaignReports?.opened || 1402} />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Clicked 👤</label>
-                      <Input name="clicked" type="number" defaultValue={config.campaignReports?.clicked || 294} />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Unsubscribed 👤</label>
-                      <Input name="unsubscribed" type="number" defaultValue={config.campaignReports?.unsubscribed || 52} />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Hard Bounce 👤</label>
-                      <Input name="hardBounce" type="number" defaultValue={config.campaignReports?.hardBounce || 2629} />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Soft Bounce 👤</label>
-                      <Input name="softBounce" type="number" defaultValue={config.campaignReports?.softBounce || 1402} />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Spam Complaints 👤</label>
-                      <Input name="spamComplaints" type="number" defaultValue={config.campaignReports?.spamComplaints || 1} />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Forwarded 👤</label>
-                      <Input name="forwarded" type="number" defaultValue={config.campaignReports?.forwarded || 0} />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Social Interactions 👤</label>
-                      <Input name="socialInteractions" type="number" defaultValue={config.campaignReports?.socialInteractions || 0} />
-                    </div>
-                  </div>
-                  <Button type="submit" className="bg-green-600 hover:bg-green-700 mt-4">
-                    <Save className="w-4 h-4 mr-2" />
-                    Save Overview Metrics
-                  </Button>
-                </form>
-              )}
-
-              {/* Reading Environment */}
-              {activeReportSection === "environment" && (
-                <form onSubmit={(e) => {
-                  e.preventDefault();
-                  const formData = new FormData(e.currentTarget);
-                  const updatedConfig = {
-                    ...config,
-                    campaignReports: {
-                      ...config.campaignReports,
-                      desktopPercentage: parseInt(formData.get('desktopPercentage') as string),
-                      mobilePercentage: parseInt(formData.get('mobilePercentage') as string),
-                      webmailPercentage: parseInt(formData.get('webmailPercentage') as string),
-                    }
-                  };
-                  handleSaveConfig(updatedConfig);
-                }}>
-                  <div className="grid grid-cols-3 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Desktop (%)</label>
-                      <Input name="desktopPercentage" type="number" defaultValue={config.campaignReports?.desktopPercentage || 33} />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Mobile (%)</label>
-                      <Input name="mobilePercentage" type="number" defaultValue={config.campaignReports?.mobilePercentage || 43} />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Webmail (%)</label>
-                      <Input name="webmailPercentage" type="number" defaultValue={config.campaignReports?.webmailPercentage || 63} />
-                    </div>
-                  </div>
-                  <Button type="submit" className="bg-green-600 hover:bg-green-700 mt-4">
-                    <Save className="w-4 h-4 mr-2" />
-                    Save Environment Data
-                  </Button>
-                </form>
-              )}
-
-              {/* Email Clients */}
-              {activeReportSection === "clients" && (
-                <div>
-                  <h4 className="text-md font-medium mb-4">Top Email Clients Configuration</h4>
-                  <p className="text-sm text-gray-600 mb-4">Configure the email client distribution shown in reports</p>
-                  <div className="grid grid-cols-2 gap-4 mb-4">
-                    {[
-                      { client: 'Gmail', percentage: 28 },
-                      { client: 'Apple Mail', percentage: 22 },
-                      { client: 'Outlook', percentage: 15 },
-                      { client: 'Yahoo Mail', percentage: 12 },
-                      { client: 'Samsung Email', percentage: 8 },
-                      { client: 'Thunderbird', percentage: 6 },
-                      { client: 'AOL Mail', percentage: 4 },
-                      { client: 'ProtonMail', percentage: 3 },
-                      { client: 'Spark', percentage: 3 },
-                      { client: 'Edison Mail', percentage: 2 }
-                    ].map((item, index) => (
-                      <div key={index} className="flex items-center justify-between p-2 border rounded">
-                        <span className="text-sm">{item.client}</span>
-                        <Input 
-                          type="number" 
-                          defaultValue={item.percentage}
-                          className="w-16 text-center"
-                          min="0"
-                          max="100"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  <Button className="bg-green-600 hover:bg-green-700">
-                    <Save className="w-4 h-4 mr-2" />
-                    Save Email Clients Data
-                  </Button>
-                </div>
-              )}
-
-              {/* Geographic Data */}
-              {activeReportSection === "geography" && (
-                <div>
-                  <h4 className="text-md font-medium mb-4">Location Data Configuration</h4>
-                  <p className="text-sm text-gray-600 mb-4">Configure country-wise recipient distribution</p>
-                  <div className="grid grid-cols-2 gap-4 mb-4">
-                    {[
-                      { name: 'United States', recipients: 10518 },
-                      { name: 'Canada', recipients: 2629 },
-                      { name: 'United Kingdom', recipients: 1753 },
-                      { name: 'Australia', recipients: 1402 },
-                      { name: 'Germany', recipients: 1227 }
-                    ].map((country, index) => (
-                      <div key={index} className="flex items-center justify-between p-2 border rounded">
-                        <span className="text-sm">{country.name}</span>
-                        <Input 
-                          type="number" 
-                          defaultValue={country.recipients}
-                          className="w-24 text-center"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  <Button className="bg-green-600 hover:bg-green-700">
-                    <Save className="w-4 h-4 mr-2" />
-                    Save Geography Data
-                  </Button>
-                </div>
-              )}
-
-              {/* Link Activity */}
-              {activeReportSection === "links" && (
-                <div>
-                  <h4 className="text-md font-medium mb-4">Link Activity Configuration</h4>
-                  <p className="text-sm text-gray-600 mb-4">Configure link click tracking data</p>
-                  <div className="space-y-4 mb-4">
-                    {[
-                      { label: 'Construction Tools', url: 'https://example.com/tools', uniqueClicks: 125, totalClicks: 189 },
-                      { label: 'Home Renovation Guide', url: 'https://example.com/guide', uniqueClicks: 89, totalClicks: 134 },
-                      { label: 'Contact Us', url: 'https://example.com/contact', uniqueClicks: 67, totalClicks: 78 }
-                    ].map((link, index) => (
-                      <div key={index} className="grid grid-cols-4 gap-4 p-3 border rounded">
-                        <Input defaultValue={link.label} placeholder="Link Label" />
-                        <Input defaultValue={link.url} placeholder="URL" />
-                        <Input type="number" defaultValue={link.uniqueClicks} placeholder="Unique Clicks" />
-                        <Input type="number" defaultValue={link.totalClicks} placeholder="Total Clicks" />
-                      </div>
-                    ))}
-                  </div>
-                  <Button className="bg-green-600 hover:bg-green-700">
-                    <Save className="w-4 h-4 mr-2" />
-                    Save Link Activity Data
-                  </Button>
-                </div>
-              )}
-
-              {/* Subscriber Activity */}
-              {activeReportSection === "activity" && (
-                <div>
-                  <h4 className="text-md font-medium mb-4">Subscriber Activity Configuration</h4>
-                  <p className="text-sm text-gray-600 mb-4">Configure sample subscriber engagement data</p>
-                  <div className="space-y-4 mb-4">
-                    {[
-                      { email: 'user1@example.com', opens: 2, clicks: 1 },
-                      { email: 'user2@example.com', opens: 1, clicks: 0 },
-                      { email: 'user3@example.com', opens: 1, clicks: 1 },
-                      { email: 'user4@example.com', opens: 0, clicks: 0 },
-                      { email: 'user5@example.com', opens: 2, clicks: 0 }
-                    ].map((subscriber, index) => (
-                      <div key={index} className="grid grid-cols-3 gap-4 p-3 border rounded">
-                        <Input defaultValue={subscriber.email} placeholder="Email Address" />
-                        <Input type="number" defaultValue={subscriber.opens} placeholder="Opens" />
-                        <Input type="number" defaultValue={subscriber.clicks} placeholder="Clicks" />
-                      </div>
-                    ))}
-                  </div>
-                  <Button className="bg-green-600 hover:bg-green-700">
-                    <Save className="w-4 h-4 mr-2" />
-                    Save Subscriber Activity Data
-                  </Button>
-                </div>
-              )}
-
-              {/* Email Details */}
-              {activeReportSection === "email-details" && (
-                <form onSubmit={(e) => {
-                  e.preventDefault();
-                  const formData = new FormData(e.currentTarget);
-                  const updatedConfig = {
-                    ...config,
-                    campaignReports: {
-                      ...config.campaignReports,
-                      emailSubject: formData.get('emailSubject') as string,
-                      emailSender: formData.get('emailSender') as string,
-                      emailLanguage: formData.get('emailLanguage') as string,
-                    }
-                  };
-                  handleSaveConfig(updatedConfig);
-                }}>
-                  <div className="grid grid-cols-1 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Email Subject</label>
-                      <Input 
-                        name="emailSubject" 
-                        type="text" 
-                        defaultValue={config.campaignReports?.emailSubject || "🏠 Planning a Home Renovation? Don't Start Without This!"} 
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Email Sender</label>
-                      <Input 
-                        name="emailSender" 
-                        type="text" 
-                        defaultValue={config.campaignReports?.emailSender || "Great daily Blog (newsletter@greatdailyblog.com)"} 
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1">Email Language</label>
-                      <Input 
-                        name="emailLanguage" 
-                        type="text" 
-                        defaultValue={config.campaignReports?.emailLanguage || "English"} 
-                      />
-                    </div>
-                  </div>
-                  <Button type="submit" className="bg-green-600 hover:bg-green-700 mt-4">
-                    <Save className="w-4 h-4 mr-2" />
-                    Save Email Details
-                  </Button>
-                </form>
-              )}
-            </>
-          )}
-        </Card>
-      </div>
-    );
-  };
 
   const renderCampaignsManagement = () => (
     <div className="space-y-4">
@@ -1071,6 +725,43 @@ export default function AdminPanel() {
                   <Input name="imageUrl" defaultValue={editingItem.data.imageUrl || ''} />
                 </div>
                 
+                <div>
+                  <label className="block text-sm font-medium mb-1">Email Template Upload</label>
+                  <ObjectUploader
+                    maxNumberOfFiles={1}
+                    maxFileSize={5242880} // 5MB
+                    accept="image/*"
+                    onGetUploadParameters={async () => {
+                      const response = await fetch('/api/objects/upload', { method: 'POST' });
+                      const data = await response.json();
+                      return { method: 'PUT' as const, url: data.uploadURL };
+                    }}
+                    onComplete={async (result) => {
+                      if (editingItem.data.id) {
+                        try {
+                          await fetch(`/api/campaigns/${editingItem.data.id}/template`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ templateURL: result.uploadURL })
+                          });
+                          toast({ title: 'Template uploaded successfully!' });
+                        } catch (error) {
+                          toast({ title: 'Failed to upload template', variant: 'destructive' });
+                        }
+                      }
+                    }}
+                    buttonClassName="w-full"
+                  >
+                    <Upload className="w-4 h-4 mr-2" />
+                    Upload Email Template
+                  </ObjectUploader>
+                  {editingItem.data.emailTemplateUrl && (
+                    <p className="text-sm text-green-600 mt-2">
+                      Template uploaded: {editingItem.data.emailTemplateUrl}
+                    </p>
+                  )}
+                </div>
+                
                 <div className="grid grid-cols-4 gap-4">
                   <div>
                     <label className="block text-sm font-medium mb-1">Recipients</label>
@@ -1134,11 +825,10 @@ export default function AdminPanel() {
           </div>
 
           <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="grid w-full grid-cols-7">
+            <TabsList className="grid w-full grid-cols-6">
               <TabsTrigger value="header">Header</TabsTrigger>
               <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
               <TabsTrigger value="campaigns">Campaigns</TabsTrigger>
-              <TabsTrigger value="campaign-reports">Campaign Reports</TabsTrigger>
               <TabsTrigger value="forms">Forms</TabsTrigger>
               <TabsTrigger value="sites">Sites</TabsTrigger>
               <TabsTrigger value="automations">Automations</TabsTrigger>
@@ -1159,10 +849,6 @@ export default function AdminPanel() {
 
             <TabsContent value="campaigns" className="space-y-6">
               {renderCampaignsManagement()}
-            </TabsContent>
-
-            <TabsContent value="campaign-reports" className="space-y-6">
-              {renderCampaignReportsConfig()}
             </TabsContent>
 
             <TabsContent value="forms" className="space-y-6">

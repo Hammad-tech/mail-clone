@@ -27,6 +27,7 @@ export const campaigns = pgTable("campaigns", {
   status: text("status").notNull().default("draft"), // draft, scheduled, sent
   content: text("content"),
   imageUrl: text("image_url"),
+  emailTemplateUrl: text("email_template_url"), // For uploaded email template
   recipientCount: integer("recipient_count").default(0),
   deliveredCount: integer("delivered_count").default(0),
   openedCount: integer("opened_count").default(0),
@@ -35,6 +36,32 @@ export const campaigns = pgTable("campaigns", {
   spamCount: integer("spam_count").default(0),
   sentAt: timestamp("sent_at"),
   createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Individual campaign reports data
+export const campaignReports = pgTable("campaign_reports", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  campaignId: varchar("campaign_id").notNull().references(() => campaigns.id),
+  // Overview metrics
+  totalEmailsSent: integer("total_emails_sent").default(0),
+  opened: integer("opened").default(0),
+  clicked: integer("clicked").default(0),
+  unsubscribed: integer("unsubscribed").default(0),
+  hardBounce: integer("hard_bounce").default(0),
+  softBounce: integer("soft_bounce").default(0),
+  spamComplaints: integer("spam_complaints").default(0),
+  forwarded: integer("forwarded").default(0),
+  socialInteractions: integer("social_interactions").default(0),
+  // Reading environment percentages (must sum to 100)
+  desktopPercentage: integer("desktop_percentage").default(33),
+  mobilePercentage: integer("mobile_percentage").default(34),
+  webmailPercentage: integer("webmail_percentage").default(33),
+  // Email details
+  emailSubject: text("email_subject"),
+  emailSender: text("email_sender"),
+  emailLanguage: text("email_language").default("English"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 export const dashboardMetrics = pgTable("dashboard_metrics", {

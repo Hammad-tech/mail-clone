@@ -1,13 +1,22 @@
 import { Pie, PieChart, Cell, ResponsiveContainer, Tooltip } from "recharts";
-import { EnvSplit } from "@shared/campaign-report-types";
 
 const COLORS = ["#065f46", "#10b981", "#a7f3d0"];
 
-export default function ReadingEnvironment({ env }: { env: EnvSplit }) {
+interface ReadingEnvironmentProps {
+  desktopPercentage?: number;
+  mobilePercentage?: number;
+  webmailPercentage?: number;
+}
+
+export default function ReadingEnvironment({ 
+  desktopPercentage = 33,
+  mobilePercentage = 34,
+  webmailPercentage = 33
+}: ReadingEnvironmentProps) {
   const data = [
-    { name: "Desktop", value: env.desktop },
-    { name: "Mobile", value: env.mobile },
-    { name: "Webmail", value: env.webmail },
+    { name: "Desktop", value: desktopPercentage },
+    { name: "Mobile", value: mobilePercentage },
+    { name: "Webmail", value: webmailPercentage },
   ];
   return (
     <div className="flex flex-col items-center h-full">
