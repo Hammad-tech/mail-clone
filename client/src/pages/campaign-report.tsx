@@ -540,26 +540,30 @@ export default function CampaignReportPage() {
                   active={activeTab === "overview"} 
                   onClick={() => setActiveTab("overview")} 
                 />
-                <Tab 
-                  label="View email" 
-                  active={activeTab === "view-email"} 
-                  onClick={() => setActiveTab("view-email")} 
-                />
-                <Tab 
-                  label="Subscriber activity" 
-                  active={activeTab === "subscriber-activity"} 
-                  onClick={() => setActiveTab("subscriber-activity")} 
-                />
-                <Tab 
-                  label="Link activity" 
-                  active={activeTab === "link-activity"} 
-                  onClick={() => setActiveTab("link-activity")} 
-                />
-                <Tab 
-                  label="Location data" 
-                  active={activeTab === "location-data"} 
-                  onClick={() => setActiveTab("location-data")} 
-                />
+                <button 
+                  onClick={() => window.location.href = `/campaign-report/${id}/view-email`}
+                  className="text-gray-500 hover:text-gray-700 border-b-2 border-transparent hover:border-gray-300 px-1 pb-4"
+                >
+                  View email
+                </button>
+                <button 
+                  onClick={() => window.location.href = `/campaign-report/${id}/subscriber-activity`}
+                  className="text-gray-500 hover:text-gray-700 border-b-2 border-transparent hover:border-gray-300 px-1 pb-4"
+                >
+                  Subscriber activity
+                </button>
+                <button 
+                  onClick={() => window.location.href = `/campaign-report/${id}/link-activity`}
+                  className="text-gray-500 hover:text-gray-700 border-b-2 border-transparent hover:border-gray-300 px-1 pb-4"
+                >
+                  Link activity
+                </button>
+                <button 
+                  onClick={() => window.location.href = `/campaign-report/${id}/location-data`}
+                  className="text-gray-500 hover:text-gray-700 border-b-2 border-transparent hover:border-gray-300 px-1 pb-4"
+                >
+                  Location data
+                </button>
               </div>
             </div>
 

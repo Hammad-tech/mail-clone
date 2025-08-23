@@ -1,173 +1,142 @@
+import { useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { useRoute, Link } from "wouter";
-import { Button } from "@/components/ui/button";
-import { ChevronDown } from "lucide-react";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Header } from "@/components/layout/header";
-import { useState } from "react";
-
-interface LinkActivityData {
-  campaignId: string;
-  linkUrl: string;
-  linkLabel: string;
-  totalClicks: number;
-  uniqueClicks: number;
-  emailClicks: Array<{
-    email: string;
-    clicks: number;
-    lastClickedAt: string;
-  }>;
-}
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 
 export default function LinkActivityPage() {
-  const [match, params] = useRoute("/campaign-report/:campaignId/link-activity");
-  const linkUrl = new URLSearchParams(window.location.search).get('url');
-  const [currentPage, setCurrentPage] = useState(0);
-  const itemsPerPage = 30;
-  
-  const { data: linkActivity, isLoading, error } = useQuery<LinkActivityData>({
-    queryKey: ['/api/campaigns', params?.campaignId, 'link-activity', linkUrl],
-    queryFn: async () => {
-      if (!params?.campaignId || !linkUrl) throw new Error('Missing parameters');
-      const response = await fetch(`/api/campaigns/${params.campaignId}/link-activity?url=${encodeURIComponent(linkUrl)}`);
-      if (!response.ok) {
-        throw new Error(`Failed to fetch link activity: ${response.status}`);
-      }
-      return response.json();
-    },
-    enabled: !!params?.campaignId && !!linkUrl
+  const { campaignId } = useParams();
+
+  const { data: linkActivity } = useQuery({
+    queryKey: ["/api/campaigns", campaignId, "link-activity"],
   });
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gray-50">
-        <div className="text-center py-8">Loading...</div>
-      </div>
-    );
-  }
+  // Mock data for link activity
+  const links = [
+    {
+      label: "Construction Tools",
+      url: "https://greatdailyblog.com/construction-tools",
+      uniqueClicks: 142,
+      totalClicks: 198,
+      clickRate: 0.81
+    },
+    {
+      label: "Home Renovation Guide", 
+      url: "https://greatdailyblog.com/renovation-guide",
+      uniqueClicks: 89,
+      totalClicks: 125,
+      clickRate: 0.51
+    },
+    {
+      label: "Contact Us",
+      url: "https://greatdailyblog.com/contact",
+      uniqueClicks: 45,
+      totalClicks: 52,
+      clickRate: 0.26
+    }
+  ];
 
-  if (error || !linkActivity) {
-    return (
-      <div className="min-h-screen bg-gray-50">
-        <div className="text-center py-8 text-red-600">Error loading link activity</div>
-      </div>
-    );
-  }
-
-  const totalPages = Math.ceil((linkActivity?.emailClicks.length || 0) / itemsPerPage);
-  const startIndex = currentPage * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-  const currentEmails = linkActivity?.emailClicks.slice(startIndex, endIndex) || [];
+  const emailClicks = [
+    { email: "user1@example.com", clicks: 3, lastClicked: "2025-04-07 15:23" },
+    { email: "user2@example.com", clicks: 2, lastClicked: "2025-04-07 14:15" },
+    { email: "user3@example.com", clicks: 1, lastClicked: "2025-04-07 13:45" },
+    { email: "user4@example.com", clicks: 1, lastClicked: "2025-04-07 12:30" },
+    { email: "user5@example.com", clicks: 2, lastClicked: "2025-04-07 11:22" }
+  ];
 
   return (
-    <div className="min-h-screen max-h-screen flex bg-gray-50">
+    <div className="min-h-screen max-h-screen flex bg-gray-100">
       <div className="hidden lg:block fixed left-0 top-0 h-full">
         <Sidebar />
       </div>
       
       <div className="flex-1 lg:ml-64 overflow-auto min-w-0">
-        {/* Top header - exact MailerLite style */}
         <Header />
-
-        {/* Breadcrumb and campaign header */}
-        <div className="px-4 sm:px-6 lg:px-8 py-4">
-        <div className="flex items-center gap-2 text-sm text-slate-600 mb-4">
-          <Link href="/campaigns" className="hover:text-blue-600">Campaigns</Link>
-          <span>›</span>
-          <span>Report</span>
-        </div>
         
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-2xl font-semibold text-slate-900">Home Renovation</h1>
-            <div className="flex items-center gap-2 text-sm text-slate-600 mt-1">
-              <span>📅</span>
-              <span>Sent on 2025-04-03 19:14:05</span>
+        <div className="px-4 sm:px-6 lg:px-8 py-6 max-w-7xl mx-auto">
+          <div className="mb-6">
+            <Button 
+              variant="ghost" 
+              className="mb-4 text-gray-600 hover:text-gray-900"
+              onClick={() => window.history.back()}
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Campaign Report
+            </Button>
+            <h1 className="text-2xl font-medium text-gray-900 mb-2">Link Activity</h1>
+            <p className="text-gray-600">Detailed click tracking for campaign links</p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Link Performance Summary */}
+            <Card className="p-6">
+              <h3 className="text-lg font-semibold mb-4">Link Performance</h3>
+              <div className="space-y-4">
+                {links.map((link, index) => (
+                  <div key={index} className="border-b border-gray-100 pb-4 last:border-0 last:pb-0">
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="font-medium text-gray-900">{link.label}</h4>
+                      <Button variant="ghost" size="sm">
+                        <ExternalLink className="w-4 h-4" />
+                      </Button>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-2 break-all">{link.url}</p>
+                    <div className="grid grid-cols-3 gap-4 text-sm">
+                      <div>
+                        <div className="text-gray-500">Unique clicks</div>
+                        <div className="font-semibold">{link.uniqueClicks}</div>
+                      </div>
+                      <div>
+                        <div className="text-gray-500">Total clicks</div>
+                        <div className="font-semibold">{link.totalClicks}</div>
+                      </div>
+                      <div>
+                        <div className="text-gray-500">Click rate</div>
+                        <div className="font-semibold">{link.clickRate}%</div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {/* Recent Clicks */}
+            <Card className="p-6">
+              <h3 className="text-lg font-semibold mb-4">Recent Clicks</h3>
+              <div className="space-y-3">
+                {emailClicks.map((click, index) => (
+                  <div key={index} className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0">
+                    <div>
+                      <div className="font-medium text-gray-900">{click.email}</div>
+                      <div className="text-sm text-gray-500">Last clicked: {click.lastClicked}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-semibold text-gray-900">{click.clicks}</div>
+                      <div className="text-sm text-gray-500">clicks</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </div>
+
+          {/* Click Timeline Chart */}
+          <Card className="p-6 mt-6">
+            <h3 className="text-lg font-semibold mb-4">Click Timeline</h3>
+            <div className="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
+              <div className="text-center">
+                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <ExternalLink className="w-8 h-8 text-blue-600" />
+                </div>
+                <h4 className="font-medium text-gray-900 mb-2">Click Activity Over Time</h4>
+                <p className="text-sm text-gray-600">
+                  Interactive timeline chart showing click patterns throughout the day
+                </p>
+              </div>
             </div>
-          </div>
-          <Button variant="outline" className="flex items-center gap-1">
-            Actions
-            <ChevronDown className="w-4 h-4" />
-          </Button>
-        </div>
-
-        {/* Tab navigation */}
-        <div className="flex gap-6 border-b mb-6">
-          <Link href={`/campaign-report/${params?.campaignId}`} className="pb-2 text-slate-600 hover:text-blue-600">
-            Overview
-          </Link>
-          <span className="pb-2 text-slate-600">View email</span>
-          <span className="pb-2 text-slate-600">Subscriber activity</span>
-          <span className="pb-2 text-blue-600 border-b-2 border-blue-600 font-medium">Link activity</span>
-          <span className="pb-2 text-slate-600">Location data</span>
-        </div>
-
-        {/* Warning message */}
-        <div className="bg-orange-50 border-l-4 border-orange-400 p-4 mb-6">
-          <div className="flex items-center">
-            <span className="text-orange-600 mr-2">⚠️</span>
-            <span className="text-sm text-orange-800">
-              Clicked on: {linkUrl || linkActivity.linkUrl}
-            </span>
-          </div>
-        </div>
-
-        {/* Actions dropdown */}
-        <div className="mb-6">
-          <Button variant="outline" className="flex items-center gap-1">
-            Actions
-            <ChevronDown className="w-4 h-4" />
-          </Button>
-        </div>
-
-        {/* Email table */}
-        <div className="bg-white rounded border">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b bg-gray-50">
-                <th className="text-left py-3 px-4 w-8">
-                  <input type="checkbox" className="rounded" />
-                </th>
-                <th className="text-left py-3 px-4 font-medium text-slate-700">Email</th>
-                <th className="text-right py-3 px-4 font-medium text-green-600">Clicks</th>
-              </tr>
-            </thead>
-            <tbody>
-              {currentEmails.map((emailClick, i) => (
-                <tr key={i} className="border-b hover:bg-gray-50">
-                  <td className="py-3 px-4">
-                    <input type="checkbox" className="rounded" />
-                  </td>
-                  <td className="py-3 px-4 text-green-600">{emailClick.email}</td>
-                  <td className="py-3 px-4 text-right">{emailClick.clicks}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          
-          {/* Pagination */}
-          <div className="flex items-center justify-between px-4 py-3 border-t text-sm text-slate-500">
-            <span>Showing {startIndex + 1} to {Math.min(endIndex, linkActivity.emailClicks.length)} of {linkActivity.emailClicks.length} results</span>
-            <div className="flex gap-2">
-              <Button 
-                variant="outline" 
-                size="sm" 
-                disabled={currentPage === 0}
-                onClick={() => setCurrentPage(Math.max(0, currentPage - 1))}
-              >
-                Previous
-              </Button>
-              <Button 
-                variant="outline" 
-                size="sm" 
-                disabled={currentPage >= totalPages - 1}
-                onClick={() => setCurrentPage(Math.min(totalPages - 1, currentPage + 1))}
-              >
-                Next
-              </Button>
-            </div>
-          </div>
-        </div>
+          </Card>
         </div>
       </div>
     </div>
