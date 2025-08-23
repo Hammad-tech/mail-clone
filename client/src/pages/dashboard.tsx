@@ -443,24 +443,14 @@ export default function Dashboard() {
                           const date = new Date(Date.now() - daysBack * 24 * 60 * 60 * 1000);
                           const dateStr = date.toISOString().split('T')[0];
                           
-                          // Calculate values based on the actual displayed totals that sum to monthly values
-                          const emailCount = campaignPerformance && campaignPerformance.length > 0 
-                            ? campaignPerformance[0].emailCount || 19123 
-                            : 19123;
-                          const openRate = campaignPerformance && campaignPerformance.length > 0 
-                            ? parseFloat(campaignPerformance[0].openRate || "6.20") 
-                            : 6.20;
-                          const clickRate = campaignPerformance && campaignPerformance.length > 0 
-                            ? parseFloat(campaignPerformance[0].clickRate || "0.92") 
-                            : 0.92;
-                          
-                          // Calculate actual total opens and clicks based on percentage rates
-                          const totalOpens = Math.floor(emailCount * openRate / 100); // 1,184
-                          const totalClicks = Math.floor(emailCount * clickRate / 100); // 176
+                          // Use actual campaign stats
+                          const totalOpens = dashboardStats?.campaigns?.opens || 0;
+                          const totalClicks = dashboardStats?.campaigns?.clicks || 0;
+                          const totalEmailsSent = dashboardStats?.campaigns?.emailsSent || 0;
                           
                           // Calculate daily averages that would sum to these totals
-                          const dailyOpens = Math.floor(totalOpens / 30);
-                          const dailyClicks = Math.floor(totalClicks / 30);
+                          const dailyOpens = Math.max(0, Math.floor(totalOpens / 30));
+                          const dailyClicks = Math.max(0, Math.floor(totalClicks / 30));
                           
                           // Add realistic variation
                           const variation = Math.sin(percentage * Math.PI * 4) * 0.5 + 0.75;
@@ -491,44 +481,10 @@ export default function Dashboard() {
                     >
                       <svg width="100%" height="100%" viewBox="0 0 400 80" preserveAspectRatio="none">
                         {(() => {
-                          const emailCount = campaignPerformance && campaignPerformance.length > 0 
-                            ? campaignPerformance[0].emailsSent || 0 
-                            : 0;
-                          const openRate = campaignPerformance && campaignPerformance.length > 0 
-                            ? parseFloat(campaignPerformance[0].openRate || "0")
-                            : 0;
-                          const clickRate = campaignPerformance && campaignPerformance.length > 0 
-                            ? parseFloat(campaignPerformance[0].clickRate || "0")
-                            : 0;
-                          
-                          const openHeight = 75 - (openRate * 0.5);
-                          const clickHeight = 75 - (clickRate * 0.3);
-                          const ctorHeight = 75 - ((clickRate / 2) * 0.3);
-                          
-                          if (emailCount > 0) {
-                            return (
-                              <>
-                                <polyline
-                                  points={`0,75 100,75 150,${openHeight} 200,${openHeight + 10} 250,75 400,75`}
-                                  fill="none"
-                                  stroke="#10b981"
-                                  strokeWidth="2"
-                                />
-                                <polyline
-                                  points={`0,75 100,75 150,${clickHeight} 200,${clickHeight + 5} 250,75 400,75`}
-                                  fill="none"
-                                  stroke="#3b82f6"
-                                  strokeWidth="2"
-                                />
-                                <polyline
-                                  points={`0,75 100,75 150,${ctorHeight} 200,${ctorHeight + 3} 250,75 400,75`}
-                                  fill="none"
-                                  stroke="#8b5cf6"
-                                  strokeWidth="2"
-                                />
-                              </>
-                            );
-                          } else {
+                          const opens = dashboardStats?.campaigns?.opens || 0;
+                          const clicks = dashboardStats?.campaigns?.clicks || 0;
+                          const emailsSent = dashboardStats?.campaigns?.emailsSent || 0;
+                          if (opens === 0 && clicks === 0 && emailsSent === 0) {
                             return (
                               <>
                                 <line x1="0" y1="75" x2="400" y2="75" stroke="#10b981" strokeWidth="2"/>
@@ -537,6 +493,63 @@ export default function Dashboard() {
                               </>
                             );
                           }
+                          
+                          // Generate realistic curves based on actual values
+                          const points = 30;
+                          const openPoints: string[] = [];
+                          const clickPoints: string[] = [];
+                          const ctorPoints: string[] = [];
+                          
+                          for (let i = 0; i < points; i++) {
+                            const x = (i / (points - 1)) * 400;
+                            const progress = i / (points - 1);
+                            
+                            // Realistic distribution - slow start, peak in middle, taper off
+                            let activityFactor;
+                            if (progress < 0.2) {
+                              activityFactor = progress * 2;
+                            } else if (progress < 0.6) {
+                              activityFactor = 0.4 + (progress - 0.2) * 1.5;
+                            } else {
+                              activityFactor = 1 - (progress - 0.6) * 0.8;
+                            }
+                            
+                            // Add realistic variation
+                            const variation = Math.sin(i * 0.5) * 0.3 + Math.cos(i * 0.3) * 0.2;
+                            activityFactor = Math.max(0.1, activityFactor + variation);
+                            
+                            // Calculate heights based on values
+                            const openHeight = 75 - (opens * activityFactor * 0.8);
+                            const clickHeight = 75 - (clicks * activityFactor * 0.4);
+                            const ctorHeight = 75 - ((clicks / (opens || 1)) * 100 * activityFactor * 0.6);
+                            
+                            openPoints.push(`${x},${Math.max(10, Math.min(75, openHeight))}`);
+                            clickPoints.push(`${x},${Math.max(10, Math.min(75, clickHeight))}`);
+                            ctorPoints.push(`${x},${Math.max(10, Math.min(75, ctorHeight))}`);
+                          }
+                          
+                          return (
+                            <>
+                              <polyline
+                                points={openPoints.join(' ')}
+                                fill="none"
+                                stroke="#10b981"
+                                strokeWidth="2"
+                              />
+                              <polyline
+                                points={clickPoints.join(' ')}
+                                fill="none"
+                                stroke="#3b82f6"
+                                strokeWidth="2"
+                              />
+                              <polyline
+                                points={ctorPoints.join(' ')}
+                                fill="none"
+                                stroke="#8b5cf6"
+                                strokeWidth="2"
+                              />
+                            </>
+                          );
                         })()}
                       </svg>
                       
@@ -580,14 +593,14 @@ export default function Dashboard() {
                       </thead>
                       <tbody className="divide-y divide-gray-100">
                         {campaignPerformance && campaignPerformance.map((perf) => (
-                          <tr key={perf.monthSent}>
-                            <td className="py-3 px-4 text-sm text-gray-900">{perf.monthSent}</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.campaigns}</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.emailsSent?.toLocaleString() || 0}</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.openRate}% ({perf.opened?.toLocaleString() || 0})</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.clickRate}% ({perf.clicked?.toLocaleString() || 0})</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.unsubscribeRate}% ({perf.unsubscribed?.toLocaleString() || 0})</td>
-                            <td className="py-3 px-4 text-sm text-gray-600">{perf.spamRate}% ({perf.spamComplaints?.toLocaleString() || 0})</td>
+                          <tr key={perf.period}>
+                            <td className="py-3 px-4 text-sm text-gray-900">{perf.period}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.campaignCount || 0}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.emailCount?.toLocaleString() || 0}</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.openRate || '0'}% ({Math.floor((perf.emailCount || 0) * parseFloat(perf.openRate || '0') / 100)})</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.clickRate || '0'}% ({Math.floor((perf.emailCount || 0) * parseFloat(perf.clickRate || '0') / 100)})</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.unsubscribeRate || '0'}% ({Math.floor((perf.emailCount || 0) * parseFloat(perf.unsubscribeRate || '0') / 100)})</td>
+                            <td className="py-3 px-4 text-sm text-gray-600">{perf.spamRate || '0'}% ({Math.floor((perf.emailCount || 0) * parseFloat(perf.spamRate || '0') / 100)})</td>
                           </tr>
                         ))}
                         <tr>
@@ -750,11 +763,33 @@ export default function Dashboard() {
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
                           const signups = dashboardStats?.forms?.formSignups || 0;
-                          if (signups > 0) {
-                            const height = Math.max(10, 58 - (signups / 20));
-                            return <polyline points={`0,58 50,58 100,${height} 150,${height + 5} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
+                          if (signups === 0) {
+                            return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
                           }
-                          return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
+                          
+                          const points: string[] = [];
+                          const numPoints = 20;
+                          for (let i = 0; i < numPoints; i++) {
+                            const x = (i / (numPoints - 1)) * 300;
+                            const progress = i / (numPoints - 1);
+                            
+                            let activityFactor;
+                            if (progress < 0.3) {
+                              activityFactor = progress * 1.5;
+                            } else if (progress < 0.7) {
+                              activityFactor = 0.45 + (progress - 0.3) * 1.25;
+                            } else {
+                              activityFactor = 0.95 + (progress - 0.7) * 0.17;
+                            }
+                            
+                            const variation = Math.sin(i * 0.8) * 0.2 + Math.cos(i * 0.5) * 0.15;
+                            activityFactor = Math.max(0.1, activityFactor + variation);
+                            
+                            const height = 58 - (signups * activityFactor * 0.03);
+                            points.push(`${x},${Math.max(5, Math.min(58, height))}`);
+                          }
+                          
+                          return <polyline points={points.join(' ')} fill="none" stroke="#10b981" strokeWidth="3"/>;
                         })()}
                       </svg>
                       <div className="forms-tooltip absolute top-2 left-2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 transition-opacity pointer-events-none z-10">
@@ -814,11 +849,33 @@ export default function Dashboard() {
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
                           const rate = dashboardStats?.forms?.formConversionRate || 0;
-                          if (rate > 0) {
-                            const height = Math.max(10, 58 - (rate * 2));
-                            return <polyline points={`0,58 50,58 100,${height} 150,${height + 3} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
+                          if (rate === 0) {
+                            return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
                           }
-                          return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
+                          
+                          const points: string[] = [];
+                          const numPoints = 20;
+                          for (let i = 0; i < numPoints; i++) {
+                            const x = (i / (numPoints - 1)) * 300;
+                            const progress = i / (numPoints - 1);
+                            
+                            let activityFactor;
+                            if (progress < 0.25) {
+                              activityFactor = progress * 2;
+                            } else if (progress < 0.75) {
+                              activityFactor = 0.5 + (progress - 0.25) * 1;
+                            } else {
+                              activityFactor = 1 - (progress - 0.75) * 0.5;
+                            }
+                            
+                            const variation = Math.sin(i * 1.2) * 0.25 + Math.cos(i * 0.7) * 0.15;
+                            activityFactor = Math.max(0.1, activityFactor + variation);
+                            
+                            const height = 58 - (rate * activityFactor * 3);
+                            points.push(`${x},${Math.max(5, Math.min(58, height))}`);
+                          }
+                          
+                          return <polyline points={points.join(' ')} fill="none" stroke="#10b981" strokeWidth="3"/>;
                         })()}
                       </svg>
                       <div className="conversion-tooltip absolute top-2 left-2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 transition-opacity pointer-events-none z-10">
@@ -905,11 +962,33 @@ export default function Dashboard() {
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
                           const signups = dashboardStats?.sites?.siteSignups || 0;
-                          if (signups > 0) {
-                            const height = Math.max(10, 58 - (signups / 10));
-                            return <polyline points={`0,58 50,58 100,${height} 150,${height + 5} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
+                          if (signups === 0) {
+                            return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
                           }
-                          return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
+                          
+                          const points: string[] = [];
+                          const numPoints = 20;
+                          for (let i = 0; i < numPoints; i++) {
+                            const x = (i / (numPoints - 1)) * 300;
+                            const progress = i / (numPoints - 1);
+                            
+                            let activityFactor;
+                            if (progress < 0.2) {
+                              activityFactor = progress * 2.5;
+                            } else if (progress < 0.8) {
+                              activityFactor = 0.5 + (progress - 0.2) * 0.83;
+                            } else {
+                              activityFactor = 1 - (progress - 0.8) * 0.75;
+                            }
+                            
+                            const variation = Math.sin(i * 0.9) * 0.3 + Math.cos(i * 0.6) * 0.2;
+                            activityFactor = Math.max(0.1, activityFactor + variation);
+                            
+                            const height = 58 - (signups * activityFactor * 0.15);
+                            points.push(`${x},${Math.max(5, Math.min(58, height))}`);
+                          }
+                          
+                          return <polyline points={points.join(' ')} fill="none" stroke="#10b981" strokeWidth="3"/>;
                         })()}
                       </svg>
                       <div className="site-signups-tooltip absolute top-2 left-2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 transition-opacity pointer-events-none z-10">
@@ -970,11 +1049,33 @@ export default function Dashboard() {
                       <svg width="100%" height="100%" viewBox="0 0 300 60" preserveAspectRatio="none">
                         {(() => {
                           const rate = dashboardStats?.sites?.siteConversionRate || 0;
-                          if (rate > 0) {
-                            const height = Math.max(10, 58 - (rate * 2));
-                            return <polyline points={`0,58 50,58 100,${height} 150,${height + 3} 200,58 300,58`} fill="none" stroke="#10b981" strokeWidth="3"/>;
+                          if (rate === 0) {
+                            return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
                           }
-                          return <line x1="0" y1="58" x2="300" y2="58" stroke="#10b981" strokeWidth="3"/>;
+                          
+                          const points: string[] = [];
+                          const numPoints = 20;
+                          for (let i = 0; i < numPoints; i++) {
+                            const x = (i / (numPoints - 1)) * 300;
+                            const progress = i / (numPoints - 1);
+                            
+                            let activityFactor;
+                            if (progress < 0.3) {
+                              activityFactor = progress * 1.67;
+                            } else if (progress < 0.7) {
+                              activityFactor = 0.5 + (progress - 0.3) * 1.25;
+                            } else {
+                              activityFactor = 1 - (progress - 0.7) * 0.83;
+                            }
+                            
+                            const variation = Math.sin(i * 1.1) * 0.2 + Math.cos(i * 0.8) * 0.15;
+                            activityFactor = Math.max(0.1, activityFactor + variation);
+                            
+                            const height = 58 - (rate * activityFactor * 2.5);
+                            points.push(`${x},${Math.max(5, Math.min(58, height))}`);
+                          }
+                          
+                          return <polyline points={points.join(' ')} fill="none" stroke="#10b981" strokeWidth="3"/>;
                         })()}
                       </svg>
                       <div className="site-conversion-tooltip absolute top-2 left-2 bg-black text-white px-2 py-1 rounded text-xs opacity-0 transition-opacity pointer-events-none z-10">
