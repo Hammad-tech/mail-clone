@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { format } from "date-fns";
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { Header } from "@/components/layout/header";
 import { Sidebar } from "@/components/layout/sidebar";
@@ -36,7 +37,7 @@ interface SubscriberData {
   sent: number;
   opens: number;
   clicks: number;
-  subscribed: string;
+  subscribedAt: string;
   location?: string;
 }
 
@@ -68,6 +69,8 @@ interface StatsData {
   readingEnvironment: Array<{ label: string; percentage: number; color: string }>;
   topDomains: Array<{ domain: string; count: number; percentage: string }>;
   topEmailClients: Array<{ client: string; count: number; percentage: string }>;
+  newSubscribersMonth: number;
+  monthlyGrowth: Array<{ month: string; value: number; year: number }>;
 }
 
 export default function SubscribersPage() {
@@ -280,7 +283,7 @@ export default function SubscribersPage() {
                     {subscriber.clicks}
                   </div>
                   <div className="col-span-2 text-sm text-gray-600">
-                    {subscriber.subscribed}
+                    {format(new Date(subscriber.subscribedAt), 'MMM dd, yyyy')}
                   </div>
                   <div className="col-span-2 text-sm text-gray-600">
                     {subscriber.location || ""}
@@ -486,227 +489,210 @@ export default function SubscribersPage() {
     </div>
   );
 
-  const renderStats = () => (
-    <div className="space-y-8">
-      {/* Showing Selector */}
-      <div className="flex items-center gap-2">
-        <span className="text-sm text-gray-700">Showing</span>
-        <Select defaultValue="all-subscribers">
-          <SelectTrigger className="w-[160px] h-8">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all-subscribers">All Subscribers</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
+  const renderStats = () => {
+    if (statsLoading) {
+      return <div className="text-center py-8">Loading stats...</div>;
+    }
 
-      {/* Key Metrics with dividers */}
-      <div className="grid grid-cols-4 divide-x divide-gray-200 bg-white border border-gray-200 rounded-lg">
-        <div className="px-6 py-4">
-          <div className="text-sm text-gray-600 mb-1">Avg open rate</div>
-          <div className="text-2xl font-bold text-gray-900">7.21%</div>
-        </div>
-        <div className="px-6 py-4">
-          <div className="text-sm text-gray-600 mb-1">Avg click rate</div>
-          <div className="text-2xl font-bold text-gray-900">0.25%</div>
-        </div>
-        <div className="px-6 py-4">
-          <div className="text-sm text-gray-600 mb-1">Avg new subscribers</div>
-          <div className="text-2xl font-bold text-gray-900">25,713</div>
-          <div className="text-xs text-gray-500">per month</div>
-        </div>
-        <div className="px-6 py-4">
-          <div className="text-sm text-gray-600 mb-1">Avg unsubscribes</div>
-          <div className="text-2xl font-bold text-gray-900">32</div>
-          <div className="text-xs text-gray-500">per month</div>
-        </div>
-      </div>
+    if (!statsData) {
+      return <div className="text-center py-8">No stats data available</div>;
+    }
 
-      {/* List Growth Chart with better proportions */}
-      <div>
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">List growth</h3>
-        <div className="bg-white border border-gray-200 rounded-lg p-6">
-          <div className="flex h-80 gap-6 mb-4">
-            {/* Y-axis values displayed vertically on the left */}
-            <div className="flex flex-col justify-between h-64 w-8 text-xs text-gray-500 text-right pr-2">
-              <span>20k</span>
-              <span>15k</span>
-              <span>10k</span>
-              <span>5k</span>
-              <span>0</span>
-            </div>
-            
-            {/* Bar chart */}
-            <div className="flex items-end justify-between flex-1 h-64 gap-6">
-              {["March", "April", "May", "June", "July", "August"].map((month, index) => {
-                const heights = ["240px", "240px", "240px", "240px", "220px", "230px"];
-                return (
-                  <div key={month} className="flex flex-col items-center">
-                    <div className="relative">
-                      {index === 4 && (
-                        <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded whitespace-nowrap">
-                          Subscribers 15,524
-                        </div>
-                      )}
-                      <div 
-                        className="w-12 bg-green-500 rounded-t-sm" 
-                        style={{ height: heights[index] }} 
-                      />
+    return (
+      <div className="space-y-8">
+        {/* Showing Selector */}
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-gray-700">Showing</span>
+          <Select defaultValue="all-subscribers">
+            <SelectTrigger className="w-[160px] h-8">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all-subscribers">All Subscribers</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Key Metrics with dividers */}
+        <div className="grid grid-cols-4 divide-x divide-gray-200 bg-white border border-gray-200 rounded-lg">
+          <div className="px-6 py-4">
+            <div className="text-sm text-gray-600 mb-1">Avg open rate</div>
+            <div className="text-2xl font-bold text-gray-900">{statsData.avgOpenRate}%</div>
+          </div>
+          <div className="px-6 py-4">
+            <div className="text-sm text-gray-600 mb-1">Avg click rate</div>
+            <div className="text-2xl font-bold text-gray-900">{statsData.avgClickRate}%</div>
+          </div>
+          <div className="px-6 py-4">
+            <div className="text-sm text-gray-600 mb-1">Avg new subscribers</div>
+            <div className="text-2xl font-bold text-gray-900">{statsData.newSubscribersMonth.toLocaleString()}</div>
+            <div className="text-xs text-gray-500">per month</div>
+          </div>
+          <div className="px-6 py-4">
+            <div className="text-sm text-gray-600 mb-1">Avg unsubscribes</div>
+            <div className="text-2xl font-bold text-gray-900">{statsData.avgUnsubscribes}</div>
+            <div className="text-xs text-gray-500">per month</div>
+          </div>
+        </div>
+
+        {/* List Growth Chart with better proportions */}
+        <div>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">List growth</h3>
+          <div className="bg-white border border-gray-200 rounded-lg p-6">
+            <div className="flex h-80 gap-6 mb-4">
+              {/* Y-axis values displayed vertically on the left */}
+              <div className="flex flex-col justify-between h-64 w-8 text-xs text-gray-500 text-right pr-2">
+                <span>20k</span>
+                <span>15k</span>
+                <span>10k</span>
+                <span>5k</span>
+                <span>0</span>
+              </div>
+              
+              {/* Bar chart */}
+              <div className="flex items-end justify-between flex-1 h-64 gap-6">
+                {statsData.monthlyGrowth.slice(0, 6).map((item, index) => {
+                  const maxValue = Math.max(...statsData.monthlyGrowth.map(g => g.value));
+                  const height = maxValue > 0 ? (item.value / maxValue) * 240 : 0;
+                  return (
+                    <div key={index} className="flex flex-col items-center">
+                      <div className="relative">
+                        {index === 3 && (
+                          <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+                            Subscribers {item.value.toLocaleString()}
+                          </div>
+                        )}
+                        <div 
+                          className="w-12 bg-green-500 rounded-t-sm" 
+                          style={{ height: `${height}px` }} 
+                        />
+                      </div>
+                      <div className="text-xs text-gray-600 mt-2">{item.month}</div>
+                      <div className="text-xs text-gray-500">{item.year}</div>
                     </div>
-                    <div className="text-xs text-gray-600 mt-2">{month}</div>
-                    <div className="text-xs text-gray-500">2025</div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Engagement and Environment Stats */}
+        <div className="grid grid-cols-2 gap-8">
+          {/* Subscriber Engagement */}
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Subscriber engagement</h3>
+            <div className="flex items-center gap-6">
+              <div className="w-32 h-32">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={statsData.engagementStats.map((stat, index) => ({
+                        name: stat.label,
+                        value: stat.percentage,
+                        color: ['#d1d5db', '#9ca3af', '#6b7280'][index]
+                      }))}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={0}
+                      outerRadius={60}
+                      dataKey="value"
+                    >
+                      {statsData.engagementStats.map((stat, index) => (
+                        <Cell key={index} fill={['#d1d5db', '#9ca3af', '#6b7280'][index]} />
+                      ))}
+                    </Pie>
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="space-y-2">
+                {statsData.engagementStats.map((stat, index) => (
+                  <div key={index} className="flex items-center gap-2">
+                    <div className={`w-3 h-3 rounded-full ${['bg-gray-300', 'bg-gray-400', 'bg-gray-500'][index]}`}></div>
+                    <span className="text-sm">{stat.label}</span>
+                    <span className="text-sm font-medium">{stat.percentage}%</span>
                   </div>
-                );
-              })}
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Engagement and Environment Stats */}
-      <div className="grid grid-cols-2 gap-8">
-        {/* Subscriber Engagement */}
-        <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Subscriber engagement</h3>
-          <div className="flex items-center gap-6">
-            <div className="w-32 h-32">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={[
-                      { name: 'Read never', value: 92.79, color: '#d1d5db' },
-                      { name: 'Read sometimes', value: 0, color: '#9ca3af' },
-                      { name: 'Read often', value: 7.21, color: '#6b7280' }
-                    ]}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={0}
-                    outerRadius={60}
-                    dataKey="value"
-                  >
-                    <Cell fill="#d1d5db" />
-                    <Cell fill="#9ca3af" />
-                    <Cell fill="#6b7280" />
-                  </Pie>
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-gray-300"></div>
-                <span className="text-sm">Read never</span>
-                <span className="text-sm font-medium">92.79%</span>
+          {/* Reading Environment */}
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Reading environment</h3>
+            <div className="flex items-center gap-6">
+              <div className="w-32 h-32">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={statsData.readingEnvironment.map((env, index) => ({
+                        name: env.label,
+                        value: env.percentage,
+                        color: ['#059669', '#10b981', '#6ee7b7'][index]
+                      }))}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={0}
+                      outerRadius={60}
+                      dataKey="value"
+                    >
+                      {statsData.readingEnvironment.map((env, index) => (
+                        <Cell key={index} fill={['#059669', '#10b981', '#6ee7b7'][index]} />
+                      ))}
+                    </Pie>
+                  </PieChart>
+                </ResponsiveContainer>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-gray-400"></div>
-                <span className="text-sm">Read sometimes</span>
-                <span className="text-sm font-medium">0%</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-gray-500"></div>
-                <span className="text-sm">Read often</span>
-                <span className="text-sm font-medium">7.21%</span>
+              <div className="space-y-2">
+                {statsData.readingEnvironment.map((env, index) => (
+                  <div key={index} className="flex items-center gap-2">
+                    <div className={`w-3 h-3 rounded-full ${['bg-green-700', 'bg-green-500', 'bg-green-300'][index]}`}></div>
+                    <span className="text-sm">{env.label}</span>
+                    <span className="text-sm font-medium">{env.percentage}%</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
 
-        {/* Reading Environment */}
-        <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Reading environment</h3>
-          <div className="flex items-center gap-6">
-            <div className="w-32 h-32">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={[
-                      { name: 'Webmail', value: 95.72, color: '#059669' },
-                      { name: 'Desktop', value: 3.66, color: '#10b981' },
-                      { name: 'Mobile', value: 0.62, color: '#6ee7b7' }
-                    ]}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={0}
-                    outerRadius={60}
-                    dataKey="value"
-                  >
-                    <Cell fill="#059669" />
-                    <Cell fill="#10b981" />
-                    <Cell fill="#6ee7b7" />
-                  </Pie>
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-green-700"></div>
-                <span className="text-sm">Webmail</span>
-                <span className="text-sm font-medium">95.72%</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                <span className="text-sm">Desktop</span>
-                <span className="text-sm font-medium">3.66%</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-green-300"></div>
-                <span className="text-sm">Mobile</span>
-                <span className="text-sm font-medium">0.62%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Domain and Client Stats */}
-      <div className="grid grid-cols-2 gap-8">
-        {/* Top Domains */}
-        <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Top domains</h3>
-          <div className="space-y-3">
-            {[
-              { domain: "gmail.com", count: 12336, percentage: "47.98%" },
-              { domain: "yahoo.com", count: 6722, percentage: "26.14%" },
-              { domain: "aol.com", count: 2375, percentage: "9.24%" },
-              { domain: "hotmail.com", count: 1694, percentage: "6.59%" },
-              { domain: "comcast.net", count: 198, percentage: "0.77%" }
-            ].map((item) => (
-              <div key={item.domain} className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium">{item.domain}</span>
-                  <span className="text-xs text-gray-500">↑ {item.count}</span>
+        {/* Domain and Client Stats */}
+        <div className="grid grid-cols-2 gap-8">
+          {/* Top Domains */}
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Top domains</h3>
+            <div className="space-y-3">
+              {statsData.topDomains.map((item) => (
+                <div key={item.domain} className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-medium">{item.domain}</span>
+                    <span className="text-xs text-gray-500">↑ {item.count.toLocaleString()}</span>
+                  </div>
+                  <span className="text-sm font-medium">{item.percentage}%</span>
                 </div>
-                <span className="text-sm font-medium">{item.percentage}</span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Top Email Clients */}
-        <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Top email clients</h3>
-          <div className="space-y-3">
-            {[
-              { client: "Unknown", count: 768, percentage: "68.51%" },
-              { client: "Gmail Image Proxy", count: 296, percentage: "26.4%" },
-              { client: "Chrome", count: 29, percentage: "2.59%" },
-              { client: "Yahoo! Mail Proxy", count: 7, percentage: "0.62%" },
-              { client: "Internet Explorer", count: 6, percentage: "0.54%" }
-            ].map((item) => (
-              <div key={item.client} className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium">{item.client}</span>
-                  <span className="text-xs text-gray-500">↑ {item.count}</span>
+          {/* Top Email Clients */}
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Top email clients</h3>
+            <div className="space-y-3">
+              {statsData.topEmailClients.map((item) => (
+                <div key={item.client} className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-medium">{item.client}</span>
+                    <span className="text-xs text-gray-500">↑ {item.count.toLocaleString()}</span>
+                  </div>
+                  <span className="text-sm font-medium">{item.percentage}%</span>
                 </div>
-                <span className="text-sm font-medium">{item.percentage}</span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   const renderCleanup = () => (
     <div className="space-y-6">

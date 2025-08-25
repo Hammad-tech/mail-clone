@@ -11,6 +11,13 @@ import {
   subscriberStats,
   subscriberActivity,
   subscriberImportHistory,
+  subscriberEngagementStats,
+  readingEnvironmentStats,
+  emailDomainStats,
+  emailClientStats,
+  forms,
+  sites,
+  automations,
   type User, 
   type InsertUser,
   type Subscriber,
@@ -34,7 +41,13 @@ import {
   type SubscriberActivity,
   type InsertSubscriberActivity,
   type SubscriberImportHistory,
-  type InsertSubscriberImportHistory
+  type InsertSubscriberImportHistory,
+  type Form,
+  type InsertForm,
+  type Site,
+  type InsertSite,
+  type Automation,
+  type InsertAutomation
 } from "@shared/schema";
 import type { HeaderConfig } from "@shared/types";
 import { db } from "./db";
@@ -50,6 +63,7 @@ export interface IStorage {
   getSubscribers(limit?: number, offset?: number): Promise<Subscriber[]>;
   getSubscriber(id: string): Promise<Subscriber | undefined>;
   createSubscriber(subscriber: InsertSubscriber): Promise<Subscriber>;
+  createSubscribers(subscriberList: InsertSubscriber[]): Promise<Subscriber[]>;
   updateSubscriber(id: string, subscriber: Partial<InsertSubscriber>): Promise<Subscriber | undefined>;
   deleteSubscriber(id: string): Promise<boolean>;
   getSubscriberCount(): Promise<number>;
@@ -85,13 +99,15 @@ export interface IStorage {
   // Groups
   getGroups(): Promise<Group[]>;
   createGroup(group: InsertGroup): Promise<Group>;
+  updateGroup(id: string, group: Partial<InsertGroup>): Promise<Group | undefined>;
 
   // Subscriber Fields
   getSubscriberFields(): Promise<SubscriberField[]>;
   createSubscriberField(field: InsertSubscriberField): Promise<SubscriberField>;
 
   // Subscriber Stats
-  getSubscriberStats(): Promise<SubscriberStats | undefined>;
+  getSubscriberStats(): Promise<any>;
+  updateSubscriberStats(stats: any): Promise<any>;
 
   // Subscriber Activity
   getSubscriberActivity(subscriberId: string): Promise<SubscriberActivity[]>;
@@ -101,6 +117,30 @@ export interface IStorage {
   getInactiveSubscriberCount(): Promise<number>;
   getSubscriberImportHistory(): Promise<SubscriberImportHistory[]>;
   createSubscriberImportHistory(history: InsertSubscriberImportHistory): Promise<SubscriberImportHistory>;
+
+  // Forms
+  getForms(limit?: number, offset?: number): Promise<Form[]>;
+  getForm(id: string): Promise<Form | undefined>;
+  createForm(form: InsertForm): Promise<Form>;
+  updateForm(id: string, form: Partial<InsertForm>): Promise<Form | undefined>;
+  deleteForm(id: string): Promise<boolean>;
+  getFormCount(): Promise<number>;
+
+  // Sites
+  getSites(limit?: number, offset?: number): Promise<Site[]>;
+  getSite(id: string): Promise<Site | undefined>;
+  createSite(site: InsertSite): Promise<Site>;
+  updateSite(id: string, site: Partial<InsertSite>): Promise<Site | undefined>;
+  deleteSite(id: string): Promise<boolean>;
+  getSiteCount(): Promise<number>;
+
+  // Automations
+  getAutomations(limit?: number, offset?: number): Promise<Automation[]>;
+  getAutomation(id: string): Promise<Automation | undefined>;
+  createAutomation(automation: InsertAutomation): Promise<Automation>;
+  updateAutomation(id: string, automation: Partial<InsertAutomation>): Promise<Automation | undefined>;
+  deleteAutomation(id: string): Promise<boolean>;
+  getAutomationCount(): Promise<number>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -142,6 +182,14 @@ export class DatabaseStorage implements IStorage {
       .values(subscriber)
       .returning();
     return newSubscriber;
+  }
+
+  async createSubscribers(subscriberList: InsertSubscriber[]): Promise<Subscriber[]> {
+    const newSubscribers = await db
+      .insert(subscribers)
+      .values(subscriberList)
+      .returning();
+    return newSubscribers;
   }
 
   async updateSubscriber(id: string, subscriber: Partial<InsertSubscriber>): Promise<Subscriber | undefined> {
@@ -336,6 +384,15 @@ export class DatabaseStorage implements IStorage {
     return newGroup;
   }
 
+  async updateGroup(id: string, group: Partial<InsertGroup>): Promise<Group | undefined> {
+    const [updated] = await db
+      .update(groups)
+      .set(group)
+      .where(eq(groups.id, id))
+      .returning();
+    return updated || undefined;
+  }
+
   // Subscriber Fields
   async getSubscriberFields(): Promise<SubscriberField[]> {
     return await db.select().from(subscriberFields).orderBy(subscriberFields.name);
@@ -350,9 +407,169 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Subscriber Stats
-  async getSubscriberStats(): Promise<SubscriberStats | undefined> {
-    const [stats] = await db.select().from(subscriberStats).limit(1);
-    return stats || undefined;
+  async getSubscriberStats(): Promise<any> {
+    try {
+      // Get basic stats
+      const [basicStats] = await db.select().from(subscriberStats).limit(1);
+      
+      // Get engagement stats
+      const engagementStats = await db.select().from(subscriberEngagementStats);
+      
+      // Get reading environment stats
+      const readingEnvironment = await db.select().from(readingEnvironmentStats);
+      
+      // Get top domains
+      const topDomains = await db.select().from(emailDomainStats).orderBy(desc(emailDomainStats.count)).limit(5);
+      
+      // Get top email clients
+      const topEmailClients = await db.select().from(emailClientStats).orderBy(desc(emailClientStats.count)).limit(5);
+      
+      // Get subscriber growth for monthly data
+      const monthlyGrowth = await db.select().from(subscriberGrowth).orderBy(desc(subscriberGrowth.date)).limit(12);
+      
+      // Combine all stats into comprehensive structure
+      const comprehensiveStats = {
+        avgOpenRate: parseFloat(basicStats?.avgOpenRate?.toString() || '0'),
+        avgClickRate: parseFloat(basicStats?.avgClickRate?.toString() || '0'),
+        newSubscribersMonth: basicStats?.newSubscribersMonth || 0,
+        avgUnsubscribes: basicStats?.avgUnsubscribes || 0,
+        monthlyGrowth: monthlyGrowth.map(item => ({
+          month: new Date(item.date).toLocaleDateString('en-US', { month: 'long' }),
+          year: new Date(item.date).getFullYear().toString(),
+          value: item.count
+        })),
+        engagementStats: engagementStats.map(item => ({
+          label: item.engagementLevel,
+          percentage: parseFloat(item.percentage?.toString() || '0')
+        })),
+        readingEnvironment: readingEnvironment.map(item => ({
+          label: item.environment,
+          percentage: parseFloat(item.percentage?.toString() || '0')
+        })),
+        topDomains: topDomains.map(item => ({
+          domain: item.domain,
+          count: item.count,
+          percentage: parseFloat(item.percentage?.toString() || '0')
+        })),
+        topEmailClients: topEmailClients.map(item => ({
+          client: item.client,
+          count: item.count,
+          percentage: parseFloat(item.percentage?.toString() || '0')
+        }))
+      };
+      
+      return comprehensiveStats;
+    } catch (error) {
+      console.error('Error fetching comprehensive subscriber stats:', error);
+      return undefined;
+    }
+  }
+
+  async updateSubscriberStats(stats: any): Promise<any> {
+    try {
+      // Update basic subscriber stats
+      let [existingStats] = await db.select().from(subscriberStats).limit(1);
+      
+      if (existingStats) {
+        await db
+          .update(subscriberStats)
+          .set({
+            avgOpenRate: stats.avgOpenRate?.toString() || '0.00',
+            avgClickRate: stats.avgClickRate?.toString() || '0.00',
+            newSubscribersMonth: stats.newSubscribersMonth || 0,
+            avgUnsubscribes: stats.avgUnsubscribes || 0,
+            updatedAt: new Date()
+          })
+          .where(eq(subscriberStats.id, existingStats.id));
+      } else {
+        await db.insert(subscriberStats).values({
+          avgOpenRate: stats.avgOpenRate?.toString() || '0.00',
+          avgClickRate: stats.avgClickRate?.toString() || '0.00',
+          newSubscribersMonth: stats.newSubscribersMonth || 0,
+          avgUnsubscribes: stats.avgUnsubscribes || 0,
+          updatedAt: new Date()
+        });
+      }
+
+      // Update engagement stats
+      if (stats.engagementStats) {
+        // Clear existing engagement stats
+        await db.delete(subscriberEngagementStats);
+        
+        // Insert new engagement stats
+        for (const engagement of stats.engagementStats) {
+          await db.insert(subscriberEngagementStats).values({
+            engagementLevel: engagement.label,
+            percentage: engagement.percentage?.toString() || '0.00'
+          });
+        }
+      }
+
+      // Update reading environment stats
+      if (stats.readingEnvironment) {
+        // Clear existing reading environment stats
+        await db.delete(readingEnvironmentStats);
+        
+        // Insert new reading environment stats
+        for (const env of stats.readingEnvironment) {
+          await db.insert(readingEnvironmentStats).values({
+            environment: env.label,
+            percentage: env.percentage?.toString() || '0.00'
+          });
+        }
+      }
+
+      // Update top domains
+      if (stats.topDomains) {
+        // Clear existing domain stats
+        await db.delete(emailDomainStats);
+        
+        // Insert new domain stats
+        for (const domain of stats.topDomains) {
+          await db.insert(emailDomainStats).values({
+            domain: domain.domain,
+            count: domain.count || 0,
+            percentage: domain.percentage?.toString() || '0.00'
+          });
+        }
+      }
+
+      // Update top email clients
+      if (stats.topEmailClients) {
+        // Clear existing email client stats
+        await db.delete(emailClientStats);
+        
+        // Insert new email client stats
+        for (const client of stats.topEmailClients) {
+          await db.insert(emailClientStats).values({
+            client: client.client,
+            count: client.count || 0,
+            percentage: client.percentage?.toString() || '0.00'
+          });
+        }
+      }
+
+      // Update monthly growth
+      if (stats.monthlyGrowth) {
+        // Clear existing growth data
+        await db.delete(subscriberGrowth);
+        
+        // Insert new growth data
+        for (const growth of stats.monthlyGrowth) {
+          const date = new Date(`${growth.month} 1, ${growth.year}`);
+          await db.insert(subscriberGrowth).values({
+            date: date.toISOString(),
+            count: growth.value || 0
+          });
+        }
+      }
+
+      // Return updated stats
+      return await this.getSubscriberStats();
+    } catch (error) {
+      console.error('Error updating subscriber stats:', error);
+      throw error;
+    }
   }
 
   // Subscriber Activity
@@ -387,6 +604,126 @@ export class DatabaseStorage implements IStorage {
       .values(history)
       .returning();
     return newHistory;
+  }
+
+  // Forms
+  async getForms(limit = 50, offset = 0): Promise<Form[]> {
+    return await db.select().from(forms)
+      .orderBy(desc(forms.createdAt))
+      .limit(limit)
+      .offset(offset);
+  }
+
+  async getForm(id: string): Promise<Form | undefined> {
+    const [form] = await db.select().from(forms).where(eq(forms.id, id));
+    return form || undefined;
+  }
+
+  async createForm(form: InsertForm): Promise<Form> {
+    const [newForm] = await db
+      .insert(forms)
+      .values(form)
+      .returning();
+    return newForm;
+  }
+
+  async updateForm(id: string, form: Partial<InsertForm>): Promise<Form | undefined> {
+    const [updated] = await db
+      .update(forms)
+      .set(form)
+      .where(eq(forms.id, id))
+      .returning();
+    return updated || undefined;
+  }
+
+  async deleteForm(id: string): Promise<boolean> {
+    const result = await db.delete(forms).where(eq(forms.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  async getFormCount(): Promise<number> {
+    const [result] = await db.select({ count: sql<number>`count(*)` }).from(forms);
+    return result.count;
+  }
+
+  // Sites
+  async getSites(limit = 50, offset = 0): Promise<Site[]> {
+    return await db.select().from(sites)
+      .orderBy(desc(sites.createdAt))
+      .limit(limit)
+      .offset(offset);
+  }
+
+  async getSite(id: string): Promise<Site | undefined> {
+    const [site] = await db.select().from(sites).where(eq(sites.id, id));
+    return site || undefined;
+  }
+
+  async createSite(site: InsertSite): Promise<Site> {
+    const [newSite] = await db
+      .insert(sites)
+      .values(site)
+      .returning();
+    return newSite;
+  }
+
+  async updateSite(id: string, site: Partial<InsertSite>): Promise<Site | undefined> {
+    const [updated] = await db
+      .update(sites)
+      .set(site)
+      .where(eq(sites.id, id))
+      .returning();
+    return updated || undefined;
+  }
+
+  async deleteSite(id: string): Promise<boolean> {
+    const result = await db.delete(sites).where(eq(sites.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  async getSiteCount(): Promise<number> {
+    const [result] = await db.select({ count: sql<number>`count(*)` }).from(sites);
+    return result.count;
+  }
+
+  // Automations
+  async getAutomations(limit = 50, offset = 0): Promise<Automation[]> {
+    return await db.select().from(automations)
+      .orderBy(desc(automations.createdAt))
+      .limit(limit)
+      .offset(offset);
+  }
+
+  async getAutomation(id: string): Promise<Automation | undefined> {
+    const [automation] = await db.select().from(automations).where(eq(automations.id, id));
+    return automation || undefined;
+  }
+
+  async createAutomation(automation: InsertAutomation): Promise<Automation> {
+    const [newAutomation] = await db
+      .insert(automations)
+      .values(automation)
+      .returning();
+    return newAutomation;
+  }
+
+  async updateAutomation(id: string, automation: Partial<InsertAutomation>): Promise<Automation | undefined> {
+    const [updated] = await db
+      .update(automations)
+      .set(automation)
+      .where(eq(automations.id, id))
+      .returning();
+    return updated || undefined;
+  }
+
+  async deleteAutomation(id: string): Promise<boolean> {
+    const result = await db.delete(automations).where(eq(automations.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  async getAutomationCount(): Promise<number> {
+    const [result] = await db.select({ count: sql<number>`count(*)` }).from(automations);
+    return result.count;
   }
 }
 

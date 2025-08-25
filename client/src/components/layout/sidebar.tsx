@@ -86,7 +86,7 @@ export function Sidebar() {
           <SidebarItem 
             title="My templates" 
             icon={<FolderOpen className="w-5 h-5" />}
-            href="/templates"
+            href="/my-templates"
           />
           <SidebarItem 
             title="Admin Panel" 

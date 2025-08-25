@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailerLite Dashboard - Email Marketing Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#09c269',
+                        'brand-dark': '#078c57',
+                        'slate-850': '#1a2b3a',
+                        'slate-950': '#0f172a'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-50 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- @COMPONENT: Sidebar Navigation -->
+        <aside class="flex h-screen w-64 flex-col bg-slate-900 border-r border-slate-800">
+            <!-- Logo Section -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+                <div class="flex items-center">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="mr-3">
+                        <path d="M16 0C7.163 0 0 7.163 0 16s7.163 16 16 16 16-7.163 16-16S24.837 0 16 0z" fill="#09c269"/>
+                        <path d="M23.273 11.636L16 18.909l-7.273-7.273 1.818-1.818L16 15.273l5.455-5.455 1.818 1.818z" fill="#fff"/>
+                    </svg>
+                    <span class="text-xl font-bold text-white">MailerLite</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+                <a href="#dashboard" data-tab="dashboard" class="nav-link flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors bg-brand/10 text-brand border-l-4 border-brand">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12,6 12,12 16,14"/>
+                    </svg>
+                    Dashboard
+                </a>
+
+                <a href="#campaigns" data-tab="campaigns" class="nav-link flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <path d="m4 4 16 0 0 16-16 0z"/>
+                        <path d="m22 6-10 7L2 6"/>
+                    </svg>
+                    Campaigns
+                </a>
+
+                <a href="#subscribers" data-tab="subscribers" class="nav-link flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    Subscribers
+                </a>
+
+                <a href="#forms" data-tab="forms" class="nav-link flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <polygon points="12,2 2,7 12,12 22,7 12,2"/>
+                        <polyline points="2,17 12,22 22,17"/>
+                        <polyline points="2,12 12,17 22,12"/>
+                    </svg>
+                    Forms
+                </a>
+
+                <a href="#automation" data-tab="automation" class="nav-link flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <polyline points="23,4 23,10 17,10"/>
+                        <polyline points="1,20 1,14 7,14"/>
+                        <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                    </svg>
+                    Automation
+                </a>
+
+                <a href="#analytics" data-tab="analytics" class="nav-link flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <path d="M3 3v18h18"/>
+                        <path d="m19 9-5 5-4-4-3 3"/>
+                    </svg>
+                    Analytics
+                </a>
+
+                <!-- Divider -->
+                <div class="pt-4 border-t border-slate-700">
+                    <a href="#settings" data-tab="settings" class="nav-link flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="m12 1 3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/>
+                        </svg>
+                        Settings
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Bottom Section -->
+            <div class="mt-auto p-4 border-t border-slate-700">
+                <div class="bg-blue-900/20 rounded-lg p-3 mb-3">
+                    <div class="flex items-center mb-2">
+                        <svg class="w-4 h-4 mr-2 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="text-xs font-medium text-slate-200">Upgrade Plan</span>
+                    </div>
+                    <p class="text-xs text-slate-300">Unlock advanced features</p>
+                </div>
+            </div>
+        </aside>
+        <!-- @END_COMPONENT: Sidebar Navigation -->
+
+        <!-- Main Content Area -->
+        <div class="flex flex-col flex-1 overflow-hidden">
+            <!-- @COMPONENT: Header -->
+            <header class="flex items-center justify-between h-16 px-6 bg-slate-900 border-b border-slate-800">
+                <div class="flex items-center space-x-3">
+                    <h1 class="text-lg font-semibold text-slate-100" id="page-title">Dashboard</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- Help button -->
+                    <button class="p-2 rounded-md text-slate-400 hover:text-slate-200 hover:bg-slate-800" aria-label="Help">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="m9,9a3,3 0 1,1 6,0c0,2 -3,3 -3,3"/>
+                            <path d="m12,17h.01"/>
+                        </svg>
+                    </button>
+                    <!-- Notifications -->
+                    <button class="relative p-2 rounded-md text-slate-400 hover:text-slate-200 hover:bg-slate-800" aria-label="Notifications">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                            <path d="m13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="absolute top-1 right-1 block w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+                    </button>
+                    <!-- User info -->
+                    <div class="flex items-center space-x-2">
+                        <div class="flex items-center justify-center w-8 h-8 bg-slate-800 rounded-md">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="text-sm leading-tight">
+                            <p class="text-slate-200" data-mock="true">Hammad</p>
+                            <p class="text-slate-500 text-xs">Free plan</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: Header -->
+
+            <!-- @COMPONENT: Main Content -->
+            <main class="flex-1 p-6 overflow-y-auto bg-slate-950">
+                <!-- Dashboard Tab Content -->
+                <div id="dashboard-content" class="tab-content">
+                    <!-- Welcome Section -->
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-slate-100 mb-2">Welcome back!</h2>
+                        <p class="text-slate-400">Here's what's happening with your email marketing.</p>
+                    </div>
+
+                    <!-- Key Metrics Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6 hover:border-slate-600 transition-colors">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="p-2 bg-brand/10 rounded-lg">
+                                    <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs text-slate-500">+12% from last month</span>
+                            </div>
+                            <p class="text-2xl font-bold text-slate-100" data-bind="metrics.totalSubscribers">2,847</p>
+                            <p class="text-sm text-slate-400">Total Subscribers</p>
+                        </div>
+
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6 hover:border-slate-600 transition-colors">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="p-2 bg-blue-500/10 rounded-lg">
+                                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path d="m4 4 16 0 0 16-16 0z"/>
+                                        <path d="m22 6-10 7L2 6"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs text-slate-500">+8% from last month</span>
+                            </div>
+                            <p class="text-2xl font-bold text-slate-100" data-bind="metrics.campaignsSent">24</p>
+                            <p class="text-sm text-slate-400">Campaigns Sent</p>
+                        </div>
+
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6 hover:border-slate-600 transition-colors">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="p-2 bg-orange-500/10 rounded-lg">
+                                    <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs text-slate-500">+15% from last month</span>
+                            </div>
+                            <p class="text-2xl font-bold text-slate-100" data-bind="metrics.openRate">24.8%</p>
+                            <p class="text-sm text-slate-400">Average Open Rate</p>
+                        </div>
+
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6 hover:border-slate-600 transition-colors">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="p-2 bg-purple-500/10 rounded-lg">
+                                    <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                        <polyline points="9,22 9,12 15,12 15,22"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs text-slate-500">+5% from last month</span>
+                            </div>
+                            <p class="text-2xl font-bold text-slate-100" data-bind="metrics.clickRate">3.2%</p>
+                            <p class="text-sm text-slate-400">Average Click Rate</p>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <!-- Growth Chart -->
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold text-slate-100 mb-4">Subscriber Growth</h3>
+                            <div class="h-64">
+                                <canvas id="growthChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Performance Chart -->
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold text-slate-100 mb-4">Campaign Performance</h3>
+                            <div class="h-64">
+                                <canvas id="performanceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold text-slate-100">Recent Campaigns</h3>
+                            <button class="text-brand hover:text-brand-dark text-sm font-medium">View All</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="text-slate-400 border-b border-slate-700">
+                                    <tr>
+                                        <th class="text-left py-3">Campaign</th>
+                                        <th class="text-left py-3">Sent</th>
+                                        <th class="text-left py-3">Opens</th>
+                                        <th class="text-left py-3">Clicks</th>
+                                        <th class="text-left py-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- @MAP: campaigns.map(campaign => ( -->
+                                    <tr class="border-t border-slate-700 hover:bg-slate-800/50">
+                                        <td class="py-3">
+                                            <div>
+                                                <p class="font-medium text-slate-200" data-mock="true">Holiday Sale Newsletter</p>
+                                                <p class="text-xs text-slate-500" data-mock="true">Sent 2 hours ago</p>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 text-slate-300" data-mock="true">1,247</td>
+                                        <td class="py-3 text-slate-300" data-mock="true">312 (25.0%)</td>
+                                        <td class="py-3 text-slate-300" data-mock="true">45 (3.6%)</td>
+                                        <td class="py-3">
+                                            <span class="px-2 py-1 text-xs font-medium bg-brand/10 text-brand rounded-full">Sent</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-t border-slate-700 hover:bg-slate-800/50">
+                                        <td class="py-3">
+                                            <div>
+                                                <p class="font-medium text-slate-200" data-mock="true">Weekly Update #47</p>
+                                                <p class="text-xs text-slate-500" data-mock="true">Sent 1 day ago</p>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 text-slate-300" data-mock="true">2,134</td>
+                                        <td class="py-3 text-slate-300" data-mock="true">489 (22.9%)</td>
+                                        <td class="py-3 text-slate-300" data-mock="true">67 (3.1%)</td>
+                                        <td class="py-3">
+                                            <span class="px-2 py-1 text-xs font-medium bg-brand/10 text-brand rounded-full">Sent</span>
+                                        </td>
+                                    </tr>
+                                    <!-- @END_MAP )) -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campaigns Tab Content -->
+                <div id="campaigns-content" class="tab-content hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-100">Campaigns</h2>
+                            <p class="text-slate-400">Create and manage your email campaigns</p>
+                        </div>
+                        <button class="px-4 py-2 bg-brand text-black text-sm font-medium rounded-lg hover:bg-brand-dark transition-colors" data-event="click:createCampaign">
+                            Create Campaign
+                        </button>
+                    </div>
+
+                    <!-- Campaign Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-medium text-slate-400">Total Campaigns</h3>
+                                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="m4 4 16 0 0 16-16 0z"/>
+                                    <path d="m22 6-10 7L2 6"/>
+                                </svg>
+                            </div>
+                            <p class="text-3xl font-bold text-slate-100" data-bind="campaignStats.total">45</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-medium text-slate-400">This Month</h3>
+                                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 2v4"/>
+                                    <path d="M16 2v4"/>
+                                    <rect width="18" height="18" x="3" y="4" rx="2"/>
+                                    <path d="M3 10h18"/>
+                                </svg>
+                            </div>
+                            <p class="text-3xl font-bold text-slate-100" data-bind="campaignStats.thisMonth">8</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-medium text-slate-400">Draft</h3>
+                                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                </svg>
+                            </div>
+                            <p class="text-3xl font-bold text-slate-100" data-bind="campaignStats.drafts">3</p>
+                        </div>
+                    </div>
+
+                    <!-- Campaigns Table -->
+                    <div class="bg-slate-900 border border-slate-700 rounded-lg overflow-hidden">
+                        <div class="p-6 border-b border-slate-700">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-3 sm:space-y-0">
+                                <div class="flex items-center space-x-3">
+                                    <input type="text" placeholder="Search campaigns..." class="w-64 bg-slate-800 border border-slate-600 text-slate-200 text-sm py-2 px-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent">
+                                    <select class="bg-slate-800 border border-slate-600 text-slate-200 text-sm py-2 px-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand">
+                                        <option>All campaigns</option>
+                                        <option>Sent</option>
+                                        <option>Draft</option>
+                                        <option>Scheduled</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-slate-800 text-slate-400">
+                                    <tr>
+                                        <th class="text-left py-3 px-6">Campaign</th>
+                                        <th class="text-left py-3 px-6">Recipients</th>
+                                        <th class="text-left py-3 px-6">Opens</th>
+                                        <th class="text-left py-3 px-6">Clicks</th>
+                                        <th class="text-left py-3 px-6">Status</th>
+                                        <th class="text-left py-3 px-6">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- @MAP: campaigns.map(campaign => ( -->
+                                    <tr class="border-t border-slate-700 hover:bg-slate-800/50">
+                                        <td class="py-4 px-6">
+                                            <div>
+                                                <p class="font-medium text-slate-200" data-mock="true">🎄 Holiday Sale - Up to 50% Off!</p>
+                                                <p class="text-xs text-slate-500" data-mock="true">Created Dec 15, 2024</p>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-6 text-slate-300" data-mock="true">2,847</td>
+                                        <td class="py-4 px-6 text-slate-300" data-mock="true">712 (25.0%)</td>
+                                        <td class="py-4 px-6 text-slate-300" data-mock="true">89 (3.1%)</td>
+                                        <td class="py-4 px-6">
+                                            <span class="px-2 py-1 text-xs font-medium bg-brand/10 text-brand rounded-full">Sent</span>
+                                        </td>
+                                        <td class="py-4 px-6">
+                                            <div class="flex items-center space-x-2">
+                                                <button class="text-slate-400 hover:text-slate-200" title="View Report">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path d="M3 3v18h18"/>
+                                                        <path d="m19 9-5 5-4-4-3 3"/>
+                                                    </svg>
+                                                </button>
+                                                <button class="text-slate-400 hover:text-slate-200" title="Duplicate">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                                        <path d="m4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- @END_MAP )) -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subscribers Tab Content -->
+                <div id="subscribers-content" class="tab-content hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-100">Subscribers</h2>
+                            <p class="text-slate-400">Manage your email subscribers and segments</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button class="px-4 py-2 bg-slate-800 text-slate-200 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors">
+                                Import Subscribers
+                            </button>
+                            <button class="px-4 py-2 bg-brand text-black text-sm font-medium rounded-lg hover:bg-brand-dark transition-colors">
+                                Add Subscriber
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Subscriber Tabs -->
+                    <div class="border-b border-slate-700 mb-6">
+                        <nav class="flex space-x-8 overflow-x-auto">
+                            <button class="subscriber-tab px-1 py-3 text-sm font-medium text-brand border-b-2 border-brand whitespace-nowrap" data-tab="all">
+                                All Subscribers
+                            </button>
+                            <button class="subscriber-tab px-1 py-3 text-sm font-medium text-slate-400 hover:text-slate-200 whitespace-nowrap" data-tab="segments">
+                                Segments
+                            </button>
+                            <button class="subscriber-tab px-1 py-3 text-sm font-medium text-slate-400 hover:text-slate-200 whitespace-nowrap" data-tab="groups">
+                                Groups
+                            </button>
+                            <button class="subscriber-tab px-1 py-3 text-sm font-medium text-slate-400 hover:text-slate-200 whitespace-nowrap" data-tab="fields">
+                                Fields
+                            </button>
+                        </nav>
+                    </div>
+
+                    <!-- Subscriber Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-4">
+                            <p class="text-2xl font-bold text-slate-100" data-bind="subscriberStats.active">2,847</p>
+                            <p class="text-sm text-slate-400">Active</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-4">
+                            <p class="text-2xl font-bold text-slate-100" data-bind="subscriberStats.unsubscribed">156</p>
+                            <p class="text-sm text-slate-400">Unsubscribed</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-4">
+                            <p class="text-2xl font-bold text-slate-100" data-bind="subscriberStats.bounced">23</p>
+                            <p class="text-sm text-slate-400">Bounced</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-4">
+                            <p class="text-2xl font-bold text-slate-100" data-bind="subscriberStats.thisMonth">89</p>
+                            <p class="text-sm text-slate-400">Added This Month</p>
+                        </div>
+                    </div>
+
+                    <!-- Subscribers Table -->
+                    <div class="bg-slate-900 border border-slate-700 rounded-lg overflow-hidden">
+                        <div class="p-6 border-b border-slate-700">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-3 sm:space-y-0">
+                                <div class="flex items-center space-x-3">
+                                    <input type="text" placeholder="Search by email or name..." class="w-64 bg-slate-800 border border-slate-600 text-slate-200 text-sm py-2 px-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent">
+                                    <select class="bg-slate-800 border border-slate-600 text-slate-200 text-sm py-2 px-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand">
+                                        <option>All subscribers</option>
+                                        <option>Active</option>
+                                        <option>Unsubscribed</option>
+                                        <option>Bounced</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-slate-800 text-slate-400">
+                                    <tr>
+                                        <th class="text-left py-3 px-6">
+                                            <input type="checkbox" class="rounded border-slate-600 bg-slate-700">
+                                        </th>
+                                        <th class="text-left py-3 px-6">Subscriber</th>
+                                        <th class="text-left py-3 px-6">Status</th>
+                                        <th class="text-left py-3 px-6">Subscribed</th>
+                                        <th class="text-left py-3 px-6">Source</th>
+                                        <th class="text-left py-3 px-6">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- @MAP: subscribers.map(subscriber => ( -->
+                                    <tr class="border-t border-slate-700 hover:bg-slate-800/50">
+                                        <td class="py-4 px-6">
+                                            <input type="checkbox" class="rounded border-slate-600 bg-slate-700">
+                                        </td>
+                                        <td class="py-4 px-6">
+                                            <div>
+                                                <p class="font-medium text-slate-200" data-mock="true">john.doe@example.com</p>
+                                                <p class="text-xs text-slate-500" data-mock="true">John Doe</p>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-6">
+                                            <span class="px-2 py-1 text-xs font-medium bg-brand/10 text-brand rounded-full">Active</span>
+                                        </td>
+                                        <td class="py-4 px-6 text-slate-300" data-mock="true">Dec 10, 2024</td>
+                                        <td class="py-4 px-6 text-slate-300" data-mock="true">Website</td>
+                                        <td class="py-4 px-6">
+                                            <button class="text-slate-400 hover:text-slate-200" title="Edit">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                    <path d="m18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/>
+                                                </svg>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <!-- @END_MAP )) -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Forms Tab Content -->
+                <div id="forms-content" class="tab-content hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-100">Forms</h2>
+                            <p class="text-slate-400">Create signup forms to grow your subscriber list</p>
+                        </div>
+                        <button class="px-4 py-2 bg-brand text-black text-sm font-medium rounded-lg hover:bg-brand-dark transition-colors">
+                            Create Form
+                        </button>
+                    </div>
+
+                    <!-- Form Types -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6 cursor-pointer hover:border-brand transition-colors">
+                            <div class="w-12 h-12 bg-brand/10 rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <rect width="18" height="18" x="3" y="3" rx="2"/>
+                                    <path d="m9 9 2 2 4-4"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-100 mb-2">Embedded Form</h3>
+                            <p class="text-slate-400 text-sm">Add a signup form directly to your website</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6 cursor-pointer hover:border-brand transition-colors">
+                            <div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 2v4"/>
+                                    <path d="M16 2v4"/>
+                                    <rect width="18" height="18" x="3" y="4" rx="2"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-100 mb-2">Pop-up Form</h3>
+                            <p class="text-slate-400 text-sm">Display a popup to capture visitor attention</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6 cursor-pointer hover:border-brand transition-colors">
+                            <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-100 mb-2">Landing Page</h3>
+                            <p class="text-slate-400 text-sm">Create a dedicated signup landing page</p>
+                        </div>
+                    </div>
+
+                    <!-- Forms List -->
+                    <div class="bg-slate-900 border border-slate-700 rounded-lg overflow-hidden">
+                        <div class="p-6 border-b border-slate-700">
+                            <h3 class="text-lg font-semibold text-slate-100">Your Forms</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-slate-800 text-slate-400">
+                                    <tr>
+                                        <th class="text-left py-3 px-6">Form</th>
+                                        <th class="text-left py-3 px-6">Type</th>
+                                        <th class="text-left py-3 px-6">Signups</th>
+                                        <th class="text-left py-3 px-6">Conversion</th>
+                                        <th class="text-left py-3 px-6">Status</th>
+                                        <th class="text-left py-3 px-6">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-t border-slate-700 hover:bg-slate-800/50">
+                                        <td class="py-4 px-6">
+                                            <div>
+                                                <p class="font-medium text-slate-200" data-mock="true">Newsletter Signup</p>
+                                                <p class="text-xs text-slate-500" data-mock="true">Created Dec 5, 2024</p>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-6">
+                                            <span class="px-2 py-1 text-xs font-medium bg-brand/10 text-brand rounded-full">Embedded</span>
+                                        </td>
+                                        <td class="py-4 px-6 text-slate-300" data-mock="true">156</td>
+                                        <td class="py-4 px-6 text-slate-300" data-mock="true">8.2%</td>
+                                        <td class="py-4 px-6">
+                                            <span class="px-2 py-1 text-xs font-medium bg-brand/10 text-brand rounded-full">Active</span>
+                                        </td>
+                                        <td class="py-4 px-6">
+                                            <div class="flex items-center space-x-2">
+                                                <button class="text-slate-400 hover:text-slate-200" title="Edit">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                        <path d="m18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/>
+                                                    </svg>
+                                                </button>
+                                                <button class="text-slate-400 hover:text-slate-200" title="Preview">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path d="m1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                                        <circle cx="12" cy="12" r="3"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Automation Tab Content -->
+                <div id="automation-content" class="tab-content hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-100">Automation</h2>
+                            <p class="text-slate-400">Set up automated email sequences and workflows</p>
+                        </div>
+                        <button class="px-4 py-2 bg-brand text-black text-sm font-medium rounded-lg hover:bg-brand-dark transition-colors">
+                            Create Automation
+                        </button>
+                    </div>
+
+                    <!-- Automation Templates -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6 cursor-pointer hover:border-brand transition-colors">
+                            <div class="w-12 h-12 bg-brand/10 rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-100 mb-2">Welcome Series</h3>
+                            <p class="text-slate-400 text-sm">Onboard new subscribers with a welcome sequence</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6 cursor-pointer hover:border-brand transition-colors">
+                            <div class="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                    <line x1="3" y1="6" x2="21" y2="6"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-100 mb-2">Abandoned Cart</h3>
+                            <p class="text-slate-400 text-sm">Recover lost sales with cart abandonment emails</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6 cursor-pointer hover:border-brand transition-colors">
+                            <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 2v4"/>
+                                    <path d="M16 2v4"/>
+                                    <rect width="18" height="18" x="3" y="4" rx="2"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-100 mb-2">Birthday Campaign</h3>
+                            <p class="text-slate-400 text-sm">Send personalized birthday messages</p>
+                        </div>
+                    </div>
+
+                    <!-- Active Automations -->
+                    <div class="bg-slate-900 border border-slate-700 rounded-lg overflow-hidden">
+                        <div class="p-6 border-b border-slate-700">
+                            <h3 class="text-lg font-semibold text-slate-100">Active Automations</h3>
+                        </div>
+                        <div class="p-6 text-center">
+                            <svg class="w-16 h-16 text-slate-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <polyline points="23,4 23,10 17,10"/>
+                                <polyline points="1,20 1,14 7,14"/>
+                                <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                            </svg>
+                            <p class="text-slate-400 text-lg">No automations yet</p>
+                            <p class="text-slate-500 text-sm mt-2">Create your first automation to start engaging with subscribers automatically</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab Content -->
+                <div id="analytics-content" class="tab-content hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-slate-100 mb-2">Analytics</h2>
+                        <p class="text-slate-400">Track your email marketing performance and insights</p>
+                    </div>
+
+                    <!-- Time Period Selector -->
+                    <div class="flex items-center space-x-4 mb-8">
+                        <select class="bg-slate-800 border border-slate-600 text-slate-200 text-sm py-2 px-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand">
+                            <option>Last 30 days</option>
+                            <option>Last 7 days</option>
+                            <option>Last 90 days</option>
+                            <option>This year</option>
+                        </select>
+                        <button class="px-4 py-2 bg-slate-800 text-slate-200 text-sm rounded-lg hover:bg-slate-700">
+                            Export Report
+                        </button>
+                    </div>
+
+                    <!-- Analytics Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-medium text-slate-400">Total Opens</h3>
+                                <span class="text-xs text-brand">+23%</span>
+                            </div>
+                            <p class="text-3xl font-bold text-slate-100" data-bind="analytics.totalOpens">15,247</p>
+                            <p class="text-sm text-slate-500">vs previous period</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-medium text-slate-400">Total Clicks</h3>
+                                <span class="text-xs text-brand">+15%</span>
+                            </div>
+                            <p class="text-3xl font-bold text-slate-100" data-bind="analytics.totalClicks">2,431</p>
+                            <p class="text-sm text-slate-500">vs previous period</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-medium text-slate-400">Avg Open Rate</h3>
+                                <span class="text-xs text-red-400">-2%</span>
+                            </div>
+                            <p class="text-3xl font-bold text-slate-100" data-bind="analytics.avgOpenRate">24.8%</p>
+                            <p class="text-sm text-slate-500">vs previous period</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-medium text-slate-400">Avg Click Rate</h3>
+                                <span class="text-xs text-brand">+8%</span>
+                            </div>
+                            <p class="text-3xl font-bold text-slate-100" data-bind="analytics.avgClickRate">3.2%</p>
+                            <p class="text-sm text-slate-500">vs previous period</p>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Charts -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold text-slate-100 mb-4">Email Performance Trends</h3>
+                            <div class="h-80">
+                                <canvas id="performanceTrendChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold text-slate-100 mb-4">Top Performing Campaigns</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-3 bg-slate-800 rounded-lg">
+                                    <div>
+                                        <p class="font-medium text-slate-200" data-mock="true">Holiday Sale Newsletter</p>
+                                        <p class="text-xs text-slate-500" data-mock="true">Dec 15, 2024</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-medium text-slate-200" data-mock="true">32.1%</p>
+                                        <p class="text-xs text-slate-500">Open Rate</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-slate-800 rounded-lg">
+                                    <div>
+                                        <p class="font-medium text-slate-200" data-mock="true">Weekly Update #47</p>
+                                        <p class="text-xs text-slate-500" data-mock="true">Dec 12, 2024</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-medium text-slate-200" data-mock="true">28.7%</p>
+                                        <p class="text-xs text-slate-500">Open Rate</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab Content -->
+                <div id="settings-content" class="tab-content hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-slate-100 mb-2">Account Settings</h2>
+                        <p class="text-slate-400">Manage your account preferences and configurations</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Settings Navigation -->
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                            <nav class="space-y-2">
+                                <a href="#" class="block px-3 py-2 text-sm font-medium text-brand bg-brand/10 rounded-lg">General</a>
+                                <a href="#" class="block px-3 py-2 text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg">Billing</a>
+                                <a href="#" class="block px-3 py-2 text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg">Integrations</a>
+                                <a href="#" class="block px-3 py-2 text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg">API Keys</a>
+                                <a href="#" class="block px-3 py-2 text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg">Security</a>
+                            </nav>
+                        </div>
+
+                        <!-- Settings Content -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <!-- Account Information -->
+                            <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                                <h3 class="text-lg font-semibold text-slate-100 mb-4">Account Information</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-400 mb-2">Full Name</label>
+                                        <input type="text" value="Hammad" data-mock="true" class="w-full bg-slate-800 border border-slate-600 text-slate-200 text-sm py-2 px-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-400 mb-2">Email Address</label>
+                                        <input type="email" value="hammad@example.com" data-mock="true" class="w-full bg-slate-800 border border-slate-600 text-slate-200 text-sm py-2 px-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent">
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <button class="px-4 py-2 bg-brand text-black text-sm font-medium rounded-lg hover:bg-brand-dark transition-colors">
+                                        Save Changes
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Plan Information -->
+                            <div class="bg-slate-900 border border-slate-700 rounded-lg p-6">
+                                <h3 class="text-lg font-semibold text-slate-100 mb-4">Current Plan</h3>
+                                <div class="flex items-center justify-between p-4 bg-slate-800 rounded-lg">
+                                    <div>
+                                        <p class="font-medium text-slate-200">Free Plan</p>
+                                        <p class="text-sm text-slate-400">Up to 1,000 subscribers</p>
+                                    </div>
+                                    <button class="px-4 py-2 bg-brand text-black text-sm font-medium rounded-lg hover:bg-brand-dark transition-colors">
+                                        Upgrade
+                                    </button>
+                                </div>
+                                <div class="mt-4 text-sm text-slate-400">
+                                    <p>• 1,000 email sends per month</p>
+                                    <p>• Basic templates</p>
+                                    <p>• Email support</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <!-- @END_COMPONENT: Main Content -->
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Tab switching functionality
+            const navLinks = document.querySelectorAll('.nav-link');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const pageTitle = document.getElementById('page-title');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Remove active classes
+                    navLinks.forEach(l => {
+                        l.classList.remove('bg-brand/10', 'text-brand', 'border-l-4', 'border-brand');
+                        l.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+                    });
+                    
+                    // Add active classes to clicked link
+                    this.classList.add('bg-brand/10', 'text-brand', 'border-l-4', 'border-brand');
+                    this.classList.remove('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+                    
+                    // Hide all tab contents
+                    tabContents.forEach(content => content.classList.add('hidden'));
+                    
+                    // Show target tab content
+                    const targetContent = document.getElementById(`${targetTab}-content`);
+                    if (targetContent) {
+                        targetContent.classList.remove('hidden');
+                    }
+                    
+                    // Update page title
+                    const titles = {
+                        dashboard: 'Dashboard',
+                        campaigns: 'Campaigns',
+                        subscribers: 'Subscribers',
+                        forms: 'Forms',
+                        automation: 'Automation',
+                        analytics: 'Analytics',
+                        settings: 'Account Settings'
+                    };
+                    pageTitle.textContent = titles[targetTab] || 'Dashboard';
+                });
+            });
+
+            // Initialize charts
+            function initializeCharts() {
+                // Growth Chart
+                const growthCtx = document.getElementById('growthChart');
+                if (growthCtx) {
+                    new Chart(growthCtx, {
+                        type: 'line',
+                        data: {
+                            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                            datasets: [{
+                                label: 'Subscribers',
+                                data: [1200, 1450, 1650, 1850, 2100, 2847],
+                                borderColor: '#09c269',
+                                backgroundColor: 'rgba(9, 194, 105, 0.1)',
+                                fill: true,
+                                tension: 0.4
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    display: false
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: {
+                                        color: '#374151'
+                                    },
+                                    ticks: {
+                                        color: '#9CA3AF'
+                                    }
+                                },
+                                x: {
+                                    grid: {
+                                        color: '#374151'
+                                    },
+                                    ticks: {
+                                        color: '#9CA3AF'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Performance Chart
+                const performanceCtx = document.getElementById('performanceChart');
+                if (performanceCtx) {
+                    new Chart(performanceCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                            datasets: [
+                                {
+                                    label: 'Open Rate',
+                                    data: [22.5, 26.1, 24.8, 28.3],
+                                    backgroundColor: '#09c269'
+                                },
+                                {
+                                    label: 'Click Rate',
+                                    data: [2.8, 3.4, 3.2, 3.7],
+                                    backgroundColor: '#3B82F6'
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    labels: {
+                                        color: '#9CA3AF'
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: {
+                                        color: '#374151'
+                                    },
+                                    ticks: {
+                                        color: '#9CA3AF'
+                                    }
+                                },
+                                x: {
+                                    grid: {
+                                        color: '#374151'
+                                    },
+                                    ticks: {
+                                        color: '#9CA3AF'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Performance Trend Chart (Analytics)
+                const trendCtx = document.getElementById('performanceTrendChart');
+                if (trendCtx) {
+                    new Chart(trendCtx, {
+                        type: 'line',
+                        data: {
+                            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                            datasets: [
+                                {
+                                    label: 'Opens',
+                                    data: [3200, 3800, 3600, 4100],
+                                    borderColor: '#09c269',
+                                    tension: 0.4
+                                },
+                                {
+                                    label: 'Clicks',
+                                    data: [450, 520, 480, 580],
+                                    borderColor: '#3B82F6',
+                                    tension: 0.4
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    labels: {
+                                        color: '#9CA3AF'
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: {
+                                        color: '#374151'
+                                    },
+                                    ticks: {
+                                        color: '#9CA3AF'
+                                    }
+                                },
+                                x: {
+                                    grid: {
+                                        color: '#374151'
+                                    },
+                                    ticks: {
+                                        color: '#9CA3AF'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            // Initialize charts when DOM is loaded
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeCharts);
+            } else {
+                initializeCharts();
+            }
+
+            // Subscriber tab functionality
+            const subscriberTabs = document.querySelectorAll('.subscriber-tab');
+            subscriberTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    subscriberTabs.forEach(t => {
+                        t.classList.remove('text-brand', 'border-b-2', 'border-brand');
+                        t.classList.add('text-slate-400', 'hover:text-slate-200');
+                    });
+                    this.classList.add('text-brand', 'border-b-2', 'border-brand');
+                    this.classList.remove('text-slate-400', 'hover:text-slate-200');
+                });
+            });
+
+            // TODO: Implement business logic, API calls, and state management
+            // TODO: Add form validation and submission handlers
+            // TODO: Implement real-time data updates
+            // TODO: Add error handling and loading states
+        })();
+    </script>
+</body>
+</html>

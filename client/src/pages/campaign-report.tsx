@@ -34,8 +34,33 @@ export default function CampaignReportPage() {
   });
 
   // Fetch campaign-specific reports data for pie chart
-  const { data: campaignReportData } = useQuery({
+  const { data: campaignReportData } = useQuery<{
+    desktopPercentage: number;
+    mobilePercentage: number;
+    webmailPercentage: number;
+  }>({
     queryKey: [`/api/campaigns/${id}/reports`],
+  });
+
+  // Fetch subscriber activity data for this campaign
+  const { data: subscriberActivityData = [] } = useQuery<Array<{
+    email: string;
+    opens: number;
+    clicks: number;
+  }>>({
+    queryKey: ["/api/campaigns", id, "subscriber-activity"],
+    enabled: !!id,
+  });
+
+  // Fetch link activity data for this campaign
+  const { data: linkActivityData = [] } = useQuery<Array<{
+    label: string;
+    url: string;
+    uniqueClicks: number;
+    totalClicks: number;
+  }>>({
+    queryKey: ["/api/campaigns", id, "link-activity"],
+    enabled: !!id,
   });
 
   if (isLoading) {
@@ -123,9 +148,9 @@ export default function CampaignReportPage() {
                   <div className="text-slate-500 flex items-center gap-1">
                     <span>Spam complaints</span>
                     <span className="text-[10px]">👤</span>
-                    <span>1</span>
+                    <span>{t.spamComplaints || 0}</span>
                   </div>
-                  <span className="font-medium">0.01%</span>
+                  <span className="font-medium">{t.spamComplaintsPct || 0}%</span>
                 </div>
                 <div className="flex justify-between items-center border-b border-gray-100 pb-2">
                   <div className="text-slate-500 flex items-center gap-1">
@@ -140,17 +165,17 @@ export default function CampaignReportPage() {
                   <div className="text-slate-500 flex items-center gap-1">
                     <span>Forwarded</span>
                     <span className="text-[10px]">👤</span>
-                    <span>0</span>
+                    <span>{t.forwarded || 0}</span>
                   </div>
-                  <span className="font-medium">0%</span>
+                  <span className="font-medium">{t.forwardedPct || 0}%</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <div className="text-slate-500 flex items-center gap-1">
                     <span>Social interactions</span>
                     <span className="text-[10px]">👤</span>
-                    <span>0</span>
+                    <span>{t.socialInteractions || 0}</span>
                   </div>
-                  <span className="font-medium">0%</span>
+                  <span className="font-medium">{t.socialPct || 0}%</span>
                 </div>
               </div>
             </div>
@@ -198,7 +223,12 @@ export default function CampaignReportPage() {
                 </Button>
               </div>
               <div className="mt-3">
-                <LinkActivityTable rows={report.links} />
+                <LinkActivityTable rows={linkActivityData.length > 0 ? linkActivityData.map(item => ({
+                  label: item.label,
+                  url: item.url,
+                  uniqueClicks: item.uniqueClicks,
+                  totalClicks: item.totalClicks
+                })) : report.links} />
               </div>
             </div>
 
@@ -221,15 +251,15 @@ export default function CampaignReportPage() {
               <div className="divide-y text-sm">
                 <div className="grid grid-cols-12 px-4 py-3">
                   <div className="col-span-12 md:col-span-3 text-gray-500">Subject</div>
-                  <div className="col-span-12 md:col-span-9 text-gray-900">🏠 Planning a Home Renovation? Don't Start Without This!</div>
+                  <div className="col-span-12 md:col-span-9 text-gray-900">{report.emailDetails?.subject || "🏠 Planning a Home Renovation? Don't Start Without This!"}</div>
                 </div>
                 <div className="grid grid-cols-12 px-4 py-3">
                   <div className="col-span-12 md:col-span-3 text-gray-500">Sender</div>
-                  <div className="col-span-12 md:col-span-9 text-gray-900">Great daily Blog (newsletter@greatdailyblog.com)</div>
+                  <div className="col-span-12 md:col-span-9 text-gray-900">{report.emailDetails?.sender || "Great daily Blog (newsletter@greatdailyblog.com)"}</div>
                 </div>
                 <div className="grid grid-cols-12 px-4 py-3">
                   <div className="col-span-12 md:col-span-3 text-gray-500">Language</div>
-                  <div className="col-span-12 md:col-span-9 text-gray-900">English</div>
+                  <div className="col-span-12 md:col-span-9 text-gray-900">{report.emailDetails?.language || "English"}</div>
                 </div>
               </div>
             </div>
@@ -272,72 +302,101 @@ export default function CampaignReportPage() {
               </a>
             </div>
 
+
+
             {/* Email Preview */}
             <div className="rounded-lg border border-gray-200 overflow-hidden bg-black">
-              <div className="w-full bg-black text-white p-8 min-h-[800px] flex flex-col items-center">
-                {/* Header */}
-                <div className="text-center mb-8">
-                  <div className="text-orange-500 text-2xl font-bold mb-2">Great Daily Blog</div>
-                  <div className="text-sm text-gray-400">HOME RENOVATION</div>
+              {report.templateImageUrl ? (
+                // Show uploaded template image
+                <div className="w-full bg-white">
+                  <img 
+                    src={report.templateImageUrl} 
+                    alt="Email Template" 
+                    className="w-full h-auto"
+                  />
                 </div>
+              ) : (
+                // Show default content when no template image
+                <div className="w-full bg-black text-white p-8 min-h-[800px] flex flex-col items-center">
+                  {/* Header */}
+                  <div className="text-center mb-8">
+                    <div className="text-orange-500 text-2xl font-bold mb-2">Great Daily Blog</div>
+                    <div className="text-sm text-gray-400">HOME RENOVATION</div>
+                  </div>
 
-                {/* Main Content */}
-                <div className="max-w-md text-center">
-                  <div className="mb-6">
-                    <div className="w-48 h-32 bg-gray-600 rounded mx-auto mb-4 flex items-center justify-center">
-                      <span className="text-gray-400">🔨 Construction Tools</span>
+                  {/* Main Content */}
+                  <div className="max-w-md text-center">
+                    <div className="mb-6">
+                      <div className="w-48 h-32 bg-gray-600 rounded mx-auto mb-4 flex items-center justify-center">
+                        <span className="text-gray-400">🔨 Construction Tools</span>
+                      </div>
+                    </div>
+                    
+                    <h1 className="text-xl font-bold mb-4">
+                      Renovating? Avoid costly mistakes with these expert tips! 🏠 ✨
+                    </h1>
+                    
+                    <p className="text-gray-300 text-sm mb-6">
+                      A successful home renovation isn't just about picking colors and materials—it's about careful planning and smart decision-making to avoid costly mistakes.
+                    </p>
+                    
+                    <div className="text-left text-sm text-gray-300 mb-6">
+                      <div className="mb-2">✅ In this blog, you'll discover:</div>
+                      <div className="mb-1">🟢 The most overlooked steps in home renovation</div>
+                      <div className="mb-1">🟢 How to budget wisely and avoid overspending</div>
+                      <div className="mb-1">🟢 Key tips for choosing the right contractor</div>
+                      <div className="mb-1">🟢 The top safety things for the job</div>
+                    </div>
+                    
+                    <p className="text-gray-300 text-sm mb-6">
+                      Whether you're upgrading elements or improving functionality, this step-by-step guide will help you steer clear of your dream home in a timely fashion.
+                    </p>
+                    
+                    <div className="bg-orange-500 text-white px-8 py-3 rounded-lg font-medium mb-8 inline-block">
+                      Read Full Story
                     </div>
                   </div>
-                  
-                  <h1 className="text-xl font-bold mb-4">
-                    Renovating? Avoid costly mistakes with these expert tips! 🏠 ✨
-                  </h1>
-                  
-                  <p className="text-gray-300 text-sm mb-6">
-                    A successful home renovation isn't just about picking colors and materials—it's about careful planning and smart decision-making to avoid costly mistakes.
-                  </p>
-                  
-                  <div className="text-left text-sm text-gray-300 mb-6">
-                    <div className="mb-2">✅ In this blog, you'll discover:</div>
-                    <div className="mb-1">🟢 The most overlooked steps in home renovation</div>
-                    <div className="mb-1">🟢 How to budget wisely and avoid overspending</div>
-                    <div className="mb-1">🟢 Key tips for choosing the right contractor</div>
-                    <div className="mb-1">🟢 The top safety things for the job</div>
-                  </div>
-                  
-                  <p className="text-gray-300 text-sm mb-6">
-                    Whether you're upgrading elements or improving functionality, this step-by-step guide will help you steer clear of your dream home in a timely fashion.
-                  </p>
-                  
-                  <div className="bg-orange-500 text-white px-8 py-3 rounded-lg font-medium mb-8 inline-block">
-                    Read Full Story
-                  </div>
-                </div>
 
-                {/* Footer */}
-                <div className="mt-auto">
-                  <div className="text-center text-gray-400 text-sm mb-4">
-                    <div className="mb-2">Latest stories</div>
-                    <div className="mb-2">Are you ready for a journey through the most captivating narratives of the week? Our "Latest Week Stories" section is here to satisfy your thirst for knowledge, inspiration, and creativity.</div>
-                    <div className="mb-4">
-                      <strong>Navigating the Maze: A Guide to Choosing the Right Mortgage</strong>
-                    </div>
-                    <div className="mb-4">Read more</div>
-                    <div className="mb-4">Great Daily Blog</div>
-                    <div className="flex justify-center space-x-3">
-                      <span>📧</span>
-                      <span>📱</span>
-                      <span>🌐</span>
+                  {/* Footer */}
+                  <div className="mt-auto">
+                    <div className="text-center text-gray-400 text-sm mb-4">
+                      <div className="mb-2">Latest stories</div>
+                      <div className="mb-2">Are you ready for a journey through the most captivating narratives of the week? Our "Latest Week Stories" section is here to satisfy your thirst for knowledge, inspiration, and creativity.</div>
+                      <div className="mb-4">
+                        <strong>Navigating the Maze: A Guide to Choosing the Right Mortgage</strong>
+                      </div>
+                      <div className="mb-4">Read more</div>
+                      <div className="mb-4">Great Daily Blog</div>
+                      <div className="flex justify-center space-x-3">
+                        <span>📧</span>
+                        <span>📱</span>
+                        <span>🌐</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         );
 
       case "subscriber-activity":
-        return <SubscriberTable rows={report.recipientsSample} />;
+        return (
+          <>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="font-medium">Subscriber Activity</h3>
+              <Button variant="outline" size="sm" className="flex items-center space-x-1">
+                <span>Export</span>
+                <ChevronDown className="w-3 h-3" />
+              </Button>
+            </div>
+            <SubscriberTable rows={subscriberActivityData.length > 0 ? subscriberActivityData.map(item => ({
+              email: item.email,
+              opens: item.opens,
+              clicks: item.clicks
+            })) : []} />
+          </>
+        );
 
       case "link-activity":
         return (
@@ -349,7 +408,12 @@ export default function CampaignReportPage() {
                 <ChevronDown className="w-3 h-3" />
               </Button>
             </div>
-            <LinkActivityTable rows={report.links} />
+            <LinkActivityTable rows={linkActivityData.length > 0 ? linkActivityData.map(item => ({
+              label: item.label,
+              url: item.url,
+              uniqueClicks: item.uniqueClicks,
+              totalClicks: item.totalClicks
+            })) : []} />
           </>
         );
 
@@ -410,7 +474,7 @@ export default function CampaignReportPage() {
                 <h3 className="font-medium mb-4">Locations</h3>
                 <div className="h-[420px] bg-gray-50 rounded relative overflow-hidden">
                   <ComposableMap
-                    projection={geoEqualEarth()}
+                    projection="geoEqualEarth"
                     projectionConfig={{ scale: 155 }}
                     height={420}
                     style={{ width: "100%" }}
@@ -462,7 +526,7 @@ export default function CampaignReportPage() {
                                   filter: "brightness(0.9)"
                                 }
                               }}
-                              title={recipients > 0 ? `${countryName}: ${recipients} recipients` : countryName}
+                              // title={recipients > 0 ? `${countryName}: ${recipients} recipients` : countryName}
                             />
                           );
                         });

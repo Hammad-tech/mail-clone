@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailerClient Pro - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    brand: '#09c269',
+                    'brand-dark': '#078a54'
+                }
+            }
+        }
+    };
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+    <script src="https://unpkg.com/recharts@2.8.0/dist/recharts.min.js"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+        .chart-container { min-height: 300px; }
+        .admin-badge { animation: pulse 2s infinite; }
+        .metric-card { transition: transform 0.2s ease-in-out; }
+        .metric-card:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body class="bg-gray-800 text-white overflow-hidden">
+    <!-- @COMPONENT: Layout [Main application layout with sidebar and content] -->
+    <div class="min-h-screen max-h-screen flex">
+        
+        <!-- @COMPONENT: Sidebar [Navigation sidebar] -->
+        <aside class="w-64 bg-gray-900 border-r border-gray-700 flex flex-col">
+            <!-- Logo Section -->
+            <div class="p-6 border-b border-gray-700">
+                <div class="flex items-center">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="mr-3">
+                        <path d="M16 0C7.163 0 0 7.163 0 16s7.163 16 16 16 16-7.163 16-16S24.837 0 16 0z" fill="#09c269"/>
+                        <path d="M23.273 11.636L16 18.909l-7.273-7.273 1.818-1.818L16 15.273l5.455-5.455 1.818 1.818z" fill="#fff"/>
+                    </svg>
+                    <span class="text-xl font-bold text-white">MailerClient</span>
+                    <span class="ml-2 px-2 py-1 text-xs font-medium bg-brand text-white rounded-full admin-badge" data-mock="true">PRO</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 p-4 space-y-1">
+                <a href="#dashboard" class="flex items-center px-3 py-2 rounded-lg text-sm font-medium bg-brand text-white border-l-4 border-brand-dark transition-colors" data-event="click:navigateToDashboard">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12,6 12,12 16,14"/>
+                    </svg>
+                    Dashboard
+                </a>
+
+                <a href="#campaigns" class="flex items-center px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-gray-700 transition-colors" data-event="click:navigateToCampaigns">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <path d="m4 4 16 0 0 16-16 0z"/>
+                        <path d="m22 6-10 7L2 6"/>
+                    </svg>
+                    Campaigns
+                    <span class="ml-auto bg-gray-700 text-xs px-2 py-1 rounded-full" data-bind="campaign.count">24</span>
+                </a>
+
+                <a href="#subscribers" class="flex items-center px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-gray-700 transition-colors" data-event="click:navigateToSubscribers">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    Subscribers
+                    <span class="ml-auto bg-gray-700 text-xs px-2 py-1 rounded-full" data-bind="subscriber.count">12.5K</span>
+                </a>
+
+                <a href="#templates" class="flex items-center px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-gray-700 transition-colors" data-event="click:navigateToTemplates">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14,2 14,8 20,8"/>
+                    </svg>
+                    Templates
+                </a>
+
+                <a href="#automation" class="flex items-center px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-gray-700 transition-colors" data-event="click:navigateToAutomation">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <polyline points="23,4 23,10 17,10"/>
+                        <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                    </svg>
+                    Automation
+                </a>
+
+                <a href="#analytics" class="flex items-center px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-gray-700 transition-colors" data-event="click:navigateToAnalytics">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <path d="M9 17H7v-2h2v2zm4 0h-2v-6h2v6zm4 0h-2v-10h2v10z"/>
+                        <path d="M3 19h18v2H3z"/>
+                    </svg>
+                    Analytics
+                </a>
+
+                <div class="pt-4 border-t border-gray-700">
+                    <a href="#admin" class="flex items-center px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-gray-700 transition-colors" data-event="click:navigateToAdmin">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/>
+                        </svg>
+                        Admin Panel
+                        <span class="ml-auto bg-red-500 text-xs px-2 py-1 rounded-full admin-badge" data-mock="true">ADMIN</span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Bottom Section -->
+            <div class="p-4 border-t border-gray-700">
+                <div class="bg-blue-900/30 rounded-lg p-3 mb-3">
+                    <div class="flex items-center mb-2">
+                        <svg class="w-4 h-4 mr-2 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="text-xs font-medium text-white">Database Status</span>
+                    </div>
+                    <p class="text-xs text-blue-300" data-bind="db.status">PostgreSQL Connected</p>
+                </div>
+            </div>
+        </aside>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- @COMPONENT: MainContent [Main dashboard content area] -->
+        <main class="flex-1 flex flex-col overflow-hidden">
+            
+            <!-- @COMPONENT: Header [Top navigation header] -->
+            <header class="bg-gray-900 border-b border-gray-700 p-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <h1 class="text-2xl font-bold text-white">Dashboard</h1>
+                        <span class="px-3 py-1 bg-gray-700 text-sm rounded-full text-gray-300" data-mock="true">Live Data</span>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <!-- @FUNCTIONALITY: Search functionality should implement real-time filtering -->
+                        <div class="relative">
+                            <input type="text" placeholder="Search campaigns..." class="bg-gray-700 text-white px-4 py-2 pl-10 rounded-lg border border-gray-600 focus:border-brand focus:outline-none" data-implementation="Should implement real-time search across campaigns and subscribers">
+                            <svg class="w-5 h-5 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.35-4.35"/>
+                            </svg>
+                        </div>
+                        
+                        <button class="bg-brand hover:bg-brand-dark px-4 py-2 rounded-lg font-medium transition-colors" data-event="click:createCampaign" data-implementation="Should open campaign creation modal">
+                            + New Campaign
+                        </button>
+                        
+                        <div class="relative">
+                            <button class="bg-gray-700 hover:bg-gray-600 p-2 rounded-lg transition-colors" data-event="click:toggleUserMenu">
+                                <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: Header -->
+
+            <!-- @COMPONENT: DashboardContent [Main dashboard content with metrics and charts] -->
+            <div class="flex-1 overflow-y-auto p-6 bg-gray-800">
+                
+                <!-- Metrics Overview -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- @MAP: metrics.map(metric => ( -->
+                    <div class="bg-gray-900 rounded-xl p-6 border border-gray-700 metric-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-medium text-gray-400">Total Subscribers</h3>
+                            <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="text-2xl font-bold text-white" data-bind="metrics.subscribers">12,547</div>
+                            <div class="flex items-center text-sm">
+                                <span class="text-green-400 mr-2">+12.5%</span>
+                                <span class="text-gray-400">vs last month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-900 rounded-xl p-6 border border-gray-700 metric-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-medium text-gray-400">Active Campaigns</h3>
+                            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path d="m4 4 16 0 0 16-16 0z"/>
+                                <path d="m22 6-10 7L2 6"/>
+                            </svg>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="text-2xl font-bold text-white" data-bind="metrics.campaigns">24</div>
+                            <div class="flex items-center text-sm">
+                                <span class="text-green-400 mr-2">+3</span>
+                                <span class="text-gray-400">this week</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-900 rounded-xl p-6 border border-gray-700 metric-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-medium text-gray-400">Open Rate</h3>
+                            <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="text-2xl font-bold text-white" data-bind="metrics.openRate">28.4%</div>
+                            <div class="flex items-center text-sm">
+                                <span class="text-green-400 mr-2">+2.1%</span>
+                                <span class="text-gray-400">vs industry avg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-900 rounded-xl p-6 border border-gray-700 metric-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-medium text-gray-400">Revenue</h3>
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="text-2xl font-bold text-white" data-bind="metrics.revenue">$45,231</div>
+                            <div class="flex items-center text-sm">
+                                <span class="text-green-400 mr-2">+18.2%</span>
+                                <span class="text-gray-400">this month</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Campaign Performance Chart -->
+                    <div class="bg-gray-900 rounded-xl border border-gray-700">
+                        <div class="p-6 border-b border-gray-700">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-semibold text-white">Campaign Performance</h3>
+                                <select class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg px-3 py-1">
+                                    <option data-mock="true">Last 30 days</option>
+                                    <option data-mock="true">Last 7 days</option>
+                                    <option data-mock="true">Last 90 days</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <!-- @FUNCTIONALITY: This chart should implement Recharts with real database data -->
+                            <div class="chart-container bg-gray-800 rounded-lg p-4" data-implementation="Implement Recharts LineChart component with database data">
+                                <div class="flex justify-center items-center h-full text-gray-400">
+                                    <div class="text-center">
+                                        <svg class="w-12 h-12 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1">
+                                            <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                        </svg>
+                                        <p class="text-sm">Campaign Performance Chart</p>
+                                        <p class="text-xs text-gray-500 mt-1">Real-time data from PostgreSQL</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subscriber Growth Chart -->
+                    <div class="bg-gray-900 rounded-xl border border-gray-700">
+                        <div class="p-6 border-b border-gray-700">
+                            <h3 class="text-lg font-semibold text-white">Subscriber Growth</h3>
+                        </div>
+                        <div class="p-6">
+                            <!-- @FUNCTIONALITY: This chart should implement Recharts with real subscriber growth data -->
+                            <div class="chart-container bg-gray-800 rounded-lg p-4" data-implementation="Implement Recharts AreaChart component with subscriber data">
+                                <div class="flex justify-center items-center h-full text-gray-400">
+                                    <div class="text-center">
+                                        <svg class="w-12 h-12 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1">
+                                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m8-10a4 4 0 1 1 8 0 4 4 0 0 1-8 0zm8 10v-2a4 4 0 0 0-3-3.87"/>
+                                        </svg>
+                                        <p class="text-sm">Subscriber Growth Trends</p>
+                                        <p class="text-xs text-gray-500 mt-1">Dynamic database updates</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & Admin Panel Preview -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Recent Campaigns -->
+                    <div class="lg:col-span-2 bg-gray-900 rounded-xl border border-gray-700">
+                        <div class="p-6 border-b border-gray-700">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-semibold text-white">Recent Campaigns</h3>
+                                <button class="text-brand hover:text-brand-dark text-sm font-medium" data-event="click:viewAllCampaigns">View All</button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-800">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase">Campaign</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase">Status</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase">Sent</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase">Opens</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-700">
+                                    <!-- @MAP: campaigns.map(campaign => ( -->
+                                    <tr class="hover:bg-gray-800 transition-colors" data-mock="true">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center">
+                                                <div class="w-10 h-10 bg-brand/20 rounded-lg flex items-center justify-center mr-3">
+                                                    <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                                        <path d="m4 4 16 0 0 16-16 0z"/>
+                                                        <path d="m22 6-10 7L2 6"/>
+                                                    </svg>
+                                                </div>
+                                                <div>
+                                                    <div class="text-sm font-medium text-white" data-bind="campaign.name">Black Friday Sale 2024</div>
+                                                    <div class="text-sm text-gray-400" data-bind="campaign.date">Dec 15, 2024</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full bg-green-900/20 text-green-400" data-bind="campaign.status">Sent</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-white" data-bind="campaign.sent">8,432</td>
+                                        <td class="px-6 py-4 text-sm text-white" data-bind="campaign.opens">2,156 (25.6%)</td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-gray-400 hover:text-white" data-event="click:editCampaign" data-implementation="Should open campaign editor">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                    <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                                </svg>
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                    <tr class="hover:bg-gray-800 transition-colors" data-mock="true">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center">
+                                                <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center mr-3">
+                                                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                                        <path d="m4 4 16 0 0 16-16 0z"/>
+                                                        <path d="m22 6-10 7L2 6"/>
+                                                    </svg>
+                                                </div>
+                                                <div>
+                                                    <div class="text-sm font-medium text-white" data-bind="campaign.name">Welcome Series Part 1</div>
+                                                    <div class="text-sm text-gray-400" data-bind="campaign.date">Dec 14, 2024</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full bg-yellow-900/20 text-yellow-400" data-bind="campaign.status">Scheduled</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-white" data-bind="campaign.sent">-</td>
+                                        <td class="px-6 py-4 text-sm text-white" data-bind="campaign.opens">-</td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-gray-400 hover:text-white" data-event="click:editCampaign">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                    <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                                </svg>
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                    <tr class="hover:bg-gray-800 transition-colors" data-mock="true">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center">
+                                                <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center mr-3">
+                                                    <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                                        <path d="m4 4 16 0 0 16-16 0z"/>
+                                                        <path d="m22 6-10 7L2 6"/>
+                                                    </svg>
+                                                </div>
+                                                <div>
+                                                    <div class="text-sm font-medium text-white" data-bind="campaign.name">Product Launch Announcement</div>
+                                                    <div class="text-sm text-gray-400" data-bind="campaign.date">Dec 12, 2024</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full bg-green-900/20 text-green-400" data-bind="campaign.status">Sent</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-white" data-bind="campaign.sent">5,642</td>
+                                        <td class="px-6 py-4 text-sm text-white" data-bind="campaign.opens">1,823 (32.3%)</td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-gray-400 hover:text-white" data-event="click:editCampaign">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                    <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                                </svg>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <!-- @END_MAP )) -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Admin Quick Actions -->
+                    <div class="bg-gray-900 rounded-xl border border-gray-700">
+                        <div class="p-6 border-b border-gray-700">
+                            <h3 class="text-lg font-semibold text-white flex items-center">
+                                Admin Panel
+                                <span class="ml-2 bg-red-500 text-xs px-2 py-1 rounded-full admin-badge" data-mock="true">ADMIN</span>
+                            </h3>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <!-- @STATE: adminPanelOpen:boolean = false -->
+                            
+                            <!-- Database Management -->
+                            <div class="bg-gray-800 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="text-sm font-medium text-white">Database</h4>
+                                    <span class="w-3 h-3 bg-green-400 rounded-full" data-bind="db.status" title="Connected"></span>
+                                </div>
+                                <div class="space-y-2">
+                                    <button class="w-full text-left text-sm text-gray-300 hover:text-white p-2 rounded hover:bg-gray-700 transition-colors" data-event="click:openDataEditor" data-implementation="Should open database editor modal">
+                                        📊 Edit Campaign Data
+                                    </button>
+                                    <button class="w-full text-left text-sm text-gray-300 hover:text-white p-2 rounded hover:bg-gray-700 transition-colors" data-event="click:openSubscriberEditor">
+                                        👥 Manage Subscribers
+                                    </button>
+                                    <button class="w-full text-left text-sm text-gray-300 hover:text-white p-2 rounded hover:bg-gray-700 transition-colors" data-event="click:openMetricsEditor">
+                                        📈 Update Metrics
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- API Status -->
+                            <div class="bg-gray-800 rounded-lg p-4">
+                                <h4 class="text-sm font-medium text-white mb-3">API Status</h4>
+                                <div class="space-y-2 text-xs">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-gray-300">Express.js</span>
+                                        <span class="text-green-400" data-bind="api.express">Active</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-gray-300">PostgreSQL</span>
+                                        <span class="text-green-400" data-bind="api.postgresql">Connected</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-gray-300">Recharts</span>
+                                        <span class="text-green-400" data-bind="api.recharts">Ready</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Database Changes -->
+                            <div class="bg-gray-800 rounded-lg p-4">
+                                <h4 class="text-sm font-medium text-white mb-3">Recent Changes</h4>
+                                <div class="space-y-2">
+                                    <!-- @MAP: recentChanges.map(change => ( -->
+                                    <div class="text-xs text-gray-400" data-mock="true">
+                                        <div class="flex items-center justify-between">
+                                            <span data-bind="change.action">Updated metrics</span>
+                                            <span data-bind="change.time">2m ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs text-gray-400" data-mock="true">
+                                        <div class="flex items-center justify-between">
+                                            <span data-bind="change.action">Added subscriber</span>
+                                            <span data-bind="change.time">5m ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs text-gray-400" data-mock="true">
+                                        <div class="flex items-center justify-between">
+                                            <span data-bind="change.action">Campaign sent</span>
+                                            <span data-bind="change.time">1h ago</span>
+                                        </div>
+                                    </div>
+                                    <!-- @END_MAP )) -->
+                                </div>
+                            </div>
+
+                            <button class="w-full bg-brand hover:bg-brand-dark text-white font-medium py-2 px-4 rounded-lg transition-colors" data-event="click:openFullAdminPanel" data-implementation="Should navigate to /admin route">
+                                Open Full Admin Panel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: DashboardContent -->
+        </main>
+        <!-- @END_COMPONENT: MainContent -->
+    </div>
+    <!-- @END_COMPONENT: Layout -->
+
+    <!-- @COMPONENT: AdminModal [Modal for quick admin actions] -->
+    <!-- @STATE: modalOpen:boolean = false -->
+    <div id="adminModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center">
+        <div class="bg-gray-900 rounded-xl border border-gray-700 w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-700">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-white">Database Editor</h3>
+                    <button class="text-gray-400 hover:text-white" onclick="closeModal()" data-event="click:closeModal">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path d="m18 6-12 12M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Campaign Name</label>
+                        <input type="text" class="w-full bg-gray-700 border border-gray-600 text-white px-3 py-2 rounded-lg focus:border-brand focus:outline-none" placeholder="Enter campaign name" data-implementation="Should update database on change">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Subscribers Sent</label>
+                            <input type="number" class="w-full bg-gray-700 border border-gray-600 text-white px-3 py-2 rounded-lg focus:border-brand focus:outline-none" placeholder="0" data-implementation="Should update metrics in real-time">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Open Rate (%)</label>
+                            <input type="number" class="w-full bg-gray-700 border border-gray-600 text-white px-3 py-2 rounded-lg focus:border-brand focus:outline-none" placeholder="0.00" step="0.01" data-implementation="Should trigger chart updates">
+                        </div>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-brand hover:bg-brand-dark text-white font-medium py-2 px-4 rounded-lg transition-colors" data-event="click:saveChanges" data-implementation="Should save to PostgreSQL database">
+                            Save Changes
+                        </button>
+                        <button class="flex-1 bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg transition-colors" onclick="closeModal()">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: AdminModal -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        
+        (function() {
+            // Mock data simulation - replace with real API calls
+            const mockData = {
+                subscribers: 12547,
+                campaigns: 24,
+                openRate: 28.4,
+                revenue: 45231
+            };
+
+            // Modal functionality
+            window.closeModal = function() {
+                document.getElementById('adminModal').classList.add('hidden');
+                document.getElementById('adminModal').classList.remove('flex');
+            };
+
+            // Navigation simulation
+            document.querySelectorAll('[data-event^="click:"]').forEach(element => {
+                element.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const action = this.dataset.event.replace('click:', '');
+                    console.log(`Navigation action: ${action}`);
+                    
+                    if (action === 'openDataEditor') {
+                        document.getElementById('adminModal').classList.remove('hidden');
+                        document.getElementById('adminModal').classList.add('flex');
+                    }
+                });
+            });
+
+            // Simulate real-time data updates
+            setInterval(() => {
+                const subscriberElements = document.querySelectorAll('[data-bind="metrics.subscribers"]');
+                subscriberElements.forEach(el => {
+                    const currentValue = parseInt(el.textContent.replace(/,/g, ''));
+                    const newValue = currentValue + Math.floor(Math.random() * 5);
+                    el.textContent = newValue.toLocaleString();
+                });
+            }, 5000);
+
+            // Initialize dashboard
+            console.log('MailerClient Pro Dashboard initialized');
+            console.log('Database connection: PostgreSQL ready');
+            console.log('Admin panel: Accessible at /admin');
+            console.log('API endpoints: Express.js server running');
+        })();
+    </script>
+</body>
+</html>

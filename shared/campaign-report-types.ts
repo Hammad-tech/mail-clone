@@ -39,8 +39,12 @@ export type CampaignReport = {
     hardBouncePct: number;
     softBounce: number;
     softBouncePct: number;
-    socialPct: number;
+    spamComplaints: number;
+    spamComplaintsPct: number;
+    forwarded: number;
     forwardedPct: number;
+    socialInteractions: number;
+    socialPct: number;
   };
   series24h: TimePoint[];
   env: EnvSplit;
@@ -49,4 +53,10 @@ export type CampaignReport = {
   recipientsSample: SubscriberRow[];
   geo: CountryRow[];
   emailHtml: string; // full HTML for "View email"
+  emailDetails?: {
+    subject: string;
+    sender: string;
+    language: string;
+  };
+  templateImageUrl?: string;
 };

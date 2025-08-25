@@ -7,9 +7,11 @@ import type { HeaderConfig } from "@shared/types";
 
 interface HeaderProps {
   className?: string;
+  title?: string;
+  showTitle?: boolean;
 }
 
-export function Header({ className = "" }: HeaderProps) {
+export function Header({ className = "", title = '', showTitle = true }: HeaderProps) {
   // Fetch header configuration from admin API
   const { data: headerConfig, isLoading } = useQuery<HeaderConfig>({
     queryKey: ["/api/admin/header-config"],
@@ -40,7 +42,13 @@ export function Header({ className = "" }: HeaderProps) {
       <div className={`bg-white border-b border-gray-200 px-8 py-3 ${className}`}>
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
-            <div className="w-6 h-6 bg-gray-300 rounded animate-pulse"></div>
+            {showTitle && title ? (
+              <h1 className="text-lg font-semibold">{title}</h1>
+            ) : (
+              <Link href="/" className="text-lg font-semibold">
+                {title || <div className="w-24 h-6 bg-gray-300 rounded animate-pulse"></div>}
+              </Link>
+            )}
             <div className="space-y-1">
               <div className="w-24 h-4 bg-gray-300 rounded animate-pulse"></div>
               <div className="w-16 h-3 bg-gray-300 rounded animate-pulse"></div>

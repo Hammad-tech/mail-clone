@@ -1,14 +1,16 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Edit, Search, Filter, Settings } from "lucide-react";
+import { Edit, Search, Filter, Settings, Loader2 } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Sidebar } from "@/components/layout/sidebar";
 
 interface AutomationData {
   id: string;
+  image?: string;
   name: string;
   status: 'Active' | 'Inactive';
   created: string;
@@ -17,43 +19,57 @@ interface AutomationData {
   sent: number;
   opened: string;
   clicked: string;
-  preview: string;
+  preview?: string;
 }
+
+// API function to fetch automations from admin config
+const fetchAutomations = async (): Promise<AutomationData[]> => {
+  const response = await fetch('/api/admin/config');
+  if (!response.ok) {
+    throw new Error('Failed to fetch admin config');
+  }
+  const adminConfig = await response.json();
+  const automations = adminConfig.automations?.individualAutomations || [];
+  return automations.map((automation: any) => ({
+    ...automation,
+    created: automation.created ? new Date(automation.created).toISOString().split('T')[0] : '',
+    preview: `workflow-${automation.id}`
+  }));
+};
 
 export function Automations() {
   const [activeTab, setActiveTab] = useState<'workflows' | 'drafts'>('workflows');
   const [searchTerm, setSearchTerm] = useState('');
 
-  const workflows = [
-    {
-      id: '1',
-      name: 'Landing Page for Email Subscribers Workflow',
-      status: 'Inactive' as const,
-      created: '2025-03-27',
-      description: 'When subscriber completes a form Landing Page for Email Subscribers',
-      trigger: 'Landing Page for Email Subscribers',
-      sent: 2,
-      opened: '100%',
-      clicked: '100%',
-      preview: 'workflow-1'
-    },
-    {
-      id: '2',
-      name: 'Home page Subscriber Form Workflow',
-      status: 'Inactive' as const,
-      created: '2025-03-26',
-      description: 'When subscriber completes a form Home page Subscriber Form',
-      trigger: 'Home page Subscriber Form',
-      sent: 0,
-      opened: '0%',
-      clicked: '0%',
-      preview: 'workflow-2'
-    }
-  ];
+  // Fetch automations from admin config
+  const { data: automations = [], isLoading, error } = useQuery({
+    queryKey: ['automations'],
+    queryFn: fetchAutomations,
+  });
 
+  const workflows = automations;
   const drafts: AutomationData[] = [];
 
   const currentData = activeTab === 'workflows' ? workflows : drafts;
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="flex items-center gap-2">
+          <Loader2 className="h-6 w-6 animate-spin" />
+          <span>Loading automations...</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-red-600">Failed to load automations</div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-screen bg-gray-50">

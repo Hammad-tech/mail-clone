@@ -1,4 +1,7 @@
 import { CampaignReport } from "@shared/campaign-report-types";
+import { db } from "./db";
+import { campaigns, campaignReports as dbCampaignReports } from "@shared/schema";
+import { eq } from "drizzle-orm";
 
 // Function to update admin config from main routes
 export function updateAdminConfig(config: any) {
@@ -65,8 +68,12 @@ function generateReportData(campaignId: string, campaignName: string): CampaignR
       hardBouncePct: parseFloat(((adminData.hardBounce || 2629) / sent * 100).toFixed(2)),
       softBounce: adminData.softBounce || 1402,
       softBouncePct: parseFloat(((adminData.softBounce || 1402) / sent * 100).toFixed(2)),
-      socialPct: parseFloat(((adminData.socialInteractions || 0) / sent * 100).toFixed(2)),
+      spamComplaints: adminData.spamComplaints || 1,
+      spamComplaintsPct: parseFloat(((adminData.spamComplaints || 1) / sent * 100).toFixed(2)),
+      forwarded: adminData.forwarded || 0,
       forwardedPct: parseFloat(((adminData.forwarded || 0) / sent * 100).toFixed(2)),
+      socialInteractions: adminData.socialInteractions || 0,
+      socialPct: parseFloat(((adminData.socialInteractions || 0) / sent * 100).toFixed(2)),
     },
     series24h: Array.from({ length: 15 }, (_, i) => ({
       ts: new Date(2025, 3, 3, 19 + i, 0, 0).toISOString(),
@@ -118,7 +125,110 @@ function generateReportData(campaignId: string, campaignName: string): CampaignR
     <a href="#" style="background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px;">Learn More</a>
     <p style="margin-top: 20px; color: #666; font-size: 12px;">© 2025 Great Daily Blog. <a href="#unsubscribe">Unsubscribe</a></p>
     </body></html>`,
+    emailDetails: {
+      subject: "🏠 Planning a Home Renovation? Don't Start Without This!",
+      sender: "Great daily Blog (newsletter@greatdailyblog.com)",
+      language: "English",
+    },
+    templateImageUrl: undefined,
   };
+}
+
+// Generate report from database campaign data
+async function generateReportFromDatabase(campaignId: string): Promise<CampaignReport | null> {
+  try {
+    const campaign = await db.select().from(campaigns).where(eq(campaigns.id, campaignId)).limit(1);
+    if (!campaign || campaign.length === 0) { return null; }
+    const campaignData = campaign[0];
+    const reportData = await db.select().from(dbCampaignReports).where(eq(dbCampaignReports.campaignId, campaignId)).limit(1);
+    
+    if (reportData && reportData.length > 0) {
+      const report = reportData[0];
+      
+      // Use database values for authentic results
+      const sent = report.totalEmailsSent || campaignData.recipientCount || 0;
+      const opened = report.opened || 0;
+      const clicked = report.clicked || 0;
+      
+      return {
+        id: campaignId,
+        name: campaignData.title,
+        sentAtISO: (campaignData.sentAt || new Date()).toISOString(),
+        totals: {
+          sent,
+          opened,
+          openedPct: sent > 0 ? parseFloat(((opened / sent) * 100).toFixed(2)) : 0,
+          clicked,
+          clickedPct: sent > 0 ? parseFloat(((clicked / sent) * 100).toFixed(2)) : 0,
+          ctorPct: opened > 0 ? parseFloat(((clicked / opened) * 100).toFixed(2)) : 0,
+          unsub: report.unsubscribed || 0,
+          unsubPct: sent > 0 ? parseFloat(((report.unsubscribed || 0) / sent * 100).toFixed(2)) : 0,
+          hardBounce: report.hardBounce || 0,
+          hardBouncePct: sent > 0 ? parseFloat(((report.hardBounce || 0) / sent * 100).toFixed(2)) : 0,
+          softBounce: report.softBounce || 0,
+          softBouncePct: sent > 0 ? parseFloat(((report.softBounce || 0) / sent * 100).toFixed(2)) : 0,
+          spamComplaints: report.spamComplaints || 0,
+          spamComplaintsPct: sent > 0 ? parseFloat(((report.spamComplaints || 0) / sent * 100).toFixed(2)) : 0,
+          forwarded: report.forwarded || 0,
+          forwardedPct: sent > 0 ? parseFloat(((report.forwarded || 0) / sent * 100).toFixed(2)) : 0,
+          socialInteractions: report.socialInteractions || 0,
+          socialPct: sent > 0 ? parseFloat(((report.socialInteractions || 0) / sent * 100).toFixed(2)) : 0,
+        },
+        series24h: Array.from({ length: 15 }, (_, i) => ({
+          ts: new Date((campaignData.sentAt || new Date()).getTime() + (i * 60 * 60 * 1000)).toISOString(),
+          opens: Math.floor(Math.random() * 100) + (i === 0 ? 200 : 10),
+          clicks: Math.floor(Math.random() * 10) + (i === 0 ? 20 : 1),
+        })),
+        env: { 
+          desktop: report.desktopPercentage || 33, 
+          mobile: report.mobilePercentage || 34, 
+          webmail: report.webmailPercentage || 33 
+        },
+        clients: [
+          { client: "Gmail", sharePct: report.gmailPercentage || 28 },
+          { client: "Apple Mail", sharePct: report.appleMailPercentage || 22 },
+          { client: "Outlook", sharePct: report.outlookPercentage || 15 },
+          { client: "Yahoo Mail", sharePct: report.yahooPercentage || 12 },
+          { client: "Other", sharePct: report.otherClientsPercentage || 23 },
+        ],
+        links: [
+          { label: "Main CTA", url: "#cta", uniqueClicks: clicked - 5, totalClicks: clicked },
+          { label: "Secondary Link", url: "#secondary", uniqueClicks: 3, totalClicks: 5 },
+          { label: "Unsubscribe", url: "#unsubscribe", uniqueClicks: 2, totalClicks: 2 },
+        ],
+        recipientsSample: Array.from({ length: 30 }, (_, i) => ({
+          email: `user${i + 1}@example.com`,
+          opens: [0, 1, 2, 1][i % 4],
+          clicks: [0, 0, 1, 0][i % 4],
+        })),
+        geo: [
+          { code: "US", name: "United States", recipients: Math.floor(sent * (report.usPercentage || 45) / 100) },
+          { code: "GB", name: "United Kingdom", recipients: Math.floor(sent * (report.ukPercentage || 15) / 100) },
+          { code: "CA", name: "Canada", recipients: Math.floor(sent * (report.canadaPercentage || 10) / 100) },
+          { code: "DE", name: "Germany", recipients: Math.floor(sent * (report.germanyPercentage || 8) / 100) },
+          { code: "FR", name: "France", recipients: Math.floor(sent * (report.francePercentage || 7) / 100) },
+        ],
+        emailHtml: campaignData.content || `<!doctype html><html><head><title>${campaignData.title}</title></head><body style="font-family: Arial; max-width: 600px; margin: 0 auto; padding: 20px;">
+        <h1 style="color: #2563eb;">${campaignData.title}</h1>
+        <p>${campaignData.content || `This is the email content for ${campaignData.title}. Campaign ID: ${campaignId}`}</p>
+        <a href="#" style="background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px;">Learn More</a>
+        <p style="margin-top: 20px; color: #666; font-size: 12px;">© 2025 Great Daily Blog. <a href="#unsubscribe">Unsubscribe</a></p>
+        </body></html>`,
+        emailDetails: {
+          subject: report.emailSubject || campaignData.subject || "🏠 Planning a Home Renovation? Don't Start Without This!",
+          sender: report.emailSender || "Great daily Blog (newsletter@greatdailyblog.com)",
+          language: report.emailLanguage || "English",
+        },
+        templateImageUrl: report.templateImageUrl || undefined,
+      };
+    }
+    
+    // Fallback to generated data if no report exists
+    return generateReportData(campaignId, campaignData.title);
+  } catch (error) {
+    console.error("Error generating report from database:", error);
+    return null;
+  }
 }
 
 // Campaign-specific report data with fallback generation
@@ -140,8 +250,12 @@ const campaignReports: Record<string, CampaignReport> = {
       hardBouncePct: 18.48,
       softBounce: 1665,
       softBouncePct: 8.71,
-      socialPct: 0,
+      spamComplaints: 1,
+      spamComplaintsPct: 0.01,
+      forwarded: 0,
       forwardedPct: 0,
+      socialInteractions: 0,
+      socialPct: 0,
     },
     series24h: [
       { ts: "2025-04-03T19:15:00Z", opens: 300, clicks: 35 },
@@ -222,6 +336,12 @@ const campaignReports: Record<string, CampaignReport> = {
       <p class="muted">Built with mailer lite • Unsubscribe</p>
     </div>
     </body></html>`,
+    emailDetails: {
+      subject: "🏠 Planning a Home Renovation? Don't Start Without This!",
+      sender: "Great daily Blog (newsletter@greatdailyblog.com)",
+      language: "English",
+    },
+    templateImageUrl: undefined,
   },
   // Add more campaign reports as needed
   "special-holiday-offer": {
@@ -241,8 +361,12 @@ const campaignReports: Record<string, CampaignReport> = {
       hardBouncePct: 6.62,
       softBounce: 234,
       softBouncePct: 2.73,
-      socialPct: 0,
+      spamComplaints: 0,
+      spamComplaintsPct: 0,
+      forwarded: 2,
       forwardedPct: 0.02,
+      socialInteractions: 0,
+      socialPct: 0,
     },
     series24h: [
       { ts: "2025-02-14T10:30:00Z", opens: 125, clicks: 15 },
@@ -283,16 +407,28 @@ const campaignReports: Record<string, CampaignReport> = {
       <a href="#" style="background: #e74c3c; color: white; padding: 10px 20px; text-decoration: none;">Shop Now</a>
     </div>
     </body></html>`,
+    emailDetails: {
+      subject: "🎄 Special Holiday Offer!",
+      sender: "Store (store@example.com)",
+      language: "English",
+    },
+    templateImageUrl: undefined,
   }
 };
 
 export async function getCampaignReport(campaignId: string): Promise<CampaignReport | null> {
-  // Check if we have a predefined report
+  // First try to get from predefined reports
   if (campaignReports[campaignId]) {
     return campaignReports[campaignId];
   }
   
-  // Try to get campaign from storage to generate report
+  // Then try to generate from database
+  const dbReport = await generateReportFromDatabase(campaignId);
+  if (dbReport) {
+    return dbReport;
+  }
+  
+  // Finally, try to get campaign from storage to generate report
   try {
     const { storage } = await import("./storage");
     const campaign = await storage.getCampaign(campaignId);

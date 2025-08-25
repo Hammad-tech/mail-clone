@@ -13,7 +13,10 @@ import {
   insertSubscriberFieldSchema,
   insertSubscriberStatsSchema,
   insertSubscriberActivitySchema,
-  insertSubscriberImportHistorySchema
+  insertSubscriberImportHistorySchema,
+  insertFormSchema,
+  insertSiteSchema,
+  insertAutomationSchema
 } from "@shared/schema";
 
 // Admin configuration storage
@@ -36,21 +39,127 @@ let adminConfig = {
     ctor: 0.00
   },
   automations: {
-    activeAutomations: 23,
-    subscribersInQueue: 450,
-    completedAutomations: 189,
-    automationEmailsSent: 5670,
-    automationUnsubscribed: 89
+    activeAutomations: 5,
+    totalEmails: 2340,
+    automationOpenRate: 34.50,
+    individualAutomations: [
+      {
+        id: "automation-1",
+        image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=300&fit=crop",
+        name: "Landing Page for Email Subscribers Workflow",
+        status: "Inactive",
+        created: "2025-03-27",
+        description: "When subscriber completes a form Landing Page for Email Subscribers",
+        trigger: "Landing Page for Email Subscribers",
+        sent: 2,
+        opened: "100%",
+        clicked: "100%"
+      },
+      {
+        id: "automation-2",
+        image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=300&fit=crop",
+        name: "Home page Subscriber Form Workflow",
+        status: "Inactive",
+        created: "2025-03-26",
+        description: "When subscriber completes a form Home page Subscriber Form",
+        trigger: "Home page Subscriber Form",
+        sent: 0,
+        opened: "0%",
+        clicked: "0%"
+      }
+    ]
   },
   forms: {
     activeForms: 12,
     formSignups: 890,
-    formConversionRate: 12.50
+    formConversionRate: 12.50,
+    individualForms: [
+      {
+        id: "form-1",
+        image: "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=400&h=300&fit=crop",
+        title: "Contact Form",
+        name: "Contact Form",
+        created: "2025-01-05",
+        lastRegistration: "2025-01-18",
+        subscribers: 234,
+        popUps: 45,
+        conversion: 5.20,
+        status: "Active",
+        builtWith: "Nebula",
+        enabled: true
+      },
+      {
+        id: "form-2",
+        image: "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=400&h=300&fit=crop",
+        title: "Exit Intent Popup",
+        name: "Exit Intent Popup",
+        created: "2025-01-10",
+        lastRegistration: "2025-01-19",
+        subscribers: 567,
+        popUps: 156,
+        conversion: 9.00,
+        status: "Active",
+        builtWith: "Nebula",
+        enabled: true
+      },
+      {
+        id: "form-3",
+        image: "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=400&h=300&fit=crop",
+        title: "Newsletter Signup Form",
+        name: "Newsletter Signup Form",
+        created: "2025-01-15",
+        lastRegistration: "2025-01-20",
+        subscribers: 1250,
+        popUps: 89,
+        conversion: 15.40,
+        status: "Active",
+        builtWith: "Nebula",
+        enabled: true
+      }
+    ]
   },
   sites: {
-    publishedSites: 3,
-    siteSignups: 234,
-    siteConversionRate: 8.90
+    activeSites: 3,
+    totalVisitors: 18650,
+    siteConversionRate: 6.24,
+    individualSites: [
+      {
+        id: "site-1",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop",
+        title: "About Us Page",
+        name: "About Us Page",
+        created: "2025-01-05",
+        lastRegistration: "2025-01-18",
+        subscribed: 234,
+        views: 4500,
+        conversion: 5.20,
+        builtWith: "Website"
+      },
+      {
+        id: "site-2",
+        image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=300&fit=crop",
+        title: "Product Showcase",
+        name: "Product Showcase",
+        created: "2025-01-10",
+        lastRegistration: "2025-01-19",
+        subscribed: 567,
+        views: 8900,
+        conversion: 6.40,
+        builtWith: "Website"
+      },
+      {
+        id: "site-3",
+        image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=300&fit=crop",
+        title: "Main Landing Page",
+        name: "Main Landing Page",
+        created: "2025-01-15",
+        lastRegistration: "2025-01-20",
+        subscribed: 890,
+        views: 12500,
+        conversion: 7.10,
+        builtWith: "Website"
+      }
+    ]
   },
   campaignPerformance: [
     { month: "2025 August", campaigns: 0, emailsSent: 0, opened: 0, clicked: 0, unsubscribed: 0, spam: 0 },
@@ -160,22 +269,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const limit = req.query.limit ? parseInt(req.query.limit as string) : 50;
       const offset = req.query.offset ? parseInt(req.query.offset as string) : 0;
+      console.log('Fetching subscribers with limit:', limit, 'offset:', offset);
+      
       const subscribers = await storage.getSubscribers(limit, offset);
+      console.log('Raw subscribers from DB:', subscribers);
       
       // Transform data to match frontend expectations
       const transformedData = subscribers.map(subscriber => ({
         id: subscriber.id,
         email: subscriber.email,
-        sent: Math.floor(Math.random() * 3) + 1, // Random 1-2 for demo
-        opens: Math.floor(Math.random() * 3), // Random 0-2 for demo  
-        clicks: Math.floor(Math.random() * 3), // Random 0-2 for demo
-        subscribed: subscriber.subscribedAt ? new Date(subscriber.subscribedAt).toLocaleDateString() + ' ' + new Date(subscriber.subscribedAt).toLocaleTimeString() : '',
-        location: Math.random() > 0.8 ? (Math.random() > 0.5 ? 'Pakistan' : 'United States') : undefined
+        firstName: subscriber.firstName || '',
+        lastName: subscriber.lastName || '',
+        status: subscriber.status || 'active',
+        subscribedAt: subscriber.subscribedAt ? subscriber.subscribedAt.toISOString() : new Date().toISOString(),
+        unsubscribedAt: subscriber.unsubscribedAt ? subscriber.unsubscribedAt.toISOString() : null,
+        sent: subscriber.sent || 0,
+        opens: subscriber.opens || 0,
+        clicks: subscriber.clicks || 0,
+        location: subscriber.location || ''
       }));
 
+      console.log('Transformed data:', transformedData);
       res.json({ data: transformedData });
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch subscribers" });
+      console.error('Error fetching subscribers:', error);
+      res.status(500).json({ message: "Failed to fetch subscribers", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -195,6 +313,88 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(201).json(subscriber);
     } catch (error) {
       res.status(400).json({ message: "Invalid subscriber data" });
+    }
+  });
+
+  app.post("/api/subscribers/bulk-upload", async (req, res) => {
+    try {
+      const { csvData } = req.body;
+      
+      if (!csvData || typeof csvData !== 'string') {
+        return res.status(400).json({ message: "CSV data is required" });
+      }
+
+      // Parse CSV data
+      const lines = csvData.trim().split('\n');
+      const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+      
+      // Validate required headers
+      if (!headers.includes('email')) {
+        return res.status(400).json({ message: "CSV must contain an 'email' column" });
+      }
+
+      const subscribers = [];
+      for (let i = 1; i < lines.length; i++) {
+        const values = lines[i].split(',').map(v => v.trim());
+        const subscriberData: any = {
+          id: crypto.randomUUID(),
+          email: '',
+          firstName: '',
+          lastName: '',
+          sent: 0,
+          opens: 0,
+          clicks: 0,
+          location: '',
+          subscribedAt: new Date()
+        };
+
+        headers.forEach((header, index) => {
+          const value = values[index] || '';
+          switch (header) {
+            case 'email':
+              subscriberData.email = value;
+              break;
+            case 'firstname':
+            case 'first_name':
+              subscriberData.firstName = value;
+              break;
+            case 'lastname':
+            case 'last_name':
+              subscriberData.lastName = value;
+              break;
+            case 'location':
+              subscriberData.location = value;
+              break;
+            case 'sent':
+              subscriberData.sent = parseInt(value) || 0;
+              break;
+            case 'opens':
+              subscriberData.opens = parseInt(value) || 0;
+              break;
+            case 'clicks':
+              subscriberData.clicks = parseInt(value) || 0;
+              break;
+          }
+        });
+
+        if (subscriberData.email) {
+          subscribers.push(subscriberData);
+        }
+      }
+
+      if (subscribers.length === 0) {
+        return res.status(400).json({ message: "No valid subscribers found in CSV data" });
+      }
+
+      // Bulk insert subscribers
+      const createdSubscribers = await storage.createSubscribers(subscribers);
+      res.status(201).json({ 
+        message: `Successfully imported ${createdSubscribers.length} subscribers`,
+        subscribers: createdSubscribers 
+      });
+    } catch (error) {
+      console.error('Bulk upload error:', error);
+      res.status(500).json({ message: "Failed to upload subscribers" });
     }
   });
 
@@ -394,11 +594,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           ctor: adminConfig.campaigns?.ctor || 0.00
         },
         automations: {
-          activeAutomations: adminConfig.automations?.activeAutomations || 23,
-          subscribersInQueue: adminConfig.automations?.subscribersInQueue || 450,
-          completedAutomations: adminConfig.automations?.completedAutomations || 189,
-          automationEmailsSent: adminConfig.automations?.automationEmailsSent || 5670,
-          automationUnsubscribed: adminConfig.automations?.automationUnsubscribed || 89
+          activeAutomations: adminConfig.automations?.activeAutomations || 5,
+          totalEmails: adminConfig.automations?.totalEmails || 2340,
+          automationOpenRate: adminConfig.automations?.automationOpenRate || 34.50
         },
         forms: {
           activeForms: adminConfig.forms?.activeForms || 12,
@@ -406,9 +604,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           formConversionRate: adminConfig.forms?.formConversionRate || 12.50
         },
         sites: {
-          publishedSites: adminConfig.sites?.publishedSites || 3,
-          siteSignups: adminConfig.sites?.siteSignups || 234,
-          siteConversionRate: adminConfig.sites?.siteConversionRate || 8.90
+          activeSites: adminConfig.sites?.activeSites || 3,
+          totalVisitors: adminConfig.sites?.totalVisitors || 18650,
+          siteConversionRate: adminConfig.sites?.siteConversionRate || 6.24
         }
       };
       res.json(stats);
@@ -429,17 +627,212 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json(adminConfig);
   });
 
-  // Placeholder endpoints for admin management
-  app.get("/api/admin/forms", (req, res) => {
-    res.json([]);
+  // Forms
+  app.get("/api/forms", async (req, res) => {
+    if (adminConfig.forms?.individualForms) {
+      res.json(adminConfig.forms.individualForms);
+    } else {
+      try {
+        const limit = req.query.limit ? parseInt(req.query.limit as string) : 50;
+        const offset = req.query.offset ? parseInt(req.query.offset as string) : 0;
+        const forms = await storage.getForms(limit, offset);
+        res.json(forms);
+      } catch (error) {
+        res.status(500).json({ message: "Failed to fetch forms" });
+      }
+    }
   });
 
-  app.get("/api/admin/sites", (req, res) => {
-    res.json([]);
+  app.get("/api/forms/count", async (req, res) => {
+    try {
+      const count = await storage.getFormCount();
+      res.json({ count });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch form count" });
+    }
   });
 
-  app.get("/api/admin/automations", (req, res) => {
-    res.json([]);
+  app.post("/api/forms", async (req, res) => {
+    try {
+      const validatedData = insertFormSchema.parse(req.body);
+      const form = await storage.createForm(validatedData);
+      res.status(201).json(form);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid form data" });
+    }
+  });
+
+  app.get("/api/forms/:id", async (req, res) => {
+    try {
+      const form = await storage.getForm(req.params.id);
+      if (!form) {
+        return res.status(404).json({ message: "Form not found" });
+      }
+      res.json(form);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch form" });
+    }
+  });
+
+  app.put("/api/forms/:id", async (req, res) => {
+    try {
+      const validatedData = insertFormSchema.partial().parse(req.body);
+      const form = await storage.updateForm(req.params.id, validatedData);
+      if (!form) {
+        return res.status(404).json({ message: "Form not found" });
+      }
+      res.json(form);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid form data" });
+    }
+  });
+
+  app.delete("/api/forms/:id", async (req, res) => {
+    try {
+      const success = await storage.deleteForm(req.params.id);
+      if (!success) {
+        return res.status(404).json({ message: "Form not found" });
+      }
+      res.status(204).send();
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete form" });
+    }
+  });
+
+  // Sites
+  app.get("/api/sites", async (req, res) => {
+    try {
+      const limit = req.query.limit ? parseInt(req.query.limit as string) : 50;
+      const offset = req.query.offset ? parseInt(req.query.offset as string) : 0;
+      const sites = await storage.getSites(limit, offset);
+      res.json(sites);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch sites" });
+    }
+  });
+
+  app.get("/api/sites/count", async (req, res) => {
+    try {
+      const count = await storage.getSiteCount();
+      res.json({ count });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch site count" });
+    }
+  });
+
+  app.post("/api/sites", async (req, res) => {
+    try {
+      const validatedData = insertSiteSchema.parse(req.body);
+      const site = await storage.createSite(validatedData);
+      res.status(201).json(site);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid site data" });
+    }
+  });
+
+  app.get("/api/sites/:id", async (req, res) => {
+    try {
+      const site = await storage.getSite(req.params.id);
+      if (!site) {
+        return res.status(404).json({ message: "Site not found" });
+      }
+      res.json(site);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch site" });
+    }
+  });
+
+  app.put("/api/sites/:id", async (req, res) => {
+    try {
+      const validatedData = insertSiteSchema.partial().parse(req.body);
+      const site = await storage.updateSite(req.params.id, validatedData);
+      if (!site) {
+        return res.status(404).json({ message: "Site not found" });
+      }
+      res.json(site);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid site data" });
+    }
+  });
+
+  app.delete("/api/sites/:id", async (req, res) => {
+    try {
+      const success = await storage.deleteSite(req.params.id);
+      if (!success) {
+        return res.status(404).json({ message: "Site not found" });
+      }
+      res.status(204).send();
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete site" });
+    }
+  });
+
+  // Automations
+  app.get("/api/automations", async (req, res) => {
+    try {
+      const limit = req.query.limit ? parseInt(req.query.limit as string) : 50;
+      const offset = req.query.offset ? parseInt(req.query.offset as string) : 0;
+      const automations = await storage.getAutomations(limit, offset);
+      res.json(automations);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch automations" });
+    }
+  });
+
+  app.get("/api/automations/count", async (req, res) => {
+    try {
+      const count = await storage.getAutomationCount();
+      res.json({ count });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch automation count" });
+    }
+  });
+
+  app.post("/api/automations", async (req, res) => {
+    try {
+      const validatedData = insertAutomationSchema.parse(req.body);
+      const automation = await storage.createAutomation(validatedData);
+      res.status(201).json(automation);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid automation data" });
+    }
+  });
+
+  app.get("/api/automations/:id", async (req, res) => {
+    try {
+      const automation = await storage.getAutomation(req.params.id);
+      if (!automation) {
+        return res.status(404).json({ message: "Automation not found" });
+      }
+      res.json(automation);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch automation" });
+    }
+  });
+
+  app.put("/api/automations/:id", async (req, res) => {
+    try {
+      const validatedData = insertAutomationSchema.partial().parse(req.body);
+      const automation = await storage.updateAutomation(req.params.id, validatedData);
+      if (!automation) {
+        return res.status(404).json({ message: "Automation not found" });
+      }
+      res.json(automation);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid automation data" });
+    }
+  });
+
+  app.delete("/api/automations/:id", async (req, res) => {
+    try {
+      const success = await storage.deleteAutomation(req.params.id);
+      if (!success) {
+        return res.status(404).json({ message: "Automation not found" });
+      }
+      res.status(204).send();
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete automation" });
+    }
   });
 
   // Segments
@@ -482,6 +875,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.put("/api/groups/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const validatedData = insertGroupSchema.partial().parse(req.body);
+      const group = await storage.updateGroup(id, validatedData);
+      if (!group) {
+        return res.status(404).json({ message: "Group not found" });
+      }
+      res.json(group);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid group data" });
+    }
+  });
+
   // Subscriber fields
   app.get("/api/subscriber-fields", async (req, res) => {
     try {
@@ -509,6 +916,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(stats);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch subscriber stats" });
+    }
+  });
+
+  app.put("/api/subscriber-stats", async (req, res) => {
+    try {
+      const updatedStats = await storage.updateSubscriberStats(req.body);
+      res.json(updatedStats);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update subscriber stats" });
     }
   });
 
@@ -559,28 +975,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Link activity details API
-  app.get("/api/campaigns/:campaignId/link-activity", async (req, res) => {
-    try {
-      const { getLinkActivity } = await import("./campaign-report-api");
-      const { campaignId } = req.params;
-      const { url } = req.query;
-      
-      if (!url) {
-        return res.status(400).json({ error: "URL parameter is required" });
-      }
-      
-      const linkActivity = await getLinkActivity(campaignId, url as string);
-      if (!linkActivity) {
-        return res.status(404).json({ error: "Link activity not found" });
-      }
-      
-      res.json(linkActivity);
-    } catch (error) {
-      console.error("Link activity error:", error);
-      res.status(500).json({ message: "Failed to fetch link activity" });
-    }
-  });
+  // Link activity details API (removed - using bulk endpoint instead)
 
   // Campaign Reports endpoints (individual per campaign)
   app.get("/api/campaigns/:campaignId/reports", async (req, res) => {
@@ -637,15 +1032,223 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
       
-      const [updatedReport] = await db.update(campaignReports)
-        .set({ ...req.body, updatedAt: new Date() })
-        .where(eq(campaignReports.campaignId, campaignId))
-        .returning();
+      // Check if report exists first
+      let [existingReport] = await db.select().from(campaignReports)
+        .where(eq(campaignReports.campaignId, campaignId));
+      
+      let updatedReport;
+      if (existingReport) {
+        // Update existing report
+        const { id, ...bodyWithoutId } = req.body;
+        [updatedReport] = await db.update(campaignReports)
+          .set({ ...bodyWithoutId, updatedAt: new Date() })
+          .where(eq(campaignReports.campaignId, campaignId))
+          .returning();
+      } else {
+        // Create new report if it doesn't exist
+        const { id, ...bodyWithoutId } = req.body;
+        [updatedReport] = await db.insert(campaignReports)
+          .values({ ...bodyWithoutId, campaignId, updatedAt: new Date() })
+          .returning();
+      }
       
       res.json(updatedReport);
     } catch (error) {
       console.error("Error updating campaign report:", error);
       res.status(500).json({ error: "Failed to update campaign report" });
+    }
+  });
+
+  // Update campaign report by report ID (for admin interface)
+  app.put("/api/campaign-reports/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { db } = await import("./db");
+      const { campaignReports } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+
+      // Ensure percentages sum to 100 for pie charts
+      const { 
+        desktopPercentage, 
+        mobilePercentage, 
+        webmailPercentage,
+        gmailPercentage,
+        outlookPercentage,
+        yahooPercentage,
+        appleMailPercentage,
+        otherClientsPercentage,
+        usPercentage,
+        ukPercentage,
+        canadaPercentage,
+        germanyPercentage,
+        francePercentage,
+        otherCountriesPercentage
+      } = req.body;
+      
+      if (desktopPercentage !== undefined && mobilePercentage !== undefined && webmailPercentage !== undefined) {
+        if (desktopPercentage + mobilePercentage + webmailPercentage !== 100) {
+          return res.status(400).json({ error: "Environment percentages must sum to 100" });
+        }
+      }
+      
+      if (gmailPercentage !== undefined && outlookPercentage !== undefined && yahooPercentage !== undefined && 
+          appleMailPercentage !== undefined && otherClientsPercentage !== undefined) {
+        if (gmailPercentage + outlookPercentage + yahooPercentage + appleMailPercentage + otherClientsPercentage !== 100) {
+          return res.status(400).json({ error: "Email client percentages must sum to 100" });
+        }
+      }
+      
+      if (usPercentage !== undefined && ukPercentage !== undefined && canadaPercentage !== undefined && 
+          germanyPercentage !== undefined && francePercentage !== undefined && otherCountriesPercentage !== undefined) {
+        if (usPercentage + ukPercentage + canadaPercentage + germanyPercentage + francePercentage + otherCountriesPercentage !== 100) {
+          return res.status(400).json({ error: "Location percentages must sum to 100" });
+        }
+      }
+
+      const [updatedReport] = await db.update(campaignReports)
+        .set({ ...req.body, updatedAt: new Date() })
+        .where(eq(campaignReports.id, id))
+        .returning();
+
+      if (!updatedReport) {
+        return res.status(404).json({ error: "Campaign report not found" });
+      }
+
+      res.json(updatedReport);
+    } catch (error) {
+      console.error("Error updating campaign report:", error);
+      res.status(500).json({ error: "Failed to update campaign report" });
+    }
+  });
+
+  // Get all campaign reports (for admin interface)
+  app.get("/api/campaign-reports", async (req, res) => {
+    try {
+      const { db } = await import("./db");
+      const { campaignReports } = await import("@shared/schema");
+      
+      const reports = await db.select().from(campaignReports);
+      res.json(reports);
+    } catch (error) {
+      console.error("Error fetching campaign reports:", error);
+      res.status(500).json({ error: "Failed to fetch campaign reports" });
+    }
+  });
+
+
+
+  app.post("/api/campaigns/:campaignId/subscriber-activity", async (req, res) => {
+    try {
+      const { campaignId } = req.params;
+      const { db } = await import("./db");
+      const { campaignSubscriberActivity } = await import("@shared/schema");
+
+      const [newActivity] = await db.insert(campaignSubscriberActivity)
+        .values({ ...req.body, campaignId })
+        .returning();
+      res.json(newActivity);
+    } catch (error) {
+      console.error("Error creating subscriber activity:", error);
+      res.status(500).json({ error: "Failed to create subscriber activity" });
+    }
+  });
+
+  app.put("/api/campaigns/:campaignId/subscriber-activity/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { db } = await import("./db");
+      const { campaignSubscriberActivity } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+
+      const [updatedActivity] = await db.update(campaignSubscriberActivity)
+        .set({ ...req.body, updatedAt: new Date() })
+        .where(eq(campaignSubscriberActivity.id, id))
+        .returning();
+      res.json(updatedActivity);
+    } catch (error) {
+      console.error("Error updating subscriber activity:", error);
+      res.status(500).json({ error: "Failed to update subscriber activity" });
+    }
+  });
+
+  // Campaign Link Activity endpoints (removed duplicate - using bulk endpoint below)
+
+  app.post("/api/campaigns/:campaignId/link-activity", async (req, res) => {
+    try {
+      const { campaignId } = req.params;
+      const { db } = await import("./db");
+      const { campaignLinkActivity } = await import("@shared/schema");
+
+      const [newActivity] = await db.insert(campaignLinkActivity)
+        .values({ ...req.body, campaignId })
+        .returning();
+      res.json(newActivity);
+    } catch (error) {
+      console.error("Error creating link activity:", error);
+      res.status(500).json({ error: "Failed to create link activity" });
+    }
+  });
+
+  app.put("/api/campaigns/:campaignId/link-activity/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { db } = await import("./db");
+      const { campaignLinkActivity } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+
+      const [updatedActivity] = await db.update(campaignLinkActivity)
+        .set({ ...req.body, updatedAt: new Date() })
+        .where(eq(campaignLinkActivity.id, id))
+        .returning();
+      res.json(updatedActivity);
+    } catch (error) {
+      console.error("Error updating link activity:", error);
+      res.status(500).json({ error: "Failed to update link activity" });
+    }
+  });
+
+  // Update template image for campaign report
+  app.put("/api/campaigns/:campaignId/template-image", async (req, res) => {
+    try {
+      const { campaignId } = req.params;
+      const { templateImageUrl } = req.body;
+      const { db } = await import("./db");
+      const { campaignReports } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+
+      const [updatedReport] = await db.update(campaignReports)
+        .set({ templateImageUrl, updatedAt: new Date() })
+        .where(eq(campaignReports.campaignId, campaignId))
+        .returning();
+      res.json(updatedReport);
+    } catch (error) {
+      console.error("Error updating template image:", error);
+      res.status(500).json({ error: "Failed to update template image" });
+    }
+  });
+
+  // Update campaign image
+  app.put("/api/campaigns/:campaignId/image", async (req, res) => {
+    try {
+      const { campaignId } = req.params;
+      const { imageURL } = req.body;
+      const { db } = await import("./db");
+      const { campaigns } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+      const { ObjectStorageService } = await import("./objectStorage");
+      
+      const objectStorageService = new ObjectStorageService();
+      const normalizedPath = objectStorageService.normalizeObjectEntityPath(imageURL);
+      
+      const [updatedCampaign] = await db.update(campaigns)
+        .set({ imageUrl: normalizedPath })
+        .where(eq(campaigns.id, campaignId))
+        .returning();
+      
+      res.json({ imagePath: normalizedPath });
+    } catch (error) {
+      console.error("Error updating campaign image:", error);
+      res.status(500).json({ error: "Failed to update campaign image" });
     }
   });
 
@@ -695,6 +1298,205 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error serving object:", error);
       res.status(404).json({ error: "Object not found" });
+    }
+  });
+
+  // Get subscriber activity for a campaign (bulk)
+  app.get("/api/campaigns/:campaignId/subscriber-activity", async (req, res) => {
+    try {
+      const { campaignId } = req.params;
+      const { db } = await import("./db");
+      const { campaignSubscriberActivity } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+
+      const activities = await db.select()
+        .from(campaignSubscriberActivity)
+        .where(eq(campaignSubscriberActivity.campaignId, campaignId));
+      
+      res.json(activities);
+    } catch (error) {
+      console.error("Error fetching subscriber activity:", error);
+      res.status(500).json({ error: "Failed to fetch subscriber activity" });
+    }
+  });
+
+  // Update subscriber activity for a campaign (bulk)
+  app.put("/api/campaigns/:campaignId/subscriber-activity", async (req, res) => {
+    const { campaignId } = req.params;
+    const { subscribers } = req.body;
+    
+    if (!subscribers || !Array.isArray(subscribers)) {
+      return res.status(400).json({ error: "Invalid subscribers data" });
+    }
+
+    const { db } = await import("./db");
+    const { campaignSubscriberActivity, subscribers: subscribersTable } = await import("@shared/schema");
+    const { eq, and } = await import("drizzle-orm");
+
+    try {
+      await db.transaction(async (tx) => {
+        // Delete existing activities for this campaign
+        await tx.delete(campaignSubscriberActivity)
+          .where(eq(campaignSubscriberActivity.campaignId, campaignId));
+
+        if (subscribers.length === 0) {
+          return; // No subscribers to process
+        }
+
+        // Process each subscriber
+        for (const sub of subscribers) {
+          if (!sub.email) continue;
+
+          // Try to find existing subscriber
+          const [existingSubscriber] = await tx
+            .select()
+            .from(subscribersTable)
+            .where(eq(subscribersTable.email, sub.email))
+            .limit(1);
+
+          let subscriberId: string;
+          
+          if (existingSubscriber) {
+            // Use existing subscriber ID
+            subscriberId = existingSubscriber.id;
+          } else {
+            // Create new subscriber if not found
+            const [newSubscriber] = await tx
+              .insert(subscribersTable)
+              .values({
+                email: sub.email,
+                firstName: sub.name ? sub.name.split(' ')[0] : null,
+                lastName: sub.name && sub.name.split(' ').length > 1 ? sub.name.split(' ').slice(1).join(' ') : null,
+                status: 'active',
+                subscribedAt: new Date()
+              })
+              .returning({ id: subscribersTable.id });
+              
+            if (!newSubscriber) {
+              throw new Error('Failed to create subscriber');
+            }
+            subscriberId = newSubscriber.id;
+          }
+
+          // Insert activity
+          await tx.insert(campaignSubscriberActivity).values({
+            campaignId,
+            subscriberId,
+            email: sub.email,
+            opens: sub.opens || 0,
+            clicks: sub.clicks || 0,
+            createdAt: new Date(),
+            updatedAt: new Date()
+          });
+        }
+      });
+
+      res.json({ message: "Subscriber activity updated successfully", count: subscribers.length });
+    } catch (error) {
+      console.error("Error updating subscriber activity:", error);
+      res.status(500).json({ error: "Failed to update subscriber activity" });
+    }
+  });
+
+  // Get link activity for a campaign (bulk)
+  app.get("/api/campaigns/:campaignId/link-activity", async (req, res) => {
+    try {
+      const { campaignId } = req.params;
+      const { db } = await import("./db");
+      const { campaignLinkActivity } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+
+      const activities = await db.select()
+        .from(campaignLinkActivity)
+        .where(eq(campaignLinkActivity.campaignId, campaignId));
+      
+      // Transform the data to match frontend expectations
+      const transformedActivities = activities.map(activity => ({
+        label: activity.linkLabel,
+        url: activity.linkUrl,
+        uniqueClicks: activity.uniqueClicks,
+        totalClicks: activity.totalClicks
+      }));
+      
+      res.json(transformedActivities);
+    } catch (error) {
+      console.error("Error fetching link activity:", error);
+      res.status(500).json({ error: "Failed to fetch link activity" });
+    }
+  });
+
+  // Update link activity for a campaign (bulk)
+  app.put("/api/campaigns/:campaignId/link-activity", async (req, res) => {
+    try {
+      const { campaignId } = req.params;
+      const { links } = req.body;
+      const { db } = await import("./db");
+      const { campaignLinkActivity } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+
+      // Delete existing link activities for this campaign
+      await db.delete(campaignLinkActivity)
+        .where(eq(campaignLinkActivity.campaignId, campaignId));
+
+      // Insert new link activities
+      if (links && links.length > 0) {
+        const linksToInsert = links.map((link: any) => ({
+          campaignId,
+          linkLabel: link.label,
+          linkUrl: link.url,
+          uniqueClicks: link.uniqueClicks,
+          totalClicks: link.totalClicks,
+          createdAt: new Date(),
+          updatedAt: new Date()
+        }));
+
+        await db.insert(campaignLinkActivity).values(linksToInsert);
+      }
+
+      res.json({ message: "Link activity updated successfully", count: links?.length || 0 });
+    } catch (error) {
+      console.error("Error updating link activity:", error);
+      res.status(500).json({ error: "Failed to update link activity" });
+    }
+  });
+
+  // Migration endpoint to add missing columns to subscribers table
+  app.post("/api/migrate/subscribers-add-fields", async (req, res) => {
+    try {
+      const { db } = await import("./db");
+      const { sql } = await import("drizzle-orm");
+      
+      console.log("Adding missing fields to subscribers table...");
+
+      // Add sent column
+      await db.execute(sql`
+        ALTER TABLE subscribers 
+        ADD COLUMN IF NOT EXISTS sent INTEGER DEFAULT 0
+      `);
+
+      // Add opens column
+      await db.execute(sql`
+        ALTER TABLE subscribers 
+        ADD COLUMN IF NOT EXISTS opens INTEGER DEFAULT 0
+      `);
+
+      // Add clicks column
+      await db.execute(sql`
+        ALTER TABLE subscribers 
+        ADD COLUMN IF NOT EXISTS clicks INTEGER DEFAULT 0
+      `);
+
+      // Add location column
+      await db.execute(sql`
+        ALTER TABLE subscribers 
+        ADD COLUMN IF NOT EXISTS location TEXT
+      `);
+
+      console.log("✅ Successfully added missing fields to subscribers table");
+      res.json({ message: "Migration completed successfully" });
+    } catch (error) {
+      console.error("❌ Error adding fields to subscribers table:", error);
+      res.status(500).json({ message: "Migration failed", error: error instanceof Error ? error.message : String(error) });
     }
   });
 

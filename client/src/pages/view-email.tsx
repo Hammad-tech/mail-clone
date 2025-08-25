@@ -27,7 +27,7 @@ export default function ViewEmailPage() {
   const [match, params] = useRoute("/campaign-report/:campaignId/view-email");
   const [clickMapOn, setClickMapOn] = useState<boolean>(true);
   
-  const { data: campaignData, isLoading, error } = useQuery({
+  const { data: campaignData, isLoading, error } = useQuery<{ templateImageUrl?: string }>({
     queryKey: ['/api/campaigns', params?.campaignId, 'report'],
     enabled: !!params?.campaignId
   });
@@ -178,64 +178,76 @@ export default function ViewEmailPage() {
           {/* Email Preview */}
           <div className="mt-4 mb-8">
             <div className="rounded-lg border border-gray-200 overflow-hidden bg-black">
-              <div className="w-full bg-black text-white p-8 min-h-[800px] flex flex-col items-center">
-                {/* Header */}
-                <div className="text-center mb-8">
-                  <div className="text-orange-500 text-2xl font-bold mb-2">Great Daily Blog</div>
-                  <div className="text-sm text-gray-400">HOME RENOVATION</div>
+              {campaignData?.templateImageUrl ? (
+                // Show uploaded template image
+                <div className="w-full bg-white">
+                  <img 
+                    src={campaignData.templateImageUrl} 
+                    alt="Email Template" 
+                    className="w-full h-auto"
+                  />
                 </div>
+              ) : (
+                // Show default content when no template image
+                <div className="w-full bg-black text-white p-8 min-h-[800px] flex flex-col items-center">
+                  {/* Header */}
+                  <div className="text-center mb-8">
+                    <div className="text-orange-500 text-2xl font-bold mb-2">Great Daily Blog</div>
+                    <div className="text-sm text-gray-400">HOME RENOVATION</div>
+                  </div>
 
-                {/* Main Content */}
-                <div className="max-w-md text-center">
-                  <div className="mb-6">
-                    <div className="w-48 h-32 bg-gray-600 rounded mx-auto mb-4 flex items-center justify-center">
-                      <span className="text-gray-400">🔨 Construction Tools</span>
+                  {/* Main Content */}
+                  <div className="max-w-md text-center">
+                    <div className="mb-6">
+                      <div className="w-48 h-32 bg-gray-600 rounded mx-auto mb-4 flex items-center justify-center">
+                        <span className="text-gray-400">🔨 Construction Tools</span>
+                      </div>
                     </div>
+                    
+                    <h1 className="text-xl font-bold mb-4">
+                      Renovating? Avoid costly mistakes with these expert tips! 🏠 ✨
+                    </h1>
+                    
+                    <p className="text-gray-300 text-sm mb-6">
+                      A successful home renovation isn't just about picking colors and materials—it's about careful planning and smart decision-making to avoid costly mistakes.
+                    </p>
+                    
+                    <div className="text-left text-sm text-gray-300 mb-6">
+                      <div className="mb-2">✅ In this blog, you'll discover:</div>
+                      <div className="mb-1">🟢 The most overlooked steps in home renovation</div>
+                      <div className="mb-1">🟢 How to budget wisely and avoid overspending</div>
+                      <div className="mb-1">🟢 Key tips for choosing the right contractor</div>
+                      <div className="mb-1">🟢 The top safety things for the job</div>
+                    </div>
+                    
+                    <p className="text-gray-300 text-sm mb-6">
+                      Whether you're upgrading elements or improving functionality, this step-by-step guide will help you steer clear of your dream home in a timely fashion.
+                    </p>
+                    
+                    <button className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-medium mb-8">
+                      Read Full Story
+                    </button>
                   </div>
-                  
-                  <h1 className="text-xl font-bold mb-4">
-                    Renovating? Avoid costly mistakes with these expert tips! 🏠 ✨
-                  </h1>
-                  
-                  <p className="text-gray-300 text-sm mb-6">
-                    A successful home renovation isn't just about picking colors and materials—it's about careful planning and smart decision-making to avoid costly mistakes.
-                  </p>
-                  
-                  <div className="text-left text-sm text-gray-300 mb-6">
-                    <div className="mb-2">✅ In this blog, you'll discover:</div>
-                    <div className="mb-1">🟢 The most overlooked steps in home renovation</div>
-                    <div className="mb-1">🟢 How to budget wisely and avoid overspending</div>
-                    <div className="mb-1">🟢 Key tips for choosing the right contractor</div>
-                    <div className="mb-1">🟢 The top safety things for the job</div>
-                  </div>
-                  
-                  <p className="text-gray-300 text-sm mb-6">
-                    Whether you're upgrading elements or improving functionality, this step-by-step guide will help you steer clear of your dream home in a timely fashion.
-                  </p>
-                  
-                  <button className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-medium mb-8">
-                    Read Full Story
-                  </button>
-                </div>
 
-                {/* Footer */}
-                <div className="mt-auto">
-                  <div className="text-center text-gray-400 text-sm mb-4">
-                    <div className="mb-2">Latest stories</div>
-                    <div className="mb-2">Are you ready for a journey through the most captivating narratives of the week? Our "Latest Week Stories" section is here to satisfy your thirst for knowledge, inspiration, and creativity.</div>
-                    <div className="mb-4">
-                      <strong>Navigating the Maze: A Guide to Choosing the Right Mortgage</strong>
-                    </div>
-                    <div className="mb-4">Read more</div>
-                    <div className="mb-4">Great Daily Blog</div>
-                    <div className="flex justify-center space-x-3">
-                      <span>📧</span>
-                      <span>📱</span>
-                      <span>🌐</span>
+                  {/* Footer */}
+                  <div className="mt-auto">
+                    <div className="text-center text-gray-400 text-sm mb-4">
+                      <div className="mb-2">Latest stories</div>
+                      <div className="mb-2">Are you ready for a journey through the most captivating narratives of the week? Our "Latest Week Stories" section is here to satisfy your thirst for knowledge, inspiration, and creativity.</div>
+                      <div className="mb-4">
+                        <strong>Navigating the Maze: A Guide to Choosing the Right Mortgage</strong>
+                      </div>
+                      <div className="mb-4">Read more</div>
+                      <div className="mb-4">Great Daily Blog</div>
+                      <div className="flex justify-center space-x-3">
+                        <span>📧</span>
+                        <span>📱</span>
+                        <span>🌐</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

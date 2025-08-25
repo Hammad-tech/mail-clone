@@ -9,13 +9,20 @@ import CampaignReport from "@/pages/campaign-report";
 import LinkActivity from "@/pages/link-activity";
 import ViewEmail from "@/pages/view-email";
 import Subscribers from "@/pages/subscribers";
-import { Forms } from "@/pages/forms";
-import { Sites } from "@/pages/sites";
+import Forms from "@/pages/forms";
+import Sites from "@/pages/sites";
 import Automation from "@/pages/automation";
 import { Automations } from "@/pages/automations";
 import { Products } from "@/pages/products";
 import AccountSettings from "@/pages/account-settings";
 import Admin from "@/pages/admin";
+import AdminCampaignReports from "@/pages/admin-campaign-reports";
+import AdminForms from "@/pages/admin-forms";
+import AdminSites from "@/pages/admin-sites";
+import AdminAutomation from "@/pages/admin-automation";
+import Integrations from "@/pages/integrations";
+import FileManager from "@/pages/file-manager";
+import MyTemplates from "@/pages/my-templates";
 import Upgrade from "@/pages/upgrade";
 import NotFound from "@/pages/not-found";
 
@@ -39,6 +46,14 @@ function Router() {
       <Route path="/products" component={Products} />
       <Route path="/account-settings" component={AccountSettings} />
       <Route path="/admin" component={Admin} />
+      <Route path="/admin/campaign-reports" component={AdminCampaignReports} />
+      <Route path="/admin/forms" component={AdminForms} />
+      <Route path="/admin/sites" component={AdminSites} />
+      <Route path="/admin/automation" component={AdminAutomation} />
+      <Route path="/admin/subscribers" component={Subscribers} />
+      <Route path="/integrations" component={Integrations} />
+      <Route path="/file-manager" component={FileManager} />
+      <Route path="/my-templates" component={MyTemplates} />
       <Route path="/upgrade" component={Upgrade} />
       <Route component={NotFound} />
     </Switch>

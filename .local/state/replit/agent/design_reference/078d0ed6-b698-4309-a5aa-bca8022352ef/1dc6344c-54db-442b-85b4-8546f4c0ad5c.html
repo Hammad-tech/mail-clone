@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MailerLite Clone - Dashboard</title>
+    <link rel="shortcut icon" type="image/png" href="https://assets.mailerlite.com/images/favicon-32x32.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'brand': '#22c55e',
+                    'brand-dark': '#16a34a',
+                    'sidebar-bg': '#1f2937',
+                    'sidebar-bg-dark': '#111827'
+                },
+                fontFamily: {
+                    'sans': ['Nunito', 'system-ui', 'sans-serif']
+                }
+            }
+        }
+    };
+    </script>
+    
+    <style>
+        .chart-container {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-white overflow-hidden">
+    
+    <!-- @COMPONENT: Layout [Main application layout with sidebar and content] -->
+    <div class="min-h-screen max-h-screen flex bg-gray-100" id="app">
+        
+        <!-- @COMPONENT: Sidebar [Navigation sidebar] -->
+        <div class="bg-white lg:min-h-screen max-h-screen overflow-hidden lg:border-r border-t lg:border-t-none border-gray-200 border-opacity-75 fixed bottom-0 z-30 lg:z-0 w-full lg:w-64 xl:w-72 lg:static pt-0.5 lg:pt-0 pb-4 lg:pb-0">
+            
+            <!-- Desktop Sidebar -->
+            <div data-test-id="sidebar-navigation" class="h-full hidden lg:flex flex-col overflow-auto xl:p-10 lg:p-8 pt-0.5 pb-4 lg:pb-0 xl:pb-0 px-1 md:px-8">
+                
+                <!-- @COMPONENT: BrandLogo [MailerLite logo] -->
+                <div class="mb-8 xl:mb-12 hidden lg:block">
+                    <span class="flex items-center">
+                        <span class="font-bold text-2xl text-gray-900">mailer</span>
+                        <span class="ml-1 px-1 py-0.5 text-xl font-bold text-white bg-brand rounded-sm">lite</span>
+                    </span>
+                </div>
+
+                <!-- Main Navigation -->
+                <ul class="space-y-2.5 xl:space-y-3 -mx-8 xl:-mx-10 pl-8 xl:pl-10">
+                    <!-- @COMPONENT: SidebarItem [Dashboard link - active] -->
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-white bg-brand rounded-lg hover:bg-brand-dark transition-colors" data-test-id="dashboard-link">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    
+                    <!-- @COMPONENT: SidebarItem [Campaigns link] -->
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors" data-test-id="campaigns-link">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                            </svg>
+                            Campaigns
+                        </a>
+                    </li>
+                    
+                    <!-- @COMPONENT: SidebarItem [Subscribers link] -->
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors" data-test-id="subscribers-link">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                            Subscribers
+                        </a>
+                    </li>
+                    
+                    <!-- @COMPONENT: SidebarItem [Forms link] -->
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors" data-test-id="forms-link">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H6zm1 2a1 1 0 000 2h6a1 1 0 100-2H7zm6 7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-3 3a1 1 0 100 2h.01a1 1 0 100-2H10zm-4 1a1 1 0 011-1h.01a1 1 0 110 2H7a1 1 0 01-1-1zm1-4a1 1 0 100 2h.01a1 1 0 100-2H7zm2 0a1 1 0 100 2h.01a1 1 0 100-2H9zm2 0a1 1 0 100 2h.01a1 1 0 100-2H11z" clip-rule="evenodd"/>
+                            </svg>
+                            Forms
+                        </a>
+                    </li>
+                    
+                    <!-- @COMPONENT: SidebarItem [Sites link] -->
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors" data-test-id="sites-link">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 011 1v8a1 1 0 01-1 1H4a1 1 0 01-1-1V5zm2 2v6h10V7H5z" clip-rule="evenodd"/>
+                            </svg>
+                            Sites
+                        </a>
+                    </li>
+                    
+                    <!-- @COMPONENT: SidebarItem [Automation link] -->
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors" data-test-id="automations-link">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+                            </svg>
+                            Automation
+                        </a>
+                    </li>
+                    
+                    <!-- @COMPONENT: SidebarItem [Products link with badge] -->
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors" data-test-id="products-link">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 2L3 7v11a1 1 0 001 1h12a1 1 0 001-1V7l-7-5zM8.5 9.5a1.5 1.5 0 113 0V11H10a1 1 0 110 2h1.5v1.5a1.5 1.5 0 11-3 0V13H7a1 1 0 110-2h1.5V9.5z" clip-rule="evenodd"/>
+                            </svg>
+                            Products
+                            <span class="ml-2 px-2 py-1 text-xs font-medium text-white bg-brand rounded-full">New</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Secondary Navigation -->
+                <ul class="space-y-2.5 xl:space-y-3 -mx-8 xl:-mx-10 pl-8 xl:pl-10 xl:mt-12 xl:mb-12 mt-8 mb-8">
+                    <!-- @COMPONENT: SidebarItem [Account settings link] -->
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors" data-test-id="settings-link">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+                            </svg>
+                            Account settings
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors" data-test-id="integrations-link">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"/>
+                            </svg>
+                            Integrations
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors" data-test-id="file-manager-link">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
+                            </svg>
+                            File manager
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors" data-test-id="templates-link">
+                            <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
+                            </svg>
+                            My templates
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Bottom Links -->
+                <div class="mt-auto mb-6 flex flex-col">
+                    <ul class="flex items-center justify-between text-xs text-gray-600">
+                        <li class="py-3">
+                            <a href="#" data-test-id="partner-offers-link">Partner offers</a>
+                        </li>
+                        <li class="text-gray-400">•</li>
+                        <li class="py-3">
+                            <a href="#" data-test-id="refer-friend-link">Refer a friend</a>
+                        </li>
+                        <li class="text-gray-400">•</li>
+                        <li class="py-3">
+                            <a href="#" data-test-id="help-link">Help</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div class="lg:hidden flex justify-around py-2 bg-white border-t border-gray-200">
+                <a href="#" class="flex flex-col items-center py-2 px-3">
+                    <svg class="w-6 h-6 text-brand" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4z"/>
+                    </svg>
+                    <span class="text-xs text-brand font-medium mt-1">Dashboard</span>
+                </a>
+                <a href="#" class="flex flex-col items-center py-2 px-3">
+                    <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                    </svg>
+                    <span class="text-xs text-gray-400 mt-1">Campaigns</span>
+                </a>
+                <a href="#" class="flex flex-col items-center py-2 px-3">
+                    <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span class="text-xs text-gray-400 mt-1">Subscribers</span>
+                </a>
+                <a href="#" class="flex flex-col items-center py-2 px-3">
+                    <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H6z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="text-xs text-gray-400 mt-1">Forms</span>
+                </a>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- @COMPONENT: MainContent [Dashboard content area] -->
+        <div class="flex flex-col flex-1 overflow-y-auto">
+            
+            <!-- @COMPONENT: Header [Top navigation header] -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-400 hover:text-gray-500 rounded-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5v-12"/>
+                        </svg>
+                    </button>
+                    <button class="p-2 text-gray-400 hover:text-gray-500 rounded-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/>
+                        </svg>
+                    </button>
+                    <div class="relative">
+                        <button class="flex items-center space-x-3 p-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+                            <div class="w-8 h-8 bg-brand text-white rounded-full flex items-center justify-center font-medium">
+                                <span data-bind="user.initials" data-mock="true">GD</span>
+                            </div>
+                            <span data-bind="user.name" data-mock="true" class="hidden md:block">Great Daily Blog</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: Header -->
+
+            <!-- @COMPONENT: DashboardContent [Main dashboard content] -->
+            <main class="flex-1 p-6 bg-gray-50">
+                
+                <!-- Welcome Banner -->
+                <div class="mb-8 bg-gradient-to-r from-brand/10 to-brand/5 border border-brand/20 rounded-xl p-6">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <h2 class="text-xl font-bold text-gray-900 mb-2">Welcome back, Great Daily Blog!</h2>
+                            <p class="text-gray-600 mb-4">Your account has been suspended and we're unable to create campaigns.</p>
+                            <button class="bg-brand text-white px-4 py-2 rounded-lg font-medium hover:bg-brand-dark transition-colors">
+                                Read full article
+                            </button>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-500 p-1">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Latest Campaign -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900">Latest campaign</h3>
+                        <a href="#" class="text-brand hover:text-brand-dark font-medium">View report</a>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-6">
+                            <div class="flex items-center space-x-4">
+                                <!-- Email campaign thumbnail showing home renovation content -->
+                                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=120&h=80" 
+                                     alt="Home renovation campaign preview" 
+                                     class="w-20 h-14 object-cover rounded-lg border border-gray-200" />
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900" data-bind="campaign.title" data-mock="true">Home Renovation</h4>
+                                    <div class="flex items-center space-x-4 mt-1 text-sm text-gray-600">
+                                        <span>Regular</span>
+                                        <span>•</span>
+                                        <span data-bind="campaign.date" data-mock="true">Sent 2023-04-03</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm text-gray-600 mb-1">Recipients</div>
+                                    <div class="flex items-center space-x-4">
+                                        <div class="text-center">
+                                            <div class="font-semibold text-gray-900" data-bind="campaign.delivered" data-mock="true">0/23</div>
+                                            <div class="text-xs text-gray-500">Delivered</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="font-semibold text-gray-900" data-bind="campaign.opened" data-mock="true">0.0%</div>
+                                            <div class="text-xs text-gray-500">Opened</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="font-semibold text-gray-900" data-bind="campaign.clicked" data-mock="true">0.0%</div>
+                                            <div class="text-xs text-gray-500">Clicked</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Overview -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Performance overview</h3>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm text-gray-600">Last 30 days</span>
+                            <button class="bg-white border border-gray-300 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-50">
+                                Export
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Metrics Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <!-- @COMPONENT: MetricCard [Subscribers metric] -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600 mb-1">Total subscribers</p>
+                                    <p class="text-3xl font-bold text-gray-900" data-bind="metrics.totalSubscribers" data-mock="true">15,524</p>
+                                    <p class="text-sm text-gray-500 mt-1">subscribers in total</p>
+                                </div>
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center space-x-1 text-sm">
+                                    <span class="text-gray-600">New subscribers today</span>
+                                    <span class="font-semibold text-gray-900" data-bind="metrics.newToday" data-mock="true">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- @COMPONENT: MetricCard [New subscribers metric] -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600 mb-1">New subscribers this month</p>
+                                    <p class="text-3xl font-bold text-gray-900" data-bind="metrics.newThisMonth" data-mock="true">0</p>
+                                </div>
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-1 text-sm">
+                                <span class="text-gray-600">Unsubscribed</span>
+                                <span class="font-semibold text-gray-900" data-bind="metrics.unsubscribed" data-mock="true">0</span>
+                            </div>
+                        </div>
+
+                        <!-- @COMPONENT: MetricCard [New subscribers metric] -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600 mb-1">New</p>
+                                    <p class="text-3xl font-bold text-gray-900" data-bind="metrics.new" data-mock="true">0</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-1 text-sm">
+                                <span class="text-gray-600">Unsubscribed</span>
+                                <span class="font-semibold text-gray-900" data-bind="metrics.unsubscribedAlt" data-mock="true">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subscribers Chart -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6 mb-8">
+                        <h4 class="text-base font-semibold text-gray-900 mb-4">Subscribers</h4>
+                        <!-- @FUNCTIONALITY: This chart should implement real-time subscriber analytics using Recharts -->
+                        <div class="chart-container">
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400">
+                                <!-- Placeholder for subscribers growth chart -->
+                                <svg class="w-full h-full opacity-30" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 180L50 160L80 140L110 120L140 100L170 110L200 90L230 70L260 80L290 60L320 40L350 50L380 30" stroke="#22c55e" stroke-width="2" fill="none"/>
+                                    <path d="M20 180L50 160L80 140L110 120L140 100L170 110L200 90L230 70L260 80L290 60L320 40L350 50L380 30L380 180L20 180Z" fill="url(#gradient)" fill-opacity="0.1"/>
+                                    <defs>
+                                        <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#22c55e;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#22c55e;stop-opacity:0" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campaigns Section -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Campaigns</h3>
+                        <a href="#" class="text-brand hover:text-brand-dark font-medium">Show more</a>
+                    </div>
+                    
+                    <!-- Campaign Performance Table -->
+                    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-200">
+                            <h4 class="font-medium text-gray-900">Campaign performance by launch date</h4>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <!-- @MAP: campaigns.map(campaign => ( -->
+                            <table class="w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Campaigns</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Emails</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sent</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Opened</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Clicked</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unsubscribed</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Spam complaints</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200" data-mock="true">
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">March</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">April</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2024</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">0% (0)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <!-- @END_MAP )) -->
+                        </div>
+                        
+                        <div class="px-6 py-4 border-t border-gray-200">
+                            <button class="text-brand hover:text-brand-dark font-medium text-sm">Show more</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Automations Section -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Automations</h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Automation Workflows -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-semibold text-gray-900">Active automation workflows</h4>
+                                <span class="text-2xl font-bold text-gray-900" data-bind="automations.active" data-mock="true">0</span>
+                            </div>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Subscribers in the queue</span>
+                                    <span class="font-medium" data-bind="automations.inQueue" data-mock="true">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Completed automations</span>
+                                    <span class="font-medium" data-bind="automations.completed" data-mock="true">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Automation Performance -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-semibold text-gray-900">Emails sent</h4>
+                                <span class="text-2xl font-bold text-gray-900" data-bind="automations.emailsSent" data-mock="true">0</span>
+                            </div>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Unsubscribed</span>
+                                    <span class="font-medium" data-bind="automations.unsubscribed" data-mock="true">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Forms Section -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Forms</h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Active Forms -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-semibold text-gray-900">Active forms</h4>
+                                <span class="text-2xl font-bold text-gray-900" data-bind="forms.active" data-mock="true">0</span>
+                            </div>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Signups</span>
+                                    <span class="font-medium" data-bind="forms.signups" data-mock="true">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Avg. Conversion rate</span>
+                                    <span class="font-medium" data-bind="forms.conversionRate" data-mock="true">0%</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Form Performance Chart -->
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <div class="h-16 bg-gray-50 rounded flex items-center justify-center text-xs text-gray-400">
+                                    Form conversion chart placeholder
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sites Performance -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-semibold text-gray-900">Published sites</h4>
+                                <span class="text-2xl font-bold text-gray-900" data-bind="sites.published" data-mock="true">0</span>
+                            </div>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Signups</span>
+                                    <span class="font-medium" data-bind="sites.signups" data-mock="true">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Avg. Conversion rate</span>
+                                    <span class="font-medium" data-bind="sites.conversionRate" data-mock="true">0%</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Site Performance Chart -->
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <div class="h-16 bg-gray-50 rounded flex items-center justify-center text-xs text-gray-400">
+                                    Site conversion chart placeholder
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Panel Button (Special Route) -->
+                <div class="mb-8">
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-yellow-900 mb-2">Admin Panel Access</h4>
+                                <p class="text-yellow-700 text-sm">Access the admin panel to manually edit all dashboard statistics and data.</p>
+                            </div>
+                            <a href="/admin" class="bg-yellow-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-yellow-700 transition-colors">
+                                Open Admin Panel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+            <!-- @END_COMPONENT: DashboardContent -->
+            
+        </div>
+        <!-- @END_COMPONENT: MainContent -->
+        
+    </div>
+    <!-- @END_COMPONENT: Layout -->
+
+    <script>
+        // TODO: Implement real-time data updates, chart rendering, and state management
+        (function() {
+            // Mock interaction handlers for demonstration
+            const sidebar = document.querySelector('[data-test-id="sidebar-navigation"]');
+            const userMenu = document.querySelector('button[class*="user"]');
+            
+            // TODO: Implement navigation state management
+            // TODO: Implement real-time metrics updates
+            // TODO: Implement chart data fetching and rendering using Recharts
+            // TODO: Implement campaign CRUD operations
+            // TODO: Implement subscriber management functionality
+            // TODO: Implement admin panel routing and data editing capabilities
+            
+            console.log('MailerLite Clone initialized - Ready for backend integration');
+        })();
+    </script>
+
+</body>
+</html>

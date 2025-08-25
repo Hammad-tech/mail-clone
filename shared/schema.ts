@@ -17,6 +17,10 @@ export const subscribers = pgTable("subscribers", {
   status: text("status").notNull().default("active"), // active, unsubscribed
   subscribedAt: timestamp("subscribed_at").defaultNow(),
   unsubscribedAt: timestamp("unsubscribed_at"),
+  sent: integer("sent").default(0),
+  opens: integer("opens").default(0),
+  clicks: integer("clicks").default(0),
+  location: text("location"),
 });
 
 export const campaigns = pgTable("campaigns", {
@@ -56,10 +60,29 @@ export const campaignReports = pgTable("campaign_reports", {
   desktopPercentage: integer("desktop_percentage").default(33),
   mobilePercentage: integer("mobile_percentage").default(34),
   webmailPercentage: integer("webmail_percentage").default(33),
+  // Top Email Clients percentages (must sum to 100)
+  gmailPercentage: integer("gmail_percentage").default(0),
+  outlookPercentage: integer("outlook_percentage").default(0),
+  yahooPercentage: integer("yahoo_percentage").default(0),
+  appleMailPercentage: integer("apple_mail_percentage").default(0),
+  otherClientsPercentage: integer("other_clients_percentage").default(0),
+  // Subscriber Activity
+  activeSubscribers: integer("active_subscribers").default(0),
+  inactiveSubscribers: integer("inactive_subscribers").default(0),
+  newSubscribers: integer("new_subscribers").default(0),
+  // Location Data percentages (must sum to 100)
+  usPercentage: integer("us_percentage").default(0),
+  ukPercentage: integer("uk_percentage").default(0),
+  canadaPercentage: integer("canada_percentage").default(0),
+  germanyPercentage: integer("germany_percentage").default(0),
+  francePercentage: integer("france_percentage").default(0),
+  otherCountriesPercentage: integer("other_countries_percentage").default(0),
   // Email details
   emailSubject: text("email_subject"),
   emailSender: text("email_sender"),
   emailLanguage: text("email_language").default("English"),
+  // Template image
+  templateImageUrl: text("template_image_url"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -181,6 +204,69 @@ export const subscriberEngagementStats = pgTable("subscriber_engagement_stats", 
   percentage: decimal("percentage", { precision: 5, scale: 2 }).default("0.00"),
 });
 
+// New tables for admin management
+export const forms = pgTable("forms", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  image: text("image"), // Base64 or URL
+  created: timestamp("created").defaultNow(),
+  lastRegistration: timestamp("last_registration"),
+  subscribers: integer("subscribers").default(0),
+  popUps: integer("pop_ups").default(0),
+  conversion: decimal("conversion", { precision: 5, scale: 2 }).default("0.00"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const sites = pgTable("sites", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  image: text("image"), // Base64 or URL
+  created: timestamp("created").defaultNow(),
+  lastRegistration: timestamp("last_registration"),
+  subscribed: integer("subscribed").default(0),
+  views: integer("views").default(0),
+  conversion: decimal("conversion", { precision: 5, scale: 2 }).default("0.00"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const automations = pgTable("automations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  image: text("image"), // Base64 or URL
+  created: timestamp("created").defaultNow(),
+  sent: integer("sent").default(0),
+  opened: integer("opened").default(0),
+  clicked: integer("clicked").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Campaign Subscriber Activity - for individual subscriber tracking per campaign
+export const campaignSubscriberActivity = pgTable("campaign_subscriber_activity", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  campaignId: varchar("campaign_id").notNull().references(() => campaigns.id),
+  subscriberId: varchar("subscriber_id").notNull().references(() => subscribers.id),
+  email: text("email").notNull(), // Store email for easy access
+  opens: integer("opens").default(0),
+  clicks: integer("clicks").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Campaign Link Activity - for individual link tracking per campaign
+export const campaignLinkActivity = pgTable("campaign_link_activity", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  campaignId: varchar("campaign_id").notNull().references(() => campaigns.id),
+  linkUrl: text("link_url").notNull(),
+  linkLabel: text("link_label").notNull(),
+  uniqueClicks: integer("unique_clicks").default(0),
+  totalClicks: integer("total_clicks").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
@@ -256,6 +342,25 @@ export const insertSubscriberEngagementStatsSchema = createInsertSchema(subscrib
   id: true,
 });
 
+// New insert schemas for admin management
+export const insertFormSchema = createInsertSchema(forms).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertSiteSchema = createInsertSchema(sites).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertAutomationSchema = createInsertSchema(automations).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 // Types
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -304,3 +409,13 @@ export type InsertReadingEnvironmentStats = z.infer<typeof insertReadingEnvironm
 
 export type SubscriberEngagementStats = typeof subscriberEngagementStats.$inferSelect;
 export type InsertSubscriberEngagementStats = z.infer<typeof insertSubscriberEngagementStatsSchema>;
+
+// New types for admin management
+export type Form = typeof forms.$inferSelect;
+export type InsertForm = z.infer<typeof insertFormSchema>;
+
+export type Site = typeof sites.$inferSelect;
+export type InsertSite = z.infer<typeof insertSiteSchema>;
+
+export type Automation = typeof automations.$inferSelect;
+export type InsertAutomation = z.infer<typeof insertAutomationSchema>;
